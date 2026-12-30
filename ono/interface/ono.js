@@ -370,7 +370,7 @@ function tribunais() {
 
 /* ---------------------------------------------------------------- telas */
 /* ---------------------------------------------------------------- topo e barra: o mesmo lugar de tudo na Liz */
-const ICO = {'Pesquisar': 'procurar', 'Buscar pauta': 'pauta', 'Usar PDF': 'pdf', 'Enviar PDF do processo': 'pdf', 'Conferir agora': 'girar', 'Ler o processo inteiro': 'abrir', 'Guardar ritmo': 'certo', 'Pesquisar avisos': 'procurar', 'Abrir o aviso': 'procurar', 'Tentar os que falharam': 'girar', 'Tentar mesmo assim': 'girar', 'Movimentações': 'girar', 'Abrir o site': 'procurar', 'Para mim está abrindo': 'certo', 'Carregar lista do Astrea': 'lista', 'Procurar também no Astrea': 'procurar', 'Audiências': 'agenda', 'Buscar novidades': 'sino', 'Montar relação': 'lista', 'Guardar': 'certo', 'Guardar chave': 'certo', 'Guardar tribunais': 'certo', 'Guardar pastas': 'certo', 'Guardar senhas': 'certo', 'Abrir Senhas': 'chave',
+const ICO = {'Pesquisar': 'procurar', 'Buscar pauta': 'pauta', 'Usar PDF': 'pdf', 'Enviar PDF do processo': 'pdf', 'Conferir agora': 'girar', 'Ler o processo inteiro': 'abrir', 'Guardar ritmo': 'certo', 'Pesquisar avisos': 'procurar', 'Abrir o aviso': 'procurar', 'Tentar os que falharam': 'girar', 'Tentar mesmo assim': 'girar', 'Movimentações': 'girar', 'Abrir o site': 'procurar', 'Para mim está abrindo': 'certo', 'Carregar lista do Astrea': 'lista', 'Procurar também no Astrea': 'procurar', 'Audiências': 'agenda', 'Buscar novidades': 'sino', 'Montar relação': 'lista', 'Guardar': 'certo', 'Guardar chave': 'certo', 'Guardar tribunais': 'certo', 'Guardar pastas': 'certo', 'Guardar senhas': 'certo', 'Gerar arquivo': 'baixar', 'Trazer acessos': 'entrar', 'Abrir Senhas': 'chave',
   'Testar login': 'entrar', 'Remover': 'lixo', 'Remover acesso': 'lixo', 'Encerrar o ONO': 'x', 'Enviar QR code': 'qr', 'Digitar chave': 'chave', 'Escolher': 'pasta', 'Copiar configurações': 'copiar', 'Atualizar lista do Astrea': 'girar', 'Entrar na conta': 'entrar', 'Verificar de novo': 'girar',
   'Cancelar': 'x', 'Usar este': 'certo', 'Nenhum destes': 'x', 'Ver resposta': 'abrir', 'Recolher': 'fechar', 'Perguntar mais': 'perguntar', 'Copiar resposta': 'copiar', 'Copiar mensagem': 'copiar', 'Tentar de novo': 'girar', 'Dispensar': 'x', 'Confirmar etapa': 'certo',
   'Abrir Configurações': 'ajustes', 'Abrir Acessos': 'chave', 'Abrir Ao vivo': 'tv', 'A senha guardada está certa': 'certo', 'Enviar': 'enviar'};
@@ -467,7 +467,7 @@ function config() {
   if (!formsCheios) encher();
   const s = E.situacao, cl = E.claude, a = E.astrea;
   $('#c-importar').hidden = !s.robo_antigo || !!s.cpf;
-  acessos(); senhas();
+  acessos(); senhas(); $('#f-levar').hidden = !s.pronto;
   const cf = E.config, onde = [cf.usar_infinitum && 'Infinitum', cf.usar_astrea && (a.total ? `Astrea (${a.total} processos)` : 'Astrea (falta a lista)'), cf.usar_drive && 'Drive'].filter(Boolean);
   estado('#e-busca', cf.usar_infinitum || cf.usar_drive || (cf.usar_astrea && a.total), onde.join(', ').replace(/, (?=[^,]*$)/, ' e ') || 'nenhum, só pelo número');
   estado('#e-claude', cl.login, cl.instalado == null ? 'verificando' : !cl.instalado ? 'não instalado' : cl.login ? 'conectado' : 'sem login');
@@ -572,6 +572,20 @@ $('#ac-v').addEventListener('click', () => {
 enviar('#f-acesso', async b => {
   const t = $('#ac-t').value, r = await fazer(b, 'acesso', {tribunal: t, usuario: $('#ac-u').value, senha: $('#ac-s').value});
   if (r) { limparAcesso(); dizer(b, `${NOME[t] || t}: guardado.`, true); }
+});
+/* Levar os acessos para o ONO de outro computador */
+enviar('#f-levar', async b => {
+  const r = await fazer(b, 'acessos-levar', {senha: $('#lv-s').value, outra: $('#lv-o').value});
+  if (r) { $('#lv-s').value = $('#lv-o').value = ''; dizer(b, `Pronto. O arquivo “${r.arquivo}” está em Downloads.`, true); }
+});
+$('#tz-a').addEventListener('change', ev => { const a = ev.target.files[0]; $('#tz-t').textContent = a ? a.name : 'Escolher arquivo'; });
+enviar('#f-trazer', async b => {
+  const a = $('#tz-a').files[0];
+  if (!a) return dizer(b, 'Escolha o arquivo de acessos.');
+  if (a.size > 1e6) return dizer(b, 'Esse não é um arquivo de acessos do ONO.');
+  const arquivo = await new Promise(ok => { const l = new FileReader(); l.onload = () => ok(l.result); l.readAsDataURL(a); });
+  const r = await fazer(b, 'acessos-trazer', {arquivo, senha: $('#tz-s').value});
+  if (r) { $('#tz-s').value = $('#tz-a').value = ''; $('#tz-t').textContent = 'Escolher arquivo'; encher(); config(); dizer(b, `Pronto: ${r.senhas} senha(s) e ${r.codigos} autenticador(es). Apague o arquivo e use Testar login.`, true); }
 });
 $('#b-s1').addEventListener('click', () => Caras.passar('acessos'));
 const esconder = (id, ver) => { const b = $(`[data-ver="${id}"]`); $('#' + id).type = ver ? 'text' : 'password'; b.textContent = ver ? 'ocultar' : 'mostrar'; b.setAttribute('aria-pressed', ver); };

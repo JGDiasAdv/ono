@@ -1,4 +1,4 @@
-﻿ONO 1.20.0
+﻿ONO 1.21.0
 
 INSTALAR
 1. Dê dois cliques em Instalar-ONO. Não precisa de administrador nem de instalar mais nada antes.
@@ -18,6 +18,15 @@ PRIMEIRO USO
 6. Clique em Atualizar lista do Astrea e entre com o seu login na página que aparece dentro do ONO.
    Sem isso, a busca por nome fica sem o Astrea, e o cartão da busca avisa.
 7. Vá em Consultar.
+
+USAR OS MESMOS ACESSOS EM OUTRO COMPUTADOR
+Os dois computadores precisam desta versão ou de uma mais nova.
+1. No computador que já funciona: Acessos, Usar os mesmos acessos em outro computador. Crie uma senha para o arquivo e clique em Gerar arquivo.
+2. O arquivo Acessos do ONO, que termina em .ono, fica em Downloads. Leve por pendrive. Não mande a senha dele junto.
+3. No outro computador: a mesma tela. Escolha o arquivo, digite a senha dele e clique em Trazer acessos. Depois use Testar login.
+4. Apague o arquivo dos dois computadores e do pendrive.
+O login do Claude, a lista do Astrea e os processos baixados não vão: entre no Claude e atualize o Astrea no outro computador.
+Não use os dois ONOs ao mesmo tempo: eles disputam o mesmo login, e a fila de um não enxerga a do outro.
 
 O VISUAL
 O ONO abre no claro ou no escuro. O botão no alto, à direita, troca o visual. Os cinco temas antigos continuam nele.

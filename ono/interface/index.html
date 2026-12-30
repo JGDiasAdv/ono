@@ -141,6 +141,16 @@
     </div>
     <div class="cd" id="c-guardados"><div class="cab"><h2>Guardados</h2><button class="lk" type="button" data-acao="ver-codigos">ver códigos de agora</button></div>
       <div id="l-acessos"></div><p class="c pq" id="ac-nota"></p></div>
+    <div class="cd" id="c-levar"><h2>Usar os mesmos acessos em outro computador</h2>
+      <p class="c pq">O arquivo leva o CPF, os usuários, as senhas e o autenticador, e só abre com a senha que você criar para ele. Não use os dois ONOs ao mesmo tempo: eles disputam o mesmo login.</p>
+      <div class="par">
+        <form id="f-levar"><strong class="rot forte">Levar os acessos daqui</strong>
+          <label for="lv-s">Crie uma senha para o arquivo</label><input id="lv-s" type="password" autocomplete="new-password">
+          <label for="lv-o">Repita a senha</label><input id="lv-o" type="password" autocomplete="new-password">
+          <div class="linha-b fim"><button class="pl on">Gerar arquivo</button><span class="erro" role="alert"></span></div></form>
+        <form id="f-trazer"><strong class="rot forte">Trazer os acessos para cá</strong>
+          <label for="tz-s">Senha do arquivo</label><input id="tz-s" type="password" autocomplete="off">
+          <div class="linha-b fim"><label class="pl"><input type="file" id="tz-a" accept=".ono"><span id="tz-t">Escolher arquivo</span></label><button class="pl on">Trazer acessos</button><span class="erro" role="alert"></span></div></form></div></div>
   </div></section>
 
   <section data-tela="senhas" hidden><div class="lista">

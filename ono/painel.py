@@ -22,6 +22,7 @@ from . import andamentos
 from . import autenticador as A
 from . import caminhos as K
 from . import claude
+from . import levar
 from . import configuracao as C
 from .motor_exec import Motores
 from . import recebidos
@@ -75,7 +76,7 @@ class Painel:
                 "listas": {"eproc": te.TRIBUNAIS, "trts": C.TRTS, "pjes": C.pjes(), "pje2": C.PJE2, "destinos": A.destinos()}}
 
     # -------------------------------------------------------------- ações da tela
-    DA_SENHA = ("acesso", "senha-extra", "senhas-tentar", "liberar", "importar", "qr", "qr-atribuir", "chave")
+    DA_SENHA = ("acesso", "senha-extra", "senhas-tentar", "liberar", "importar", "qr", "qr-atribuir", "chave", "acessos-trazer")
 
     def acao(self, nome: str, d: dict):
         r = self._acao(nome, d)
@@ -113,6 +114,14 @@ class Painel:
             if self.motores.rodando():
                 raise ValueError("Espere a pesquisa em andamento terminar.")
             C.apagar_acesso()
+        elif nome == "acessos-levar":
+            return {"arquivo": levar.exportar(str(d.get("senha") or ""), str(d.get("outra") or "")).name}
+        elif nome == "acessos-trazer":
+            if self.motores.rodando():
+                raise ValueError("Espere a pesquisa em andamento terminar.")
+            r = levar.importar(str(d.get("arquivo") or ""), str(d.get("senha") or ""))
+            self.motores.pje_max = C.ler()["pje_juntos"]
+            return r
         elif nome == "qr":
             try:
                 img = base64.b64decode(str(d.get("imagem") or "").split(",")[-1], validate=True)

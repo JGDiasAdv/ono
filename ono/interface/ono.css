@@ -220,7 +220,7 @@ form>h2+textarea{margin-top:var(--e)}.cd>.erro,.cd>form>.erro{display:block;marg
 @keyframes av-escreve{0%{transform:scaleX(0)}40%,100%{transform:none}}
 .grade{display:grid;grid-template-columns:repeat(4,48px);gap:6px}.grade i{height:20px;border-radius:4px;background:var(--texto);animation:av-cela 3.2s calc(var(--n)*90ms) infinite both}@keyframes av-cela{0%{opacity:.1}20%,80%{opacity:.6}100%{opacity:.1}}
 [data-c=pensar] svg{width:120px;height:120px;fill:var(--ok);animation:av-gira 5s linear infinite}@keyframes av-gira{to{transform:rotate(360deg)}}
-form .par{gap:0 calc(2*var(--e))}
+form .par{gap:0 calc(2*var(--e))}#c-levar .par{gap:calc(2*var(--e));margin-top:calc(1.5*var(--e))}
 /* os navegadores: cada um na sua janelinha; clicar põe a dele na janela grande. Três sempre à vista, e os outros quando trabalham */
 .nv[hidden]{display:none}
 .navs{padding:calc(1.5*var(--e)) calc(2*var(--e)) calc(2*var(--e))}.navs>.cab{margin:0 0 var(--e)}.cd.navs .cab .rot{font-size:11px;line-height:16.5px;letter-spacing:.14em;text-transform:uppercase;margin:0}[data-tema] .cd.navs .cab .rot{font-family:"JetBrains Mono",Consolas,monospace;font-weight:400}#navs-t{font-size:11px;line-height:16.5px}
