@@ -1,0 +1,27 @@
+/* ONO · propostas de identidade. O que as três propostas dividem: fontes, o quadro de 1366 x 768 e a barra de troca.
+   As fontes são Inter, Lora e JetBrains Mono, todas de licença livre (OFL), guardadas na pasta fontes. */
+@font-face{font-family:Inter;src:url(../fontes/InterVariable.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Lora;src:url(../fontes/Lora-Variable.ttf) format("truetype");font-weight:400 700;font-display:block}
+@font-face{font-family:Lora;src:url(../fontes/Lora-Italic-Variable.ttf) format("truetype");font-weight:400 700;font-style:italic;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url(../fontes/JetBrainsMono-Variable.ttf) format("truetype");font-weight:100 800;font-display:block}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#101010}
+#moldura{position:absolute;inset:0 0 48px 0;overflow:hidden}
+#palco{position:absolute;left:0;top:0;width:1366px;height:768px;transform-origin:0 0;overflow:hidden}
+.dir{position:absolute;inset:0;display:none;overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[data-dir=r] #dir-r{display:grid}
+html[data-dir=a] #dir-a,html[data-dir=b] #dir-b,html[data-dir=c] #dir-c{display:block}
+.dir p,.dir h2{margin:0}
+.dir svg{display:block;flex:none}
+
+/* a barra de troca é só da prévia */
+#troca{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;
+  font:500 12px/1 Inter,system-ui,sans-serif;color:#bdbdbd;background:#101010;white-space:nowrap}
+#troca button{height:32px;padding:0 14px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:none;color:#cfcfcf;font:inherit;cursor:pointer}
+#troca button.on{background:#e6e6e6;color:#101010;border-color:#e6e6e6}
+#troca .sep{width:1px;height:16px;background:rgba(255,255,255,.2);margin:0 8px}
+#troca .nota{margin-left:16px;color:#8c8c8c;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:720px){#troca .nota{display:none}#troca button{padding:0 10px}}
+html.v-gif #troca{display:none}
+html.v-gif #moldura{inset:0}

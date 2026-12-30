@@ -1,0 +1,128 @@
+/* ONO · uma identidade por aba. O que cada tela tem de seu, por cima das cores e das peças do seu mundo.
+   Medidas em múltiplos de 8; peça redonda tem raio = altura / 2. Cores chapadas, sem brilho. */
+
+/* ---------- Pedidos (papel): os óculos que leem a folha ---------- */
+.a-oc{position:absolute;left:0;top:0;width:96px;height:60px;z-index:25;color:var(--tinta-f);opacity:0;overflow:visible;will-change:transform,opacity}
+.a-oc .o-l,.a-oc .o-p,.a-oc .o-h{stroke-width:2.75}
+
+/* ---------- Configurações (papel): a ficha do ONO ---------- */
+.g-pasta{position:absolute;left:32px;top:184px;width:1302px;height:552px;border-radius:12px;background:var(--pardo)}
+.g-pasta::before{content:"";position:absolute;left:650px;top:0;bottom:0;width:1px;background:var(--pardo-2)}
+.g-pasta .a-orelha{left:1142px}
+.g-f{position:absolute;top:24px;width:603px;height:504px;background:var(--folha);color:var(--tinta-f);border-radius:3px;border:1px solid rgba(36,33,28,.1);padding:56px 40px 0;will-change:transform,opacity}
+.g-f.e{left:24px}.g-f.d{left:675px}
+.g-f h3{font:600 12.5px/18px Lora,serif;letter-spacing:.1em;text-transform:uppercase;margin:0 0 20px}
+.g-f h3.s{margin-top:28px;padding-top:24px;border-top:1px dashed rgba(36,33,28,.25)}
+.g-f .fl{position:absolute;right:32px;top:50px;font:700 10.5px/14px "JetBrains Mono",monospace;color:#b23c2c;border:1.5px solid #b23c2c;border-radius:4px;padding:1px 6px;transform:rotate(-4deg)}
+.g-f .a-furo.e{left:254px}.g-f .a-furo.d{left:334px}.g-f .a-trilho{left:261px}
+.g-op{display:grid;grid-template-columns:24px 1fr;gap:14px;margin-bottom:20px}
+.g-cx{width:24px;height:24px;margin-top:2px}
+.g-cx rect{fill:none;stroke:var(--tinta-f);stroke-width:2}
+.g-cx path{fill:none;stroke:var(--tinta-f);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.g-op b,.g-tm b{font:600 19px/26px Lora,serif}
+.g-op b span,.g-tm b span{background:linear-gradient(var(--marca),var(--marca)) 0 0/0% 100% no-repeat;padding:1px 4px;margin-left:-4px}
+.g-op small{display:block;font:400 12.5px/18px Inter,sans-serif;color:rgba(36,33,28,.7);margin-top:2px}
+.g-t{font:400 13px/20px Inter,sans-serif;color:rgba(36,33,28,.8)}
+.g-f .g-v{font:600 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(36,33,28,.55);margin-top:20px}
+.g-temas{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.g-tm{display:flex;align-items:center;gap:12px;height:32px}
+.g-tm i{flex:none;width:20px;height:20px;border-radius:10px;border:2px solid var(--tinta-f)}
+.g-tm.on i{background:var(--tinta-f);box-shadow:inset 0 0 0 4px var(--folha)}
+.g-tm small{font:600 10px/16px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(36,33,28,.55)}
+
+/* ---------- Ao vivo (máquina): a fita do que o ONO faz ---------- */
+.v-dir .b-cab:first-child,.b-cab.s-prim{margin-top:0}
+.v-fita{height:424px;border-radius:16px;background:var(--maq);overflow:hidden;padding:12px 0}
+.v-rol{will-change:transform}
+.v-fita p{height:40px;display:flex;align-items:center;gap:16px;padding:0 24px;font:500 13px/20px Inter,sans-serif;color:var(--claro);white-space:nowrap;will-change:transform,opacity}
+.v-fita time{flex:none;font:500 11px/20px "JetBrains Mono",monospace;color:var(--fosco);letter-spacing:.04em}
+.v-fita p::before{content:"";flex:none;width:8px;height:8px;border-radius:4px;background:var(--maq-2)}
+.v-fita p.nova::before{background:var(--ambar)}
+.v-fita p.nova span{color:#fff;font-weight:600}
+.v-outras{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v-lt{height:112px;border-radius:8px;background:var(--cartao);display:flex;align-items:center;gap:16px;padding:0 20px}
+.v-lt svg{width:48px;height:48px;color:var(--apoio)}
+.v-lt svg .aro{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:5 6}
+.v-lt b{display:block;font:700 13px/18px Inter,sans-serif}
+.v-lt small{display:block;font-size:12px;line-height:17px;color:var(--apoio)}
+.v-bts{display:flex;margin-top:16px}
+
+/* ---------- Senhas (máquina): o cofre ---------- */
+.s-chave{position:absolute;left:24px;right:24px;height:152px;border-radius:8px;background:var(--filme);display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:24px;padding:0 24px;will-change:transform,opacity}
+.s-chave svg{width:72px;height:72px}
+.s-chave .aro{fill:none;stroke:var(--fosco);stroke-width:5}
+.s-chave .raio{stroke:var(--fosco);stroke-width:5;stroke-linecap:round}
+.s-chave .miolo{fill:var(--fosco)}
+.s-chave.uso .aro,.s-chave.uso .raio{stroke:var(--ambar)}
+.s-chave.uso .miolo{fill:var(--ambar)}
+.s-chave.vazia .aro{stroke:var(--maq-2);stroke-dasharray:7 9}
+.s-chave.vazia .raio,.s-chave.vazia .miolo{display:none}
+.s-chave small{display:block;font:700 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fosco)}
+.s-pts{display:flex;gap:8px;height:24px;align-items:center;margin:6px 0}
+.s-pts i{width:10px;height:10px;border-radius:5px;background:var(--claro)}
+.s-chave.vazia .s-pts i{background:var(--maq-2)}
+.s-chave .d{font:500 12.5px/18px Inter,sans-serif;color:var(--fosco)}
+.s-est{font:700 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fosco)}
+.s-chave.uso .s-est{color:var(--ambar)}
+.s-bt{height:36px;border-radius:18px;padding:0 20px;background:var(--ambar);color:#17110a;font:700 11px/36px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.s-regra{height:56px;border-radius:8px;background:var(--cartao);display:flex;align-items:center;gap:16px;padding:0 20px;margin-bottom:8px;font:500 13px/18px Inter,sans-serif;will-change:transform,opacity}
+.s-regra i{flex:none;width:28px;height:28px;border-radius:14px;box-shadow:inset 0 0 0 3px var(--tinta);font:700 12px/28px "JetBrains Mono",monospace;font-style:normal;text-align:center}
+.s-cartao{border-radius:8px;background:var(--cartao);padding:0 20px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;will-change:transform,opacity}
+.s-cartao b{display:block;font:700 13px/18px Inter,sans-serif}
+.s-cartao small{display:block;font-size:12px;line-height:17px;color:var(--apoio)}
+.s-cartao em{font:700 10.5px/16px "JetBrains Mono",monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.s-ok{margin-top:16px;height:56px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--verde);display:flex;align-items:center;padding:0 20px;font:600 13px/18px Inter,sans-serif;color:var(--verde);will-change:transform,opacity}
+
+/* ---------- Tribunais (mapa): a rede ---------- */
+.l-jus{--cor:var(--tinta)}
+.t-bt{position:absolute;right:32px;top:100px;height:40px;border-radius:20px;padding:0 22px;box-shadow:inset 0 0 0 2px var(--tinta);font:700 12.5px/40px Inter,sans-serif;white-space:nowrap}
+.t-mapa{position:absolute;left:32px;top:172px;width:776px;height:564px;border-radius:12px;background:var(--cartao)}
+.t-mapa svg{width:776px;height:564px;overflow:visible}
+.t-mapa .l{fill:none;stroke:var(--cor);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.t-mapa .l.off{stroke:var(--fio)}
+.t-mapa .est{fill:var(--cartao);stroke:var(--cor);stroke-width:5}
+.t-mapa .hub{fill:var(--cartao);stroke:var(--tinta);stroke-width:6}
+.t-mapa .hub-p{fill:none;stroke:var(--tinta);stroke-width:6;stroke-linecap:round}
+.t-mapa text{font:800 14px Inter,sans-serif;fill:var(--tinta);text-anchor:middle}
+.t-mapa text.s{font:600 10px "JetBrains Mono",monospace;letter-spacing:.1em;fill:var(--apoio);text-transform:uppercase}
+.t-mapa .inter{fill:var(--amar)}
+.t-mapa .inter-p{fill:none;stroke:#14161b;stroke-width:2.5;stroke-linecap:round}
+.t-mapa .selo{fill:var(--verm)}
+.t-mapa text.selo-t{font:800 10px Inter,sans-serif;fill:#fff}
+.t-mapa .trem rect,.p-linha .trem rect{fill:var(--tinta)}
+.t-mapa .trem circle,.p-linha .trem circle{fill:var(--cartao)}
+.t-mapa .doc{fill:var(--pje);stroke:var(--cartao);stroke-width:1.5}
+.t-lista{position:absolute;left:824px;top:172px;width:510px}
+.t-lin{height:72px;margin-bottom:8px;border-radius:12px;background:var(--cartao);display:grid;grid-template-columns:6px 136px 1fr;gap:16px;align-items:center;padding:0 20px 0 16px;transition:box-shadow .4s;will-change:transform,opacity}
+.t-lin .chip{width:6px;height:36px;border-radius:3px;background:var(--cor)}
+.t-lin .quem b{display:block;font:800 15px/20px Inter,sans-serif}
+.t-lin .quem span{font:600 10px/16px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--apoio);white-space:nowrap}
+.t-lin .sit b{display:block;font:700 13px/18px Inter,sans-serif}
+.t-lin .sit small{display:block;font-size:11.5px;line-height:16px;color:var(--apoio)}
+.t-lin.manut .sit b{color:var(--ocre)}
+.t-lin.rec .sit small{color:var(--verm);font-weight:600}
+.t-lin.agora{box-shadow:inset 0 0 0 2px var(--tinta)}
+.t-lin.agora .sit b{color:var(--cor)}
+.t-nota{margin-top:8px;border-radius:12px;padding:16px 20px;box-shadow:inset 0 0 0 2px var(--fio);font-size:12.5px;line-height:18px;color:var(--apoio);will-change:transform,opacity}
+
+/* ---------- Pauta (mapa): o dia como uma linha ---------- */
+.p-dias{position:absolute;left:32px;top:172px;display:flex;gap:8px}
+.p-dia{height:40px;border-radius:20px;padding:0 18px;box-shadow:inset 0 0 0 2px var(--fio);font:700 12.5px/40px Inter,sans-serif;color:var(--apoio);display:flex;gap:10px}
+.p-dia b{font:700 11px/40px "JetBrains Mono",monospace}
+.p-dia.on{background:var(--tinta);color:var(--papel);box-shadow:none}
+.p-linha{position:absolute;left:32px;top:228px;width:1302px;height:508px;border-radius:12px;background:var(--cartao)}
+.p-linha svg{position:absolute;left:0;top:0;width:1302px;height:508px;overflow:visible}
+.p-linha .base{stroke:var(--fio);stroke-width:6;stroke-linecap:round}
+.p-linha .feita{stroke:var(--pje);stroke-width:6;stroke-linecap:round}
+.p-linha .tk{stroke:var(--fio);stroke-width:2}
+.p-linha text{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;fill:var(--apoio);text-anchor:middle}
+.p-linha .haste{fill:none;stroke:var(--pje);stroke-width:3}
+.p-linha .par{fill:var(--cartao);stroke:var(--pje);stroke-width:5}
+.p-card{position:absolute;width:232px;height:152px;border-radius:12px;background:var(--papel);padding:14px 16px;will-change:transform,opacity}
+.p-card .h{font:800 28px/32px Inter,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between}
+.p-card .h em{font:700 10px/22px "JetBrains Mono",monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;height:22px;border-radius:11px;padding:0 10px;background:var(--pje);color:var(--cartao)}
+.p-card b{display:block;font:800 13px/18px Inter,sans-serif;margin-top:10px;white-space:nowrap}
+.p-card span{display:block;font-size:12px;line-height:17px;color:var(--apoio)}
+.p-card small{display:block;font:600 10px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);margin-top:8px;white-space:nowrap}
+.p-card.hoje{box-shadow:inset 0 0 0 2px var(--pje)}
+.p-card.hoje small{color:var(--pje)}

@@ -1,0 +1,128 @@
+/* ONO · proposta B · Leitora. O ONO é uma máquina de leitura: dois carretéis e uma janela. Os autos são gravados no
+   filme, quadro a quadro; depois o filme volta e passa pela janela, e a tela mostra o quadro que responde.
+   Sem brilho: a cor de trabalho é um âmbar chapado. Medidas em múltiplos de 8; peça redonda tem raio = altura / 2. */
+.mundo-b,.pal-b{--chao:#d6d9d6;--maq:#1c1f22;--maq-2:#2a2e32;--filme:#0c0d0e;--tela:#eef0e4;--tinta-t:#1b1d1c;--claro:#e9ebe6;--fosco:#8f969a;
+  --cartao:#eceeea;--tinta:#1b1e20;--apoio:#646b6d;--fio:rgba(27,30,32,.14);--ambar:#e58a1f;--verde:#2a7355;--ocre:#99600f;--verm:#b63a2b}
+html[data-luz=escuro] .mundo-b,html[data-luz=escuro] .pal-b{--chao:#101213;--maq:#1c1f22;--maq-2:#2a2e32;--tela:#dfe2d5;--cartao:#1c1f22;--tinta:#e7e9e4;--apoio:#8f969a;
+  --fio:rgba(231,233,228,.16);--ambar:#f09a34;--verde:#6cc79e;--ocre:#e3a850;--verm:#f08a79}
+.mundo-b{background:var(--chao);color:var(--tinta);font:400 13px/1.4 Inter,system-ui,sans-serif}
+
+/* topo */
+.mundo-b .topo{position:absolute;left:32px;right:32px;top:24px;height:40px;display:flex;align-items:center}
+.b-simb{width:44px;height:40px}
+.b-simb .cx{fill:var(--tinta)}
+.b-simb .r{fill:none;stroke:var(--chao);stroke-width:2.5}
+.b-simb .f{fill:none;stroke:var(--ambar);stroke-width:2.5;stroke-linejoin:round}
+.b-simb .j{fill:var(--ambar)}
+.b-nome{display:flex;align-items:center;gap:3px;margin-left:12px;color:var(--tinta)}
+.b-nome svg{width:28px;height:28px}
+.b-nome .aro{fill:none;stroke:currentColor;stroke-width:5}
+.b-nome .raio{stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.b-nome b{font:800 35px/28px "JetBrains Mono",monospace;height:28px;display:block;margin-top:-2px}
+.mundo-b .abas{display:flex;gap:6px;margin-left:36px}
+.mundo-b .aba{font:600 11px/32px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--apoio);padding:0 14px;height:32px;border-radius:16px;display:flex;align-items:center;gap:8px}
+.mundo-b .aba.on{background:var(--tinta);color:var(--chao)}
+.mundo-b .aba b{font-weight:700;color:var(--ambar)}
+.mundo-b .no-ar{margin-left:auto;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--apoio);display:flex;align-items:center;gap:8px}
+.mundo-b .no-ar i{width:8px;height:8px;border-radius:4px;background:var(--verde)}
+.mundo-b .ver{margin-left:16px;font:500 11px/1 "JetBrains Mono",monospace;color:var(--apoio)}
+
+/* a máquina */
+.b-maq{position:absolute;left:32px;top:88px;width:584px;height:648px;border-radius:16px;background:var(--maq);color:var(--claro);overflow:hidden}
+.b-rot{position:absolute;left:24px;right:24px;top:20px;display:flex;justify-content:space-between;font:600 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fosco)}
+.b-tit{position:absolute;left:24px;top:44px;font:600 22px/28px Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.b-passos{position:absolute;left:24px;top:84px;display:flex;gap:24px;font:600 10.5px/20px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fosco)}
+.b-passos span{display:flex;align-items:center;gap:8px;transition:color .4s}
+.b-passos span::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--maq-2);transition:background-color .4s}
+.b-passos span.feito{color:var(--claro)}
+.b-passos span.feito::before{background:var(--claro)}
+.b-passos span.agora{color:var(--ambar)}
+.b-passos span.agora::before{background:var(--ambar)}
+
+/* carretéis, filme e janela */
+.b-fita{position:absolute;left:72px;top:156px;width:440px;height:48px;background:var(--filme);overflow:hidden}
+.b-furos{position:absolute;left:-76px;right:-76px;top:3px;height:42px;background:
+  repeating-linear-gradient(90deg,var(--maq-2) 0 6px,transparent 6px 19px) 0 0/100% 4px no-repeat,
+  repeating-linear-gradient(90deg,var(--maq-2) 0 6px,transparent 6px 19px) 0 100%/100% 4px no-repeat}
+.b-q{position:absolute;top:10px;left:186px;width:68px;height:28px;border-radius:2px;border:1px solid #33383c}
+.b-q i{position:absolute;inset:-1px;background:#d9dccf;border-radius:2px}
+.b-q i::before{content:"";position:absolute;left:7px;top:6px;width:22px;height:3px;background:#1b1d1c;box-shadow:0 6px 0 0 rgba(27,29,28,.45),18px 6px 0 0 rgba(27,29,28,.45),0 11px 0 0 rgba(27,29,28,.45),30px 11px 0 0 rgba(27,29,28,.45)}
+.b-q i::after{content:"";position:absolute;left:7px;top:18px;width:40px;height:2px;background:rgba(27,29,28,.45)}
+.b-q.ach i::after{background:var(--ambar);height:3px;top:17px}
+.b-car{position:absolute;top:132px;width:96px;height:96px}
+.b-car.e{left:24px}.b-car.d{left:464px}
+.b-car svg{width:96px;height:96px}
+.b-car .prato{fill:var(--maq-2)}
+.b-car .rolo{fill:var(--filme)}
+.b-car .miolo{fill:var(--ambar)}
+.b-car .fenda{stroke:var(--maq);stroke-width:6;stroke-linecap:round}
+.b-jan{position:absolute;left:250px;top:144px;width:84px;height:72px;pointer-events:none}
+.b-jan::before,.b-jan::after{content:"";position:absolute;left:0;right:0;height:10px;border:3px solid var(--ambar)}
+.b-jan::before{top:0;border-bottom:0;border-radius:4px 4px 0 0}
+.b-jan::after{bottom:0;border-top:0;border-radius:0 0 4px 4px}
+
+/* a tela de leitura */
+.b-tela{position:absolute;left:24px;top:252px;width:536px;height:268px;border-radius:8px;background:var(--tela);color:var(--tinta-t);overflow:hidden}
+.b-pag{position:absolute;left:0;top:0;width:536px;height:268px;padding:22px 32px 0;will-change:transform}
+.b-pag h3{margin:0;display:flex;justify-content:space-between;font:700 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(27,29,28,.6)}
+.b-pag h4{margin:10px 0 12px;font:600 15px/20px Lora,serif;letter-spacing:.08em;text-transform:uppercase}
+.b-pag .ls i{display:block;height:7px;border-radius:3.5px;background:rgba(27,29,28,.14);margin:0 0 12px}
+.b-pag .ach{font:500 17px/24px Lora,serif;margin:-2px 0 8px}
+.b-pag .ach span{background:linear-gradient(var(--ambar),var(--ambar)) 0 100%/0% 4px no-repeat;padding-bottom:3px}
+.b-pe{position:absolute;left:32px;right:32px;bottom:14px;display:flex;justify-content:space-between;font:700 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(27,29,28,.6)}
+.b-pe b{color:#9a5a08;font-weight:700}
+
+/* o visor: a pergunta e a resposta */
+.b-visor{position:absolute;left:24px;top:536px;width:536px;height:96px;border-radius:8px;background:var(--filme);padding:14px 20px;font:500 13px/22px "JetBrains Mono",monospace}
+.b-visor div{display:flex;gap:16px;white-space:nowrap}
+.b-visor small{flex:none;width:76px;font:700 10px/22px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fosco)}
+.b-visor .r small{color:var(--ambar)}
+.b-visor .r span{color:#fff;font-weight:600}
+.b-visor .f{font-size:11px;color:var(--fosco)}
+.b-visor .f b{margin-left:auto;color:#6cc79e;font-weight:700;letter-spacing:.1em}
+.b-cursor{display:inline-block;width:7px;height:14px;background:var(--ambar);margin-left:2px;vertical-align:-2px}
+
+/* coluna da direita */
+.b-dir{position:absolute;left:652px;top:88px;width:682px}
+.mundo-b .perg{height:48px;border-radius:24px;background:var(--cartao);border:1px solid var(--fio);display:flex;align-items:center;padding:0 6px 0 24px}
+.mundo-b .perg-t{flex:1;color:var(--apoio);font-size:13px}
+.mundo-b .perg-b{height:36px;border-radius:18px;padding:0 22px;background:var(--ambar);color:#17110a;font:700 11px/36px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.b-cab{display:flex;justify-content:space-between;margin:16px 0 8px;font:600 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio)}
+.b-lin{height:64px;margin-bottom:8px;border-radius:8px;background:var(--cartao);display:grid;grid-template-columns:64px 212px 1fr 96px;align-items:center;transition:background-color .4s,box-shadow .4s}
+.b-lin svg{width:32px;height:32px;margin-left:20px;color:var(--apoio)}
+.b-lin svg .aro{fill:none;stroke:currentColor;stroke-width:3}
+.b-lin svg .rolo{fill:currentColor;display:none}
+.b-lin svg .raio{stroke:currentColor;stroke-width:3;stroke-linecap:round;display:none}
+.b-lin svg .pausa{stroke:currentColor;stroke-width:3;stroke-linecap:round;fill:none;display:none}
+.b-lin .quem{min-width:0}
+.b-lin .quem b{display:block;font:700 13px/18px Inter,sans-serif;white-space:nowrap}
+.b-lin .quem span{font:500 10.5px/16px "JetBrains Mono",monospace;color:var(--apoio);letter-spacing:-.02em;white-space:nowrap}
+.b-lin .oque{min-width:0;padding-right:12px}
+.b-lin .oque small{display:block;font-size:11px;line-height:15px;color:var(--apoio)}
+.b-lin .oque span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:600 12.5px/17px Inter,sans-serif;overflow:hidden}
+.b-lin .est{font:700 10px/14px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio);text-align:right;padding-right:16px}
+.b-lin .est small{display:block;font-weight:500;letter-spacing:.04em;text-transform:none;font-size:10.5px}
+.b-lin.pronto svg{color:var(--tinta)}
+.b-lin.pronto svg .rolo{display:block}
+.b-lin.pronto .est{color:var(--verde)}
+.b-lin.espera svg,.b-lin.espera .est,.b-lin.espera .oque span{color:var(--ocre)}
+.b-lin.espera .oque span{font-weight:500;font-size:12px}
+.b-lin.espera svg .pausa{display:block}
+.b-lin.fila .oque span{color:var(--apoio);font-weight:500}
+.b-lin.mesa{box-shadow:inset 0 0 0 2px var(--ambar)}
+.b-lin.mesa svg,.b-lin.mesa .est{color:var(--ambar)}
+.b-lin.mesa svg .raio{display:block}
+.b-lin.vez{box-shadow:inset 0 0 0 2px var(--tinta)}
+.mundo-b .falha{margin-top:16px;border-radius:8px;background:var(--cartao);padding:16px 20px;box-shadow:inset 0 0 0 2px var(--verm)}
+.mundo-b .falha-c{font:700 10.5px/14px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--verm)}
+.mundo-b .falha-n{font:700 13px/18px Inter,sans-serif;margin-top:8px}
+.mundo-b .falha-n span{font:500 11px/16px "JetBrains Mono",monospace;color:var(--apoio);margin-left:12px}
+.mundo-b .falha-m{font-size:12.5px;line-height:18px;color:var(--apoio);margin-top:2px}
+.mundo-b .falha-b{display:flex;gap:8px;margin-top:12px}
+.mundo-b .bt{height:32px;line-height:30px;border-radius:16px;padding:0 18px;border:1px solid var(--tinta);font:700 10.5px/30px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.mundo-b .bt.on{background:var(--tinta);color:var(--cartao)}
+
+/* o número do processo, na tela, enquanto o ONO localiza */
+.b-loc{position:absolute;left:0;right:0;top:92px;text-align:center}
+.b-loc small{display:block;font:700 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(27,29,28,.6)}
+.b-loc span{display:block;font:600 24px/36px "JetBrains Mono",monospace;height:36px;letter-spacing:-.01em}

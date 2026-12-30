@@ -1,0 +1,56 @@
+/* ONO · uma identidade por aba. O que todas as telas dividem: fontes, o quadro de 1366 x 768, os óculos do topo,
+   as abas e a barra de baixo da prévia. As cores de cada mundo ficam em mundo-a, mundo-b e mundo-c.
+   As fontes são Inter, Lora e JetBrains Mono, todas de licença livre (OFL), guardadas na pasta fontes. */
+@font-face{font-family:Inter;src:url(../fontes/InterVariable.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Lora;src:url(../fontes/Lora-Variable.ttf) format("truetype");font-weight:400 700;font-display:block}
+@font-face{font-family:Lora;src:url(../fontes/Lora-Italic-Variable.ttf) format("truetype");font-weight:400 700;font-style:italic;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url(../fontes/JetBrainsMono-Variable.ttf) format("truetype");font-weight:100 800;font-display:block}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#101010}
+#moldura{position:absolute;inset:0 0 48px 0;overflow:hidden}
+#palco{position:absolute;left:0;top:0;width:1366px;height:768px;transform-origin:0 0;overflow:hidden;background:#101010}
+.tela{position:absolute;inset:0;overflow:hidden;visibility:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.tela.viva{visibility:visible;z-index:1}
+.tela.entra{visibility:visible;z-index:2}
+.tela p,.tela h2{margin:0}
+.tela svg{display:block;flex:none}
+
+/* a marca: os óculos e o nome. Ficam no mesmo lugar em todas as abas */
+.topo .marca{display:flex;align-items:center;gap:10px;flex:none}
+.oculos{width:64px;height:40px;overflow:visible}
+.o-l,.o-p,.o-h{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.o-marca{fill:none;stroke-width:6}
+.o-r{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.o-t{fill:none;stroke-width:3.5;stroke-linecap:round}
+.mundo-a .oculos,.mundo-a .nome{color:var(--tinta)}
+.mundo-a .o-b,.mundo-a .o-c{display:none}
+.mundo-a .o-marca{stroke:var(--marca)}
+.mundo-a .nome{font:700 33px/40px Lora,serif;letter-spacing:.04em}
+.mundo-b .oculos,.mundo-b .nome{color:var(--tinta)}
+.mundo-b .o-a,.mundo-b .o-c{display:none}
+.mundo-b .oculos>.o-p{stroke:var(--ambar)}
+.mundo-b .nome{font:800 30px/40px "JetBrains Mono",monospace}
+.mundo-c .oculos,.mundo-c .nome{color:var(--tinta)}
+.mundo-c .o-a,.mundo-c .o-b,.mundo-c .oculos>.o-p{display:none}
+.mundo-c .o-t{stroke:var(--pje)}
+.mundo-c .o-pt{fill:var(--pje)}
+.mundo-c .nome{font:800 32px/40px Inter,sans-serif;letter-spacing:-.02em}
+
+/* as abas são botões: clicar troca de tela */
+.topo .aba{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;font-family:inherit;cursor:pointer;white-space:nowrap}
+.topo .aba:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* os aros das lentes, durante a troca de aba */
+#lentes{position:absolute;left:0;top:0;width:1366px;height:768px;z-index:5;pointer-events:none;visibility:hidden;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round}
+
+/* a barra de baixo é só da prévia */
+#troca{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;
+  font:500 12px/1 Inter,system-ui,sans-serif;color:#bdbdbd;background:#101010;white-space:nowrap}
+#troca button{height:32px;padding:0 14px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:none;color:#cfcfcf;font:inherit;cursor:pointer}
+#troca button.on{background:#e6e6e6;color:#101010;border-color:#e6e6e6}
+#troca .sep{width:1px;height:16px;background:rgba(255,255,255,.2);margin:0 8px}
+#troca .nota{margin-left:16px;color:#8c8c8c;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:720px){#troca .nota{display:none}#troca button{padding:0 10px}}
+html.v-gif #troca{display:none}
+html.v-gif #moldura{inset:0}

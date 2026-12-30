@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-dir="r" data-luz="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONO · propostas de identidade</title>
+<meta name="claude:search" content="Propostas de identidade visual para o ONO, o programa que consulta processos nos tribunais: Autos, Leitora e Linha. Cada uma mostra a mesma tela de pedidos no meio de uma fila, com símbolo, nome, cores e movimento próprios, em laço de 12 segundos. Dá para trocar de proposta e de claro para escuro. Protótipo de interface com dados de exemplo.">
+<link rel="stylesheet" href="estatico/comum.css">
+<link rel="stylesheet" href="estatico/a-autos.css">
+<link rel="stylesheet" href="estatico/b-leitora.css">
+<link rel="stylesheet" href="estatico/c-linha.css">
+<link rel="stylesheet" href="estatico/resumo.css">
+</head>
+<body>
+<div id="moldura"><div id="palco">
+  <section class="dir" id="dir-r" aria-label="As três propostas, lado a lado"></section>
+  <section class="dir" id="dir-a" aria-label="Proposta A, Autos"></section>
+  <section class="dir" id="dir-b" aria-label="Proposta B, Leitora"></section>
+  <section class="dir" id="dir-c" aria-label="Proposta C, Linha"></section>
+</div></div>
+<nav id="troca" aria-label="Trocar de proposta">
+  <button type="button" data-ir="r">As três</button>
+  <span class="sep"></span>
+  <button type="button" data-ir="a">A · Autos</button>
+  <button type="button" data-ir="b">B · Leitora</button>
+  <button type="button" data-ir="c">C · Linha</button>
+  <span class="sep"></span>
+  <button type="button" data-luz="claro">Claro</button>
+  <button type="button" data-luz="escuro">Escuro</button>
+  <span class="nota">Prévia de design. Dados de exemplo.</span>
+</nav>
+<script src="estatico/comum.js"></script>
+<script src="estatico/a-autos.js"></script>
+<script src="estatico/b-leitora.js"></script>
+<script src="estatico/c-linha.js"></script>
+<script src="estatico/resumo.js"></script>
+<script>ONO.comeca();</script>
+</body>
+</html>

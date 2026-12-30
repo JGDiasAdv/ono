@@ -1,0 +1,58 @@
+ONO · uma identidade por aba
+30/12/2026 · segunda rodada
+
+RECUSADA PELO IAN EM 30/12/2026. Fica só de registro: não seguir este desenho.
+Palavras dele: "MANTENHA TUDO IGUAL APENAS O QUE ESTÁ NO CANTO DA PRIMEIRA PAGINA VOCÊ ALTERA COMO ESTAVA O RESTANTE
+IGUAL A PROPOSTA INICIAL". A que vale está na pasta "proposta-com-oculos".
+
+O que é
+A prévia do ONO com as três propostas juntas, como o Ian pediu: cada aba tem uma cara própria, e a marca é
+uma só, os óculos do ONO, sempre no mesmo lugar.
+É só prévia de design. Nada daqui foi colocado no programa.
+Todos os nomes, números de processo, datas, audiências e respostas são inventados. Nenhuma senha aparece: só pontos.
+
+Qual cara vai em qual aba
+Pedidos         papel     a pasta de autos na mesa; os óculos do ONO passam pelas linhas da folha que responde
+Configurações   papel     a mesma pasta, com a ficha do ONO presa no grampo
+Ao vivo         máquina   a leitora de filme trabalhando, e a fita com o que o ONO faz, linha por linha
+Senhas          máquina   o cofre com as três senhas, na ordem em que o ONO tenta
+Tribunais       mapa      a rede de linhas que sai dos óculos; uma linha por sistema, uma parada por tribunal
+Pauta           mapa      o dia como uma linha, das 8h às 17h; cada audiência é uma parada
+Pedidos ficou no papel porque foi o que o Ian escolheu. As outras cinco são sugestão e podem trocar de lugar.
+
+Os óculos
+O aro é sempre o mesmo. Dentro das lentes, cada mundo põe o seu sinal: no papel, o marca-texto; na máquina, os
+raios do carretel, que giram com o filme; no mapa, o ponto que vai de uma lente à outra.
+Ao trocar de aba, a tela nova aparece por dentro das duas lentes, que crescem a partir dos óculos do topo.
+
+Atenção: os óculos e as telas não são os do ONO de verdade
+O ONO não está instalado neste computador, e o pacote dele não foi achado aqui nem no Drive.
+Os óculos foram redesenhados de memória, na mesma linha: redondos, de traço exato. As telas foram desenhadas a
+partir de como o ONO funciona (as etapas, o tribunal em manutenção, a falha com motivo, "Enviar PDF do processo",
+as três senhas, o Infinitum e o Astrea, os cinco temas). O que há dentro de cada aba é de exemplo.
+Com o pacote do ONO (o zip da versão mais nova), os óculos de verdade e as telas reais entram no lugar.
+
+Como abrir
+Dois cliques em "ONO.html". Clique nas abas, lá em cima, para trocar de tela.
+Embaixo há Claro, Escuro e "Passear pelas abas", que troca de aba sozinho.
+
+Arquivos
+ONO.html                    a prévia viva
+Passeio pelas abas.gif      as seis abas, uma depois da outra, com a troca pelas lentes (36 segundos)
+imagens\                    uma foto de cada aba, a folha com as seis e um momento da troca
+estatico\                   os estilos e os movimentos
+fontes\                     Inter, JetBrains Mono e Lora (licença livre OFL, textos na pasta)
+
+O que foi conferido
+As seis abas, no claro e no escuro, em tela de 1366 por 768, sem erro na página. A troca de Pedidos para
+Ao vivo, quadro a quadro. O clique numa aba e o botão Escuro. Janela estreita (a tela encolhe inteira) e o modo
+de movimento reduzido do Windows (a tela aparece parada, já pronta).
+Não foi conferido: a abertura do programa e os cinco temas que o ONO tem hoje (cada mundo vem só no claro e no
+escuro).
+
+O que não muda
+Nenhuma regra do ONO foi trocada. Falha nunca aparece como "sem novidade"; tribunal em manutenção é espera,
+não erro. Nada do que foi retirado do ONO voltou: linhas e luz no fundo, faixa de contadores e barra lateral.
+Sem brilho e sem neon.
+
+A primeira rodada (as três propostas separadas) continua na pasta "ONO - propostas de identidade".

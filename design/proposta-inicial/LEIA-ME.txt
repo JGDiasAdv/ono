@@ -1,0 +1,49 @@
+ONO · propostas de identidade
+30/12/2026
+
+O que é
+Três caminhos de identidade para o ONO, cada um aplicado à mesma tela de pedidos, no meio de uma fila.
+É só prévia de design. Nada daqui foi colocado no programa.
+Todos os nomes, números de processo, datas e respostas são inventados.
+
+Atenção: a tela não é a do ONO de verdade
+O ONO não está instalado neste computador, e o pacote dele não foi achado aqui nem no Drive.
+A tela foi desenhada a partir de como o ONO funciona: as etapas Localizar, Baixar, Responder e Pronto, o tribunal
+em manutenção, a falha com o motivo e o botão "Enviar PDF do processo". Os nomes das abas, o campo de perguntar
+e os outros textos são de exemplo. Com o pacote do ONO (o zip da versão mais nova), a proposta escolhida é
+redesenhada em cima da tela real, com os textos de verdade.
+
+Como abrir
+Dois cliques em "Propostas.html". Embaixo da tela há botões para trocar de proposta e de claro para escuro.
+A cena dura 12 segundos e se repete: o ONO localiza o processo, baixa os autos do tribunal, lê e responde.
+
+A ideia comum
+O nome ONO são dois círculos e uma ligação. Cada proposta lê o nome de um jeito.
+
+A · Autos    Dois furos e o grampo. Cada pedido é uma pasta de autos aberta na mesa. As folhas chegam do tribunal,
+             são presas no grampo e numeradas. O ONO folheia tudo, passa o marca-texto no trecho que responde e
+             prende a resposta por cima.
+B · Leitora  Dois carretéis e a janela. O ONO é uma máquina de leitura. Os autos são gravados num filme, um quadro
+             por documento. O filme volta, passa pela janela e para no quadro que responde. A resposta sai no visor.
+C · Linha    Duas paradas e o trilho. Cada pedido é uma linha de metrô: Localizar, Baixar, Responder, Pronto.
+             A cor é o sistema do tribunal. O carrinho anda um pouco a cada documento e a resposta chega como bilhete.
+
+Nas três, o pedido que falhou diz o motivo e nunca aparece como "sem novidade"; o tribunal em manutenção
+aparece como espera, não como erro.
+
+Arquivos
+Propostas.html            a prévia viva (abre no quadro "As três")
+A - Autos.gif             a cena gravada (há um GIF para cada proposta)
+imagens\                  fotos de cada proposta, no claro e no escuro, e o quadro "As três"
+estatico\                 os estilos e os movimentos de cada proposta
+fontes\                   Inter, JetBrains Mono e Lora (licença livre OFL, textos na pasta)
+
+O que foi conferido
+As três propostas e o quadro "As três", no claro e no escuro, em tela de 1366 por 768, sem erro na página.
+Não foi conferido: janela estreita, as outras abas, a abertura do programa e os cinco temas que o ONO tem hoje
+(Ai Meu Deus, Acerola, Goiaba, Morango e Abacaxi): cada proposta vem só no claro e no escuro.
+Essas telas serão desenhadas no caminho que for escolhido.
+
+O que não muda
+Nenhuma regra do ONO foi trocada. Nenhuma proposta traz de volta o que foi retirado dele: linhas e luz no
+fundo, faixa de contadores e barra lateral. Não há brilho nem neon em nenhuma das três.

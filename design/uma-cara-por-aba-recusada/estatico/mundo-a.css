@@ -1,0 +1,108 @@
+/* ONO · proposta A · Autos. Cada pedido é uma pasta de autos: as folhas chegam do tribunal, são presas no grampo e
+   numeradas; o ONO folheia, passa o marca-texto no trecho que responde e prende a resposta por cima.
+   Medidas em múltiplos de 8; peça redonda tem raio = altura / 2. */
+.mundo-a,.pal-a{--mesa:#dfe3da;--pardo:#cda56b;--pardo-2:#b98f55;--folha:#fbf7ec;--tinta-f:#24211c;--cartao:#f6f4ec;--tinta:#22241f;--apoio:#6c7067;
+  --fio:rgba(34,36,31,.14);--verde:#2c6a4d;--ocre:#9a5f14;--verm:#b23c2c;--marca:#ffe04a;--metal:#8b8a84}
+html[data-luz=escuro] .mundo-a,html[data-luz=escuro] .pal-a{--mesa:#191d1a;--pardo:#9a7848;--pardo-2:#83653a;--folha:#efe9d9;--cartao:#242a26;--tinta:#e9ece4;--apoio:#98a094;
+  --fio:rgba(233,236,228,.16);--verde:#6fc39a;--ocre:#e0a54c;--verm:#ef8a78;--marca:#ffe04a;--metal:#a9a8a1}
+.mundo-a{background:var(--mesa);color:var(--tinta);font:400 13px/1.4 Inter,system-ui,sans-serif}
+
+/* topo */
+.mundo-a .topo{position:absolute;left:32px;right:32px;top:24px;height:40px;display:flex;align-items:center}
+.a-simb{width:44px;height:40px;color:var(--tinta)}
+.a-simb .marca{fill:var(--marca);transform-origin:11px 0}
+.a-nome{display:flex;align-items:center;gap:3px;margin-left:12px;color:var(--tinta)}
+.a-nome svg{width:28px;height:28px}
+.a-nome circle{fill:none;stroke:currentColor;stroke-width:7}
+.a-nome b{font:700 38px/28px Lora,serif;height:28px;display:block;margin-top:-1px}
+.mundo-a .abas{display:flex;gap:28px;margin-left:40px}
+.mundo-a .aba{position:relative;font-weight:600;font-size:13px;color:var(--apoio);display:flex;align-items:center;gap:6px}
+.mundo-a .aba.on{color:var(--tinta-f)}
+.mundo-a .aba.on::before{content:"";position:absolute;left:-8px;right:-8px;top:-3px;bottom:-3px;background:var(--marca);border-radius:3px;z-index:-1;transform:rotate(-1deg)}
+.mundo-a .aba{z-index:0}
+.mundo-a .aba b{font:600 11px/16px "JetBrains Mono",monospace;padding:0 5px;border-radius:4px;border:1px solid currentColor}
+.mundo-a .no-ar{margin-left:auto;font-size:12px;color:var(--apoio);display:flex;align-items:center;gap:8px}
+.mundo-a .no-ar i{width:8px;height:8px;border-radius:4px;background:var(--verde)}
+.mundo-a .ver{margin-left:16px;font:500 11px/1 "JetBrains Mono",monospace;color:var(--apoio)}
+
+/* coluna da esquerda: a pasta na mesa */
+.a-esq{position:absolute;left:32px;top:88px;width:584px}
+.a-rot{display:flex;justify-content:space-between;font:600 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio)}
+.a-tit{font:italic 500 27px/36px Lora,serif;margin-top:8px;height:36px;white-space:nowrap}
+.a-passos{display:flex;gap:4px;margin-top:12px}
+.a-passos span{flex:1;font-size:11.5px;line-height:16px;color:var(--apoio);padding-top:10px;position:relative}
+.a-passos span::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--fio)}
+.a-passos span::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--tinta);transform:scaleX(0);transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.a-passos span.feito::after,.a-passos span.agora::after{transform:none}
+.a-passos span.feito,.a-passos span.agora{color:var(--tinta)}
+
+.a-pasta{position:absolute;left:32px;top:224px;width:584px;height:520px}
+.a-corpo{position:absolute;left:0;top:16px;width:584px;height:488px;background:var(--pardo);border-radius:12px}
+.a-corpo::before{content:"";position:absolute;left:216px;top:0;bottom:0;width:1px;background:var(--pardo-2)}
+.a-orelha{position:absolute;left:424px;top:-8px;width:128px;height:25px;border-radius:8px 8px 0 0;background:var(--pardo);font:700 11px/24px "JetBrains Mono",monospace;letter-spacing:.14em;text-align:center;color:var(--tinta-f)}
+/* a etiqueta da capa, do lado de dentro */
+.a-etq{position:absolute;left:16px;top:40px;width:184px;background:var(--folha);color:var(--tinta-f);border-radius:4px;padding:16px 12px 16px 14px}
+.a-etq small{display:block;font:600 9.5px/12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(36,33,28,.55)}
+.a-etq .num{font:600 10.5px/16px "JetBrains Mono",monospace;height:16px;margin:4px 0 12px;white-space:nowrap;letter-spacing:-.02em}
+.a-etq .parte{font:700 13px/17px Inter,sans-serif}
+.a-etq .contra{font:400 12px/17px Inter,sans-serif;margin-top:2px}
+.a-etq .vara{font:400 11.5px/16px Inter,sans-serif;color:rgba(36,33,28,.7);margin-top:12px;padding-top:12px;border-top:1px dashed rgba(36,33,28,.25)}
+.a-nota{position:absolute;left:24px;top:296px;width:160px;padding:14px 16px 18px;background:var(--marca);color:var(--tinta-f);transform:rotate(-2.5deg);border-radius:2px}
+.a-nota small{display:block;font:600 9.5px/12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.a-nota span{font:italic 500 17px/22px Lora,serif}
+.a-fls{position:absolute;left:16px;bottom:16px;width:184px;font:600 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-f);opacity:.75}
+
+/* as folhas, presas pelo grampo de cima */
+.a-folhas{position:absolute;left:232px;top:30px;width:336px;height:446px;perspective:1300px;perspective-origin:50% 0}
+.a-f{position:absolute;inset:0;background:var(--folha);color:var(--tinta-f);border-radius:3px;border:1px solid rgba(36,33,28,.1);padding:52px 28px 0;transform-origin:50% 18px;will-change:transform,opacity}
+.a-f h3{margin:0;font:600 12.5px/18px Lora,serif;letter-spacing:.1em;text-transform:uppercase}
+.a-f .fl{position:absolute;right:22px;top:44px;font:700 10.5px/14px "JetBrains Mono",monospace;color:#b23c2c;border:1.5px solid #b23c2c;border-radius:4px;padding:1px 6px;transform:rotate(-4deg)}
+.a-f .ls{margin-top:14px;position:relative}
+.a-f .ls i{display:block;height:7px;border-radius:3.5px;background:rgba(36,33,28,.13);margin:6.5px 0 13px}
+.a-f .ach{font:500 14.5px/20px Lora,serif;margin:-2px 0 6px}
+.a-f .ach span{background:linear-gradient(var(--marca),var(--marca)) 0 0/0% 100% no-repeat;padding:1px 0}
+.a-f .regua{position:absolute;left:-10px;right:-10px;top:0;height:20px;border-radius:3px;background:rgba(36,33,28,.07);opacity:0}
+.a-furo{position:absolute;top:11px;width:14px;height:14px;border-radius:7px;background:var(--pardo);border:3px solid var(--metal);z-index:20}
+.a-furo.e{left:121px}.a-furo.d{left:201px}
+.a-trilho{position:absolute;left:128px;top:15px;width:80px;height:6px;border-radius:3px;background:var(--metal);z-index:19}
+
+/* a resposta, presa por cima das folhas */
+.a-resp{position:absolute;left:240px;top:318px;width:336px;background:#fff;color:var(--tinta-f);border-radius:3px;padding:16px 20px 16px;z-index:30;border-top:6px solid #2c6a4d;opacity:0;will-change:transform,opacity}
+.a-resp small{display:flex;justify-content:space-between;font:600 9.5px/12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(36,33,28,.55)}
+.a-resp small b{color:#2c6a4d;font-weight:700}
+.a-resp p{font:italic 500 19px/26px Lora,serif;margin-top:8px;min-height:52px}
+.a-resp em{display:block;font:500 10.5px/14px "JetBrains Mono",monospace;font-style:normal;color:rgba(36,33,28,.6);margin-top:8px}
+.a-clipe{position:absolute;left:28px;top:-22px;width:16px;height:40px;z-index:31}
+
+/* coluna da direita: perguntar, a lista e o que precisa de gente */
+.a-dir{position:absolute;left:652px;top:88px;width:682px}
+.mundo-a .perg{height:48px;border-radius:24px;background:var(--cartao);border:1px solid var(--fio);display:flex;align-items:center;padding:0 6px 0 24px}
+.mundo-a .perg-t{flex:1;color:var(--apoio);font-size:13px}
+.mundo-a .perg-b{height:36px;border-radius:18px;padding:0 22px;background:var(--tinta);color:var(--mesa);font-weight:600;font-size:12.5px;line-height:36px}
+.a-cab{display:flex;justify-content:space-between;margin:16px 0 8px;font:600 10.5px/16px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio)}
+.a-lin{height:64px;margin-bottom:8px;border-radius:10px;background:var(--cartao);display:grid;grid-template-columns:76px 208px 1fr 92px;align-items:center;position:relative;transition:background-color .4s,box-shadow .4s}
+.a-lin .aba-t{align-self:stretch;border-radius:10px 0 0 10px;background:var(--pardo);color:var(--tinta-f);font:700 11px/64px "JetBrains Mono",monospace;text-align:center;letter-spacing:.06em}
+.a-lin .quem{padding-left:16px;min-width:0}
+.a-lin .quem b{display:block;font:700 13px/18px Inter,sans-serif;white-space:nowrap}
+.a-lin .quem span{font:500 11px/16px "JetBrains Mono",monospace;color:var(--apoio);letter-spacing:-.02em}
+.a-lin .oque{min-width:0;padding-right:12px}
+.a-lin .oque small{display:block;font-size:11px;line-height:15px;color:var(--apoio)}
+.a-lin .oque span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font:italic 500 13px/17px Lora,serif;overflow:hidden}
+.a-lin .est{font:700 10px/14px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio);text-align:right;padding-right:16px}
+.a-lin .est small{display:block;font-weight:500;letter-spacing:.04em;text-transform:none;font-size:10.5px}
+.a-lin.pronto .est{color:var(--verde)}
+.a-lin.espera .est{color:var(--ocre)}
+.a-lin.espera .oque span{color:var(--ocre);font-style:normal;font-family:Inter,sans-serif;font-size:12px;font-weight:500}
+.a-lin.fila .oque span,.a-lin.mesa .oque span{color:var(--apoio);font-style:normal;font-family:Inter,sans-serif;font-size:12.5px}
+.a-lin.mesa{background:transparent;box-shadow:inset 0 0 0 1px var(--fio)}
+.a-lin.mesa .aba-t{background:var(--tinta);color:var(--mesa)}
+.a-lin.mesa .oque span{color:var(--tinta)}
+.a-lin.vez{box-shadow:inset 0 0 0 2px var(--tinta)}
+.mundo-a .falha{margin-top:16px;border-radius:10px;background:var(--cartao);padding:16px 20px;border-left:6px solid var(--verm)}
+.mundo-a .falha-c{font:700 10.5px/14px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--verm)}
+.mundo-a .falha-n{font:700 13px/18px Inter,sans-serif;margin-top:8px}
+.mundo-a .falha-n span{font:500 11px/16px "JetBrains Mono",monospace;color:var(--apoio);margin-left:12px}
+.mundo-a .falha-m{font-size:12.5px;line-height:18px;color:var(--apoio);margin-top:2px}
+.mundo-a .falha-b{display:flex;gap:8px;margin-top:12px}
+.mundo-a .bt{height:32px;line-height:30px;border-radius:16px;padding:0 18px;border:1px solid var(--tinta);font-weight:600;font-size:12.5px}
+.mundo-a .bt.on{background:var(--tinta);color:var(--cartao)}

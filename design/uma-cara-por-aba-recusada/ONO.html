@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-luz="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONO · uma identidade por aba</title>
+<meta name="claude:search" content="Prévia de design do ONO, o programa que consulta processos nos tribunais. A marca são os óculos, e cada aba tem uma cara própria: Pedidos e Configurações em papel, Ao vivo e Senhas em máquina, Tribunais e Pauta em mapa de linhas. Clicar numa aba troca a tela por dentro das lentes dos óculos. Protótipo de interface com dados de exemplo.">
+<link rel="stylesheet" href="estatico/base.css">
+<link rel="stylesheet" href="estatico/mundo-a.css">
+<link rel="stylesheet" href="estatico/mundo-b.css">
+<link rel="stylesheet" href="estatico/mundo-c.css">
+<link rel="stylesheet" href="estatico/telas.css">
+</head>
+<body>
+<div id="moldura"><div id="palco"><svg id="lentes" viewBox="0 0 1366 768" aria-hidden="true"><circle/><circle/><path/></svg></div></div>
+<nav id="troca" aria-label="Opções da prévia">
+  <button type="button" data-luz="claro">Claro</button>
+  <button type="button" data-luz="escuro">Escuro</button>
+  <span class="sep"></span>
+  <button type="button" data-tour="1">Passear pelas abas</button>
+  <span class="nota">Clique nas abas do ONO, lá em cima. Prévia de design, com dados de exemplo.</span>
+</nav>
+<script src="estatico/base.js"></script>
+<script src="estatico/pedidos.js"></script>
+<script src="estatico/config.js"></script>
+<script src="estatico/aovivo.js"></script>
+<script src="estatico/senhas.js"></script>
+<script src="estatico/tribunais.js"></script>
+<script src="estatico/pauta.js"></script>
+<script>ONO.comeca();</script>
+</body>
+</html>
