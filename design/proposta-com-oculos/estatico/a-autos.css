@@ -9,8 +9,14 @@ html[data-luz=escuro] #dir-a,html[data-luz=escuro] .pal-a{--mesa:#191d1a;--pardo
 
 /* topo */
 #dir-a .topo{position:absolute;left:32px;right:32px;top:24px;height:40px;display:flex;align-items:center}
-.a-simb{width:64px;height:40px;flex:none;overflow:visible;color:var(--tinta)}
-.a-simb .marca{fill:none;stroke:var(--marca);stroke-width:6}
+/* os óculos de verdade do ONO, no tamanho em que o programa os mostra no topo (70 por 28) */
+.a-simb{width:70px;height:28px;flex:none;overflow:visible;color:var(--tinta)}
+.a-simb .t{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.a-simb .n{stroke-width:1.8}
+.a-simb .cheio{fill:var(--folha)}
+.a-simb .iris{fill:#1a1a1a}
+.a-simb .luz{fill:#fff}
+.a-simb .estrela{fill:var(--marca);opacity:.45}
 .a-nome{display:flex;align-items:center;gap:3px;margin-left:12px;color:var(--tinta)}
 .a-nome svg{width:28px;height:28px}
 .a-nome circle{fill:none;stroke:currentColor;stroke-width:7}

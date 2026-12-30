@@ -4,22 +4,25 @@ ONO · propostas de identidade, com os óculos no canto
 O que é
 A proposta inicial do ONO, igual ao que era: as três telas (A · Autos, B · Leitora, C · Linha) e o quadro "As três".
 Uma coisa só mudou, como o Ian pediu: o símbolo do canto da primeira tela (A · Autos, a da pasta) deixou de ser a
-folhinha e passou a ser os óculos do ONO. O marca-texto, que antes passava na folhinha, agora passa por dentro
-das lentes quando a resposta é achada.
+folhinha e passou a ser os óculos do ONO.
 É só prévia de design. Nada daqui foi colocado no programa. Todos os dados são inventados.
 
+Os óculos são os de verdade
+O desenho é o do programa, sem mudar nenhuma medida: vem de desenho/oculos.py (função linear), do ONO 1.17.0.
+São as duas lentes, as dobras das hastes, o "N" entre as lentes, a íris, o ponto de luz e a estrela.
+O tamanho é o que o programa usa no topo: 70 por 28.
+Só as cores são desta proposta: traço na cor da tinta, lente na cor da folha, estrela na cor do marca-texto.
+Os olhos ficam parados. A estrela está sempre inteira e no centro da lente; quando o ONO acha a resposta, ela
+acende no lugar, sem se mexer.
+Antes desta versão os óculos eram um redesenho de memória, com o marca-texto dentro das lentes. Isso saiu.
+
 O que foi conferido (antes e depois, ponto a ponto, em tela de 1366 por 768)
-B · Leitora e C · Linha: iguais, sem um ponto de diferença.
-A · Autos, no claro e no escuro: só muda a faixa do topo, do símbolo até as abas. Como os óculos são 20 pontos mais
-largos que a folhinha, o nome ONO e as abas foram 20 pontos para a direita. A pasta, as folhas, a lista de pedidos
+B · Leitora e C · Linha: iguais à proposta inicial, sem um ponto de diferença.
+A · Autos, no claro e no escuro: só muda a faixa do topo, do símbolo até as abas. Como os óculos são 26 pontos mais
+largos que a folhinha, o nome ONO e as abas foram 26 pontos para a direita. A pasta, as folhas, a lista de pedidos
 e todo o resto ficaram no mesmo lugar.
 "As três": só muda o símbolo da proposta A, que é o mesmo do canto.
 Sem erro na página.
-
-Atenção: os óculos não são o desenho do ONO de verdade
-O ONO não está instalado neste computador e o pacote dele não foi achado aqui. Os óculos foram redesenhados de
-memória: redondos, de traço exato. Com o pacote do ONO (o zip da versão mais nova), o desenho de verdade entra
-no lugar.
 
 Como abrir
 Dois cliques em "Propostas.html". Embaixo dá para trocar de proposta e de claro para escuro.
@@ -32,5 +35,5 @@ imagens\                   as fotos das telas e "O canto, antes e depois"
 estatico\, fontes\         os estilos, os movimentos e as letras (Inter, JetBrains Mono e Lora, licença livre OFL)
 
 Outras pastas
-"ONO - propostas de identidade": a proposta inicial, intocada, com a folhinha.
-"ONO - uma identidade por aba": a tentativa de uma cara por aba, que o Ian recusou. Fica só de registro.
+A proposta inicial, intocada, com a folhinha.
+A tentativa de uma cara por aba, que o Ian recusou. Fica só de registro.

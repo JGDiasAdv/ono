@@ -70,9 +70,12 @@ A cena de 12 segundos (localizar, baixar, ler, responder, pronto) está em `esta
 
 - **A prévia é referência, não código para colar.** Ela usa `innerHTML` e script dentro do HTML, que a página do ONO
   não aceita. No ONO a interface é gerada: o desenho entra por lá.
-- **Os óculos da prévia não são os do ONO.** Foram redesenhados de memória (redondos, traço exato). Use os óculos de
-  verdade, que já estão no programa (há um `desenho/oculos.py` neste repositório; a sessão de design viu só o nome,
-  não o conteúdo). Da prévia aproveite só a ideia: o marca-texto acende dentro das lentes quando a resposta é achada.
+- **Os óculos da prévia são os do ONO.** O desenho foi copiado de `desenho/oculos.py` (função `linear`, ONO 1.17.0),
+  sem mudar medida, no tamanho do topo do programa (70 por 28). Só as cores são da proposta: traço na cor da tinta,
+  lente na cor da folha, estrela na cor do marca-texto. No programa, use o desenho que já existe, não o da prévia.
+- **A estrela é a assinatura do Ian.** Ele pediu que ela nunca fique deslocada. Na prévia os olhos ficam parados, a
+  estrela está sempre inteira e no centro da lente, e acende no lugar quando a resposta é achada. Se no programa o
+  olhar passeia e leva a estrela junto, pergunte a ele antes de manter isso nesta cara.
 - Todos os nomes, números de processo, datas e respostas da prévia são inventados. Os nomes das abas, a versão no
   topo ("v1.12.1") e os textos da tela também são de exemplo: valem os do programa.
 - Nenhuma regra do ONO muda. Falha nunca vira "sem novidade"; tribunal em manutenção é espera, não erro; senha nunca

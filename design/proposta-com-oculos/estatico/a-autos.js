@@ -6,11 +6,17 @@
   'use strict';
   var O = W.ONO, U = O.u, P3 = O.PEDIDOS[2], R = {};
 
-  /* O símbolo do canto: os óculos do ONO, no lugar da folha da primeira proposta. Redesenhados de memória (o programa
-     não está neste computador): aro redondo, de traço exato. O marca-texto passa por dentro das lentes. */
-  var SIMB = '<svg class="a-simb" viewBox="0 0 64 40" aria-hidden="true"><path class="marca" d="M9 24h16"/><path class="marca" d="M39 24h16"/>' +
-    '<g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="17" cy="22" r="11.5"/><circle cx="47" cy="22" r="11.5"/>' +
-    '<path d="M27.7 17.7Q32 13.4 36.3 17.7"/><path d="M6.3 17.7L2.5 13.6M57.7 17.7L61.5 13.6"/></g></svg>';
+  /* O símbolo do canto: os óculos do ONO, os de verdade, no lugar da folha da primeira proposta.
+     O desenho é o do programa (desenho/oculos.py, função linear, ONO 1.17.0), sem mudar nenhuma medida: duas lentes de
+     raio 15 com centro em -20 e 20, as dobras das hastes, o "N" entre as lentes, a íris, o ponto de luz e a estrela.
+     Só as cores são as desta proposta. Os olhos ficam parados: a estrela está sempre inteira e no centro da lente. */
+  var LENTE = '<circle class="cheio" r="15"/><path class="t" d="M-15 0A15 15 0 1 1 15 0A15 15 0 1 1 -15 0Z"/><path class="t" d="M13.27 -7H17.90A2 2 0 0 1 19.90 -5V5"/>';
+  var OLHO = '<circle class="iris" r="8"/><circle class="luz" cx="-3.1" cy="-3.1" r="1.4"/>' +
+    '<path class="estrela" transform="scale(0.2121)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/>';
+  var SIMB = '<svg class="a-simb" viewBox="-40.9 -16.36 81.8 32.72" aria-hidden="true">' +
+    '<g transform="translate(-20 0) scale(-1 1)">' + LENTE + '</g><g transform="translate(20 0)">' + LENTE + '</g>' +
+    '<g transform="translate(-20 0)">' + OLHO + '</g><g transform="translate(20 0)">' + OLHO + '</g>' +
+    '<path class="t n" d="M-3.25 4.8V-4.8L3.25 4.8V-4.8"/></svg>';
   var ARO = '<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/></svg>';
   var NOME = '<span class="a-nome" role="img" aria-label="ONO">' + ARO + '<b>N</b>' + ARO + '</span>';
 
@@ -50,10 +56,10 @@
     R.simb = el.querySelector('.a-simb');
   }
 
-  /* o símbolo: o marca-texto passa por dentro das duas lentes quando a resposta é achada */
+  /* o símbolo: quando a resposta é achada, a estrela das duas lentes acende, sem sair do lugar */
   function mexe(svg, e) {
-    var m = svg.querySelectorAll('.marca'), k = U.inout(U.rampa(e.le, .78, 1)) * (1 - e.fim);
-    m[0].style.strokeDasharray = m[1].style.strokeDasharray = (16 * k).toFixed(2) + ' 16';
+    var m = svg.querySelectorAll('.estrela'), k = U.inout(U.rampa(e.le, .78, 1)) * (1 - e.fim);
+    m[0].style.opacity = m[1].style.opacity = (.45 + .55 * k).toFixed(3);
   }
 
   function pinta(e) {

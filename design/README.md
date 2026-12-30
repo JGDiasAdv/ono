@@ -33,8 +33,8 @@ Cada pasta de prévia abre sozinha: baixe a pasta e dê dois cliques no arquivo 
 
 ## Avisos
 
-- Os óculos das prévias **não são os do ONO**. Foram redesenhados de memória, porque o programa não estava no
-  computador da sessão de design. Os de verdade estão no programa.
+- Em `proposta-com-oculos`, os óculos **são os do ONO**: o desenho vem de `desenho/oculos.py` (função `linear`), sem
+  mudar medida; só as cores são da proposta. Na pasta recusada os óculos ainda são um redesenho de memória.
 - A versão que aparece no topo das prévias ("v1.12.1"), os nomes das abas e todos os textos são de exemplo.
 - Nomes, números de processo, datas e respostas são inventados. Nenhuma senha aparece: só pontos.
 - As letras são Inter, Lora e JetBrains Mono, de licença livre (OFL). As licenças estão em cada pasta `fontes`.
