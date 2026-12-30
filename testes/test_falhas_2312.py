@@ -15,7 +15,7 @@ def _porta():
 
 
 def _abrir(base, porta, *a):
-    return subprocess.Popen([sys.executable, "-c", "import sys; from ono import painel, tribunais; tribunais.Tribunais.ligar = lambda s: None; painel.abrir_janela = lambda porta: print('JANELA', flush=True); sys.argv += " + repr(list(a)) + "; painel.principal()"],
+    return subprocess.Popen([sys.executable, "-c", "import sys; from ono import painel, tribunais; tribunais.Tribunais.ligar = lambda s: None; from ono import janela; janela.disponivel = lambda: True; janela.Janela._propria = lambda s: (print('JANELA', flush=True), s.saindo.wait()); sys.argv += " + repr(list(a)) + "; painel.principal()"],
                             cwd=RAIZ, env={**os.environ, "ONO_DADOS": str(base), "ONO_PORTA": str(porta)}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 
 
@@ -25,7 +25,8 @@ def test_dois_cliques_no_mesmo_segundo_abrem_um_ono_so(tmp_path):
         assert ate(lambda: sum(x.poll() is None for x in ps) == 1, 60), [x.poll() for x in ps]   # os outros esperam ele atender e saem
         time.sleep(1); assert sum(x.poll() is None for x in ps) == 1
         assert (tmp_path / "ono.log").read_text(encoding="utf-8").count(" aberto") == 1
-        x = _abrir(tmp_path, porta); assert x.wait(40) == 0 and "JANELA" in x.stdout.read()   # já aberto: só mostra a janela
+        x = _abrir(tmp_path, porta); assert x.wait(40) == 0 and "JANELA" not in x.stdout.read()
+        dono = next(x for x in ps if x.poll() is None); assert "JANELA" in dono.stdout.readline()   # já aberto: quem mostra a janela é ele
     finally:
         for x in ps: x.kill()
     y = _abrir(tmp_path, porta, "--sem-janela")   # caiu sem fechar direito: a trava não fica para trás

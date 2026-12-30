@@ -34,8 +34,8 @@ class Astrea:
         self.auth = None
         self.user = None
         self._lotes = []
-        self.page.on("request", self._req)
-        self.page.on("response", self._resp)
+        self.ctx.on("request", self._req)      # em todas as abas: o login pode terminar em outra
+        self.ctx.on("response", self._resp)
 
     def _req(self, req):
         if self.auth is None and req.url.startswith(API) and req.headers.get("authorization"):

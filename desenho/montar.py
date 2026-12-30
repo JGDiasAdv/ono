@@ -168,26 +168,26 @@ function capsula(anima) {
   if (!anima) nav.classList.remove('pronta');
   if (!anima) ind.replaceChildren(...$$('#abas button').map(x => { const c = h('span', {class: 'pl'}); c.innerHTML = x.innerHTML; c.querySelectorAll('[id]').forEach(y => y.removeAttribute('id')); return c; }));
   const rb = b.getBoundingClientRect(), ri = ind.getBoundingClientRect();
-  ind.style.clipPath = `inset(${rb.top - ri.top}px ${ri.right - rb.right}px ${ri.bottom - rb.bottom}px ${rb.left - ri.left}px round ${rb.height / 2}px)`;
+  ind.style.clipPath = Caras.nova() ? Caras.recorte(ri, rb) : `inset(${rb.top - ri.top}px ${ri.right - rb.right}px ${ri.bottom - rb.bottom}px ${rb.left - ri.left}px round ${rb.height / 2}px)`;
   if (!anima) void ind.offsetWidth;
   nav.classList.add('pronta'); nav.classList.toggle('rola', nav.scrollWidth > nav.clientWidth + 1);
   const l = b.offsetLeft - 4, r = l + b.offsetWidth + 8;   // janela estreita: a linha das abas rola até a escolhida
   if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollTo({left: l < nav.scrollLeft ? l : r - nav.clientWidth, behavior: anima && !calmo() ? 'smooth' : 'auto'});
 }
-function ir(nova) {
+function ir(nova, junto) {   // junto: a cara inteira já está se dissolvendo na outra, e a tela não desliza
   const bs = $$('#abas button'), de = bs.findIndex(b => b.dataset.aba === aba), para = bs.findIndex(b => b.dataset.aba === nova), primeira = !aba;
-  aba = nova;
+  aba = nova; Caras.vestir(nova);
   $$('[data-tela]').forEach(s => { s.hidden = s.dataset.tela !== nova; });
   bs.forEach(b => { b.classList.toggle('on', b.dataset.aba === nova); b.setAttribute('aria-selected', b.dataset.aba === nova); });
-  capsula(!primeira);
+  capsula(!primeira && !junto);
   $('#tela').scrollTo(0, 0); trocando = true; desenhar(true); trocando = false;
-  if (primeira || de === para || calmo()) return;
+  if (primeira || junto || de === para || calmo()) return;
   // a tela nova chega do lado da aba clicada, junto com a cápsula
   $(`[data-tela="${nova}"]`).animate([{opacity: 0, transform: `translateX(${Math.sign(para - de) * 16}px)`}, {opacity: 1, transform: 'none'}], {duration: 250, easing: CURVA.entra});
 }
 '''+j[k:]
 r("$('#tema').addEventListener('click', () => { aplicarTema(mostrarTema()[0]); mostrarTema(); });","""$('#tema').addEventListener('click', () => {
-  const muda = () => { aplicarTema(mostrarTema()[0], true); mostrarTema(); };
+  const muda = () => { aplicarTema(mostrarTema()[0], true); mostrarTema(); Caras.trocouTema(); };
   if (document.startViewTransition && !calmo()) document.startViewTransition(muda); else muda();   // um tema se dissolve no outro
 });""")
 i=j.index("/* ---------------------------------------------------------------- abertura */"); k=j.index("\natualizar();\nlet batida")
@@ -209,7 +209,7 @@ const LEITURA = (() => {
   return {quadros: q.map(({t: em, ...k}) => ({...k, offset: em / t})), duracao: t};
 })();
 let olhos = [], passo = 1;
-const ler = espera => { if (!calmo()) olhos = $$('.oculos .olhar').map(o => o.animate(LEITURA.quadros, {duration: LEITURA.duracao, delay: espera, iterations: Infinity, fill: 'backwards'})); };
+const ler = espera => { if (!calmo() && !Caras.nova()) olhos = $$('.oculos .olhar').map(o => o.animate(LEITURA.quadros, {duration: LEITURA.duracao, delay: espera, iterations: Infinity, fill: 'backwards'})); };
 function ritmo(trabalhando) {   // trabalhando, lê mais depressa; o ritmo muda sem o olhar pular de lugar
   const novo = trabalhando ? 1.5 : 1;
   if (novo !== passo) { passo = novo; olhos.forEach(a => a.updatePlaybackRate(novo)); }
@@ -236,7 +236,7 @@ function revelar(direto) {
   const cena = $('#cena');
   if (direto) { corpo.classList.remove('abrindo'); cena.remove(); return; }
   // O óculos e o nome já são os do canto: só voltam para casa, juntos, na mesma curva. Não há troca de peça no fim.
-  const o = $('#oculos'), de = getComputedStyle(o).transform, voos = [['#ia-voa', '#h-ia'], ['.t5', '#h-n']].map(([s, d]) => [$(s), $(d), $(s).getBoundingClientRect(), $(d).getBoundingClientRect()]);
+  const o = $('#oculos'), de = getComputedStyle(o).transform, voos = [['#ia-voa', '#h-ia'], ['.t5', '#h-n']].filter(v => $(v[1]).offsetWidth).map(([s, d]) => [$(s), $(d), $(s).getBoundingClientRect(), $(d).getBoundingClientRect()]);
   corpo.classList.remove('abrindo');
   const viagem = {duration: 850, easing: CURVA.viagem, fill: 'backwards'};
   o.animate([{transform: de}, {transform: 'none'}], viagem);
@@ -273,14 +273,16 @@ def icone(fundo, desenho, css): return f'<svg xmlns="http://www.w3.org/2000/svg"
 for t,(f,pa,ti,ar) in {'jg-escuro':('#121b2b','#18243a','#faf8f2','#bea152'),'jg-claro':('#faf8f2','#faf8f2','#233954','#bea152'),'editorial-claro':('#faf9f5','#faf9f5','#141413','#d97757'),'editorial-escuro':('#1a1918','#262624','#faf9f5','#d97757')}.items():
     (P/f'icone-{t}.svg').write_text(icone(f,O.oculos(quadros=1),f'.traco{{stroke:{ti}}}.papel{{fill:{pa}}}.pupila{{fill:{ti};stroke:none}}.ponto{{fill:{pa};stroke:{ti}}}.estrela{{fill:{ar};opacity:.9}}'))
 t=(B/'tema.js').read_text(encoding='utf-8')
-i=t.index('const TEMAS'); t=t[:i]+"""const TEMAS = [['', 'Ai Meu Deus'], ['editorial-claro', 'Acerola'], ['editorial-escuro', 'Goiaba'], ['jg-claro', 'Morango'], ['jg-escuro', 'Abacaxi']];
+i=t.index('const TEMAS'); t=t[:i]+"""const TEMAS = [['claro', 'Claro'], ['escuro', 'Escuro'], ['', 'Ai Meu Deus'], ['editorial-claro', 'Acerola'], ['editorial-escuro', 'Goiaba'], ['jg-claro', 'Morango'], ['jg-escuro', 'Abacaxi']];
 function aplicarTema(id, guardar) {
-  if (id) document.documentElement.dataset.tema = id; else delete document.documentElement.dataset.tema;
-  document.getElementById('icone').href = id ? `icone-${id}.svg` : 'icone.svg';   // a janela usa o ícone do tema
-  if (guardar) try { localStorage.setItem('ono-tema-escolhido', id); } catch { /* sem armazenamento: volta ao padrão na próxima vez */ }
+  const d = document.documentElement.dataset, nova = id === 'claro' || id === 'escuro';   // Claro e Escuro são a identidade nova: três caras, conforme a aba. Os outros cinco ficam como sempre foram.
+  if (id && !nova) d.tema = id; else delete d.tema;
+  if (nova) { d.luz = id; d.cara = d.cara || 'a'; } else { delete d.luz; delete d.cara; }
+  document.getElementById('icone').href = id && !nova ? `icone-${id}.svg` : 'icone.svg';   // a janela usa o ícone do tema
+  if (guardar) try { localStorage.setItem('ono-identidade', id); } catch { /* sem armazenamento: volta ao padrão na próxima vez */ }
 }
 let temaGuardado = null;
-try { temaGuardado = localStorage.getItem('ono-tema-escolhido'); } catch { /* idem */ }
-aplicarTema(TEMAS.some(t => t[0] === temaGuardado) ? temaGuardado : '');
+try { temaGuardado = localStorage.getItem('ono-identidade'); } catch { /* idem */ }
+aplicarTema(TEMAS.some(t => t[0] === temaGuardado) ? temaGuardado : 'claro');
 """
 (P/'tema.js').write_text(t,encoding='utf-8')

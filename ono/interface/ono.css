@@ -142,6 +142,7 @@ label.pl{position:relative;color:color-mix(in srgb,var(--texto) 88%,var(--fundo)
 .prs>.rot{margin:0 0 calc(1.5*var(--e));font-size:11px;line-height:16px;letter-spacing:.14em;text-transform:uppercase}
 .prs{margin-bottom:calc(2*var(--e))}.pr{padding:0 0 calc(2*var(--e))}.pr+.pr{padding-top:calc(2*var(--e));border-top:1px solid var(--fio)}.pr p{margin:var(--e) 0 0}
 .pr-t{display:flex;align-items:center;gap:var(--e);flex-wrap:wrap;margin-bottom:calc(.5*var(--e))}.pr-t strong{font:600 14px/22px Inter,"Segoe UI",sans-serif}.pr-t .num{margin-left:auto;font-size:12px;color:var(--cinza)}.pr.fora .pr-t strong{font-weight:400;color:var(--cinza)}
+.esc{display:flex;align-items:center;gap:var(--e);margin:0;min-width:0;color:var(--texto);cursor:pointer}.esc input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--texto)}
 .pr .dupla{align-items:center;gap:calc(2*var(--e))}.pr .dupla .pl{flex:none}
 /* selo: o texto acompanha sempre o ponto. Altura 22, raio 11; o ponto de 6 fica a 8 da ponta, como em cima e embaixo */
 .selo{--s:var(--texto);display:inline-flex;align-items:center;gap:6px;height:22px;border-radius:11px;padding:0 calc(8px + 11px*var(--corte) - 1px) 0 7px;border:1px solid color-mix(in srgb,var(--texto) 26%,transparent);background:color-mix(in srgb,var(--texto) 9%,transparent);font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap;flex:none}

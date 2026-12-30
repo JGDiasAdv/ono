@@ -81,11 +81,6 @@ def ler() -> dict:
     }
 
 
-def navegador() -> str:
-    """O navegador escolhido no Robô PJe (vem na importação). Vazio: o Edge, como no robô."""
-    return _ini().get("robo", "navegador", fallback="").strip().lower()
-
-
 def salvar(novo: dict) -> None:
     """Confere tudo antes de gravar. Erro sai como ValueError com a frase que aparece na tela."""
     cfg = _ini()
@@ -416,7 +411,7 @@ def apagar_acesso() -> None:
     c = cpf()
     if c:
         rp.apagar_credenciais(c)
-    for perfil in ("perfil_tribunal", *(f"perfil_tribunal-{n}" for n in range(2, 10)), "perfil_ono", "perfil_ono-2", "perfil_ono-3", "perfil_astrea_ono", "perfil_navegador", "perfil_chrome_fixo", "perfil_astrea"):
+    for perfil in ("perfil_proprio", *(f"perfil_proprio-{n}" for n in range(2, 10)), "perfil_tribunal", *(f"perfil_tribunal-{n}" for n in range(2, 10)), "perfil_ono", "perfil_ono-2", "perfil_ono-3", "perfil_astrea_ono", "perfil_navegador", "perfil_chrome_fixo", "perfil_astrea"):
         shutil.rmtree(K.DADOS_MOTOR / perfil, ignore_errors=True)
         shutil.rmtree(K.DADOS_MOTOR / f"{perfil}-reserva", ignore_errors=True)
     (K.DADOS_MOTOR / "astrea_processos.json").unlink(missing_ok=True)

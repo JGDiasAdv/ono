@@ -416,7 +416,7 @@ def test_busca_curta_no_infinitum_avisa_e_o_drive_completa(p):
         resp(localizar={"estado": "localizado", "candidatos": [cand(N1, "infinitum"), cand(N2, "drive")]}); e = buscar()
         assert [c["processo"] for c in e["candidatos"]] == [N1] and "Procurei só no Infinitum" in e["ressalva_busca"] and "pode ter outros" in e["ressalva_busca"], e
         assert "Drive" not in " ".join(chamada()); p.fila.cancelar(e["id"])
-        resp(localizar={"estado": "nao-encontrado", "candidatos": []}); e = buscar(); assert e["etapa"] == "falhou" and "Procurei só no Infinitum" in e["motivo"], e
+        p.fila.ja_consultados = lambda b: []; resp(localizar={"estado": "nao-encontrado", "candidatos": []}); e = buscar(); del p.fila.ja_consultados; assert e["etapa"] == "falhou" and "Procurei só no Infinitum" in e["motivo"], e
         p.acao("config", {"usar_drive": True})
         resp(localizar={"estado": "escolher", "consultados": ["infinitum", "drive"], "candidatos": [cand(N1, "infinitum", "drive"), cand(N2, "drive"), cand(n3, "drive")]}); e = buscar()
         assert [c["processo"] for c in e["candidatos"]] == [N1, N2, n3] and K.ler_json(K.PEDIDOS / e["id"] / "pedido.json")["usar_drive"] is True, e

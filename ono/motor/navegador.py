@@ -2,9 +2,10 @@
 """
 O navegador do ONO.
 
-- Nos tribunais, o mesmo do Robô PJe: o Edge do computador (ou o que estiver em config.ini), com janela e perfil próprio. Vários TRTs recusam
-  navegador sem janela com erro 403 (22/12/2026). A janela fica fora da área visível, para não atrapalhar quem trabalha; a página aparece
-  dentro do ONO (Espelho). A identificação é a do próprio navegador: nada é trocado nem disfarçado.
+- Em tudo, o Chromium que vem com o ONO, na pasta dele. O Edge e o Chrome do computador são só reserva, para quando ele não foi baixado.
+- Nos tribunais ele abre com janela e perfil próprio, porque vários TRTs recusam navegador sem janela com erro 403 (22/12/2026). A janela fica
+  fora da área visível e fora da barra de tarefas (Recolher), e a página aparece dentro do ONO (Espelho). A identificação é a do próprio
+  navegador, que continua dizendo que é automatizado: nada é trocado nem disfarçado.
 - No Astrea e para transformar documento em PDF, o Chromium do ONO, sem janela, também como no robô.
 - No máximo duas páginas abertas: a principal e a última que o site abriu por conta própria.
 """
@@ -22,9 +23,84 @@ def com_janela():
     return os.name == "nt" or bool(os.environ.get("DISPLAY"))
 
 
-def dos_tribunais(preferido=""):
-    """A mesma escolha do Robô PJe: o navegador do config.ini, senão o Edge. O Chromium do ONO é o último recurso."""
-    return list(dict.fromkeys([c for c in (preferido,) if c in ("msedge", "chrome")] + ["msedge", "chrome", "chromium"]))
+PROPRIO = ("chromium", "msedge", "chrome")   # primeiro o do ONO; os outros, só se ele não estiver instalado ou não abrir
+
+
+class Recolher(threading.Thread):
+    """Tira da barra de tarefas as janelas que este processo abriu nos tribunais e devolve para longe as que o site abrir na tela.
+    Só olha para os navegadores filhos deste processo: o Edge e o Chrome da pessoa nunca são tocados."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.vistas, self.nossos, self.fim = set(), {}, threading.Event()
+
+    def run(self):
+        while not self.fim.wait(.15):
+            try:
+                self.uma_vez()
+            except Exception as e:   # sem isto a pesquisa anda do mesmo jeito, só com um botão a mais na barra
+                _anotar("janela", "barra de tarefas", e)
+                return
+
+    @staticmethod
+    def pais():
+        """{processo: quem o abriu}"""
+        import ctypes
+        from ctypes import wintypes as w
+
+        class Entrada(ctypes.Structure):
+            _fields_ = [("tam", w.DWORD), ("uso", w.DWORD), ("pid", w.DWORD), ("heap", ctypes.c_void_p), ("mod", w.DWORD), ("fios", w.DWORD), ("pai", w.DWORD),
+                        ("base", w.LONG), ("marcas", w.DWORD), ("exe", w.WCHAR * 260)]
+        k = ctypes.WinDLL("kernel32", use_last_error=True)
+        k.CreateToolhelp32Snapshot.restype = w.HANDLE
+        k.Process32FirstW.argtypes = k.Process32NextW.argtypes = [w.HANDLE, ctypes.POINTER(Entrada)]
+        k.CloseHandle.argtypes = [w.HANDLE]
+        foto, e, r = k.CreateToolhelp32Snapshot(2, 0), Entrada(), {}
+        e.tam = ctypes.sizeof(Entrada)
+        tem = k.Process32FirstW(foto, ctypes.byref(e))
+        while tem:
+            r[e.pid] = e.pai
+            tem = k.Process32NextW(foto, ctypes.byref(e))
+        k.CloseHandle(foto)
+        return r
+
+    def nosso(self, pid):
+        if pid not in self.nossos:
+            pais, p, passos = self.pais(), pid, 0
+            while p and p != os.getpid() and passos < 12:
+                p, passos = pais.get(p, 0), passos + 1
+            self.nossos[pid] = p == os.getpid()
+        return self.nossos[pid]
+
+    def uma_vez(self):
+        import ctypes
+        from ctypes import wintypes as w
+        u, achadas = ctypes.WinDLL("user32"), []
+        u.GetWindowLongPtrW.restype, u.GetWindowLongPtrW.argtypes = ctypes.c_ssize_t, [w.HWND, ctypes.c_int]
+        u.SetWindowLongPtrW.argtypes = [w.HWND, ctypes.c_int, ctypes.c_ssize_t]
+        u.ShowWindow.argtypes = [w.HWND, ctypes.c_int]
+        u.SetWindowPos.argtypes = [w.HWND, w.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, w.UINT]
+        PROC = ctypes.WINFUNCTYPE(w.BOOL, w.HWND, w.LPARAM)
+
+        def cada(h, _):
+            if h not in self.vistas and u.IsWindowVisible(w.HWND(h)):
+                nome, pid = ctypes.create_unicode_buffer(64), w.DWORD()
+                u.GetClassNameW(w.HWND(h), nome, 64)
+                u.GetWindowThreadProcessId(w.HWND(h), ctypes.byref(pid))
+                if nome.value == "Chrome_WidgetWin_1" and self.nosso(pid.value):
+                    achadas.append(h)
+                self.vistas.add(h)
+            return True
+        u.EnumWindows(PROC(cada), 0)
+        for h in achadas:
+            r = w.RECT()
+            u.GetWindowRect(w.HWND(h), ctypes.byref(r))
+            if r.left > -10000:
+                u.SetWindowPos(h, None, -32000, -32000, 0, 0, 0x0001 | 0x0004 | 0x0010)   # sem mudar tamanho, ordem nem foco
+            estilo = u.GetWindowLongPtrW(h, -20)
+            u.ShowWindow(h, 0)                                        # a barra só esquece o botão quando a janela some e volta
+            u.SetWindowLongPtrW(h, -20, (estilo | 0x80) & ~0x40000)   # janela de ferramenta: sem botão na barra e fora do Alt+Tab
+            u.ShowWindow(h, 8)                                        # volta sem pegar o foco
 
 
 ESPERA_PERFIL = 4      # segundos até tentar de novo a mesma pasta, que pode estar sendo solta agora
@@ -70,10 +146,22 @@ def abrir(pw, perfil, **extra):
     return _abrir(pw, perfil, True, ("chromium", "chrome", "msedge"), [], extra)
 
 
-def abrir_tribunal(pw, perfil, preferido="", **extra):
-    """O navegador das pesquisas, aberto como o Robô PJe abre."""
+def abrir_tribunal(pw, perfil, **extra):
+    """O navegador das pesquisas: o do ONO, com janela, longe da vista."""
     janela = com_janela()
-    return _abrir(pw, perfil, not janela, dos_tribunais(preferido), LONGE if janela else [], extra)
+    recolher = _recolher()
+    ctx, page = _abrir(pw, perfil, not janela, PROPRIO, LONGE if janela else [], extra)
+    if recolher:
+        ctx.on("close", lambda *_: recolher.fim.set())
+    return ctx, page
+
+
+def _recolher():
+    if os.name != "nt":
+        return None
+    r = Recolher()
+    r.start()
+    return r
 
 
 def _abrir_perfil(tentar, perfil, canais):
@@ -109,10 +197,13 @@ def abrir_impressor(pw):
     return _lancar(lambda canal: pw.chromium.launch(channel=canal, headless=True))
 
 
-def abrir_para_conferir(pw, preferido=""):
+def abrir_para_conferir(pw):
     """Sem sessão, só para olhar a página de entrada: o mesmo navegador das pesquisas, porque é ele que o tribunal vai receber."""
-    janela = com_janela()
-    return _lancar(lambda canal: pw.chromium.launch(channel=canal, headless=not janela, args=["--mute-audio", *(LONGE if janela else [])]), dos_tribunais(preferido))
+    janela, recolher = com_janela(), _recolher()
+    nav = _lancar(lambda canal: pw.chromium.launch(channel=canal, headless=not janela, args=["--mute-audio", *(LONGE if janela else [])]), PROPRIO)
+    if recolher:
+        nav.on("disconnected", lambda *_: recolher.fim.set())
+    return nav
 
 
 class Espelho:

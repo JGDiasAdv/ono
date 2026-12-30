@@ -101,7 +101,7 @@ const listaAstrea = p => E.astrea.total ? botao('Procurar também no Astrea', 'r
 const alerta = t => h('div', {class: 'al'}, h('span', {'aria-hidden': 'true'}, '!'), h('span', {}, t));
 /* Cartão que não mudou é reaproveitado: não pisca, e quem está escrevendo nele não perde o lugar. */
 function cartao(lista, p, fechado) {
-  const naVez = E.agora.pedidos.includes(p.id), k = lista + p.id, marca = JSON.stringify([p, fechado, abertos.has(p.id), naVez, p.falta_astrea && E.astrea.total]);
+  const naVez = E.agora.pedidos.includes(p.id), k = lista + p.id, marca = JSON.stringify([p, fechado, abertos.has(p.id), naVez, p.falta_astrea && E.astrea.total, Caras.nova()]);
   if (!feitos.has(k) || feitos.get(k).marca !== marca) feitos.set(k, {marca, no: comId(cartaoPedido(p, fechado), p.id)});
   return feitos.get(k).no;
 }
@@ -183,11 +183,30 @@ function resposta(p, itens) {
 }
 const emTexto = r => [r.resposta, ...(r.secoes || []).map(s => s.titulo.toUpperCase() + '\n' + s.itens.map(i => `${i.rotulo}: ${i.texto}`).join('\n'))].join('\n\n');
 
+/* Escolher vários: o que foi marcado fica guardado enquanto o programa está aberto, mesmo se o cartão for refeito. */
+const escolhidos = new Map(), horaDe = t => t.slice(11, 16);
+const outrosDoCliente = p => { const seu = c => p.processos.includes(c.processo), donos = new Set((p.candidatos || []).filter(seu).map(c => nomeSimples(c.cliente)).filter(Boolean)); return (p.candidatos || []).filter(c => !seu(c) && donos.has(nomeSimples(c.cliente))); };
+function escolha(p, pode) {
+  if (!escolhidos.has(p.id)) escolhidos.set(p.id, new Set(pode.filter(c => c.digitado || pode.length === 1).map(c => c.processo)));
+  const sim = escolhidos.get(p.id), caixas = new Map(), dito = h('span', {}), nota = h('p', {class: 'c pq'}); let todosB = null, alvo = [], rotulo = '';
+  const consultar = h('button', {class: 'pl on', type: 'button', onclick: ev => fazer(ev.currentTarget, 'escolher', {id: p.id, processos: pode.map(c => c.processo).filter(n => sim.has(n))}).then(mostra)}, dito);
+  function mostra() {
+    caixas.forEach((x, n) => { x.checked = sim.has(n); });
+    dito.textContent = !sim.size ? 'Marque os processos' : sim.size === 1 ? 'Consultar 1 processo' : `Consultar ${sim.size} processos`; consultar.disabled = !sim.size;
+    nota.hidden = sim.size < 6; nota.textContent = `São ${Math.ceil(sim.size / 5)} pedidos de até 5 processos. O ONO trabalha neles ao mesmo tempo, e cada um traz a sua resposta.`;
+    if (todosB) todosB.textContent = alvo.every(c => sim.has(c.processo)) ? 'desmarcar todos' : rotulo;
+  }
+  const r = {nota, consultar,
+    caixa: n => { const x = h('input', {type: 'checkbox', onchange: () => { if (x.checked) sim.add(n); else sim.delete(n); mostra(); }}); caixas.set(n, x); mostra(); return x; },
+    todos: (quais, inteiro) => { alvo = quais; rotulo = inteiro ? 'marcar todos' : `marcar os ${quais.length} não arquivados`;
+      todosB = h('button', {class: 'lk', type: 'button', onclick: () => { if (alvo.every(c => sim.has(c.processo))) sim.clear(); else alvo.forEach(c => sim.add(c.processo)); mostra(); }}); mostra(); return todosB; }};
+  mostra(); return r;
+}
 function cartaoPedido(p, fechado) {
   const r = p.resposta, cli = (p.candidatos || []).find(c => c.processo === p.processos[0]);
   const titulo = cli && cli.cliente || p.busca, pronto = p.etapa === 'pronto' && r, recolhido = pronto && fechado && !abertos.has(p.id), itens = pronto && !recolhido && processos(p), el = h('article', {class: 'cd ped' + (itens || p.leu && ATIVOS.includes(p.etapa) ? ' novo' : '')});
   const l1 = pronto && (r.linhas || []).length === 1 && Linha.vista(praLinha(p, r.linhas[0]));
-  el.append(h('div', {class: 'cab'}, h('h2', {}, titulo), h('span', {class: 'pl mot'}, p.origem === 'liz' ? 'Pedido da Liz' : p.pergunta), l1 && (recolhido || p.processos.length === 1) && selo(l1.selo), h('span', {class: 'quando'}, (p.etapa === 'pronto' ? '' : (p.espera ? 'Esperando o tribunal' : ETAPA[p.etapa]) + ', ') + quando(p.criado))));
+  el.append(h('div', {class: 'cab'}, h('h2', {}, titulo), h('span', {class: 'pl mot'}, p.origem === 'liz' ? 'Pedido da Liz' : p.pergunta), p.parte && h('span', {class: 'c pq'}, `parte ${p.parte[0]} de ${p.parte[1]}`), l1 && (recolhido || p.processos.length === 1) && selo(l1.selo), h('span', {class: 'quando'}, (p.etapa === 'pronto' ? '' : (p.espera ? 'Esperando o tribunal' : ETAPA[p.etapa]) + ', ') + quando(p.criado))));
   const acoes = h('div', {class: 'linha-b'});
   if (ATIVOS.includes(p.etapa)) {
     const naVez = E.agora.pedidos.includes(p.id);
@@ -201,12 +220,12 @@ function cartaoPedido(p, fechado) {
     if (p.ressalva_busca) el.append(alerta(p.ressalva_busca));
     const nomes = new Set(p.candidatos.map(c => nomeSimples(c.cliente)).filter(Boolean)), ordem = [...p.candidatos].sort((a, b) => !!b.digitado - !!a.digitado || (seloDoCadastro(a.situacao) === 'Arquivado') - (seloDoCadastro(b.situacao) === 'Arquivado'));
     if (nomes.size > 1) el.append(alerta(`Há ${nomes.size} nomes diferentes nesta busca. Confirme CPF ou telefone antes de escolher.`));
-    el.append(h('div', {class: 'prs'}, h('div', {class: 'rot'}, ordem.length === 1 ? '1 processo' : ordem.length + ' processos'), ordem.map(c => h('section', {class: 'pr'},
-      h('div', {class: 'pr-t'}, selo(seloDoCadastro(c.situacao)), h('strong', {}, c.cliente || (c.digitado ? 'O número que você digitou' : 'Cliente sem nome no cadastro')), h('span', {class: 'num'}, c.processo)),
+    const pode = ordem.filter(c => c.atende !== false), vivos = pode.filter(c => seloDoCadastro(c.situacao) !== 'Arquivado'), m = escolha(p, pode);
+    el.append(h('div', {class: 'prs'}, h('div', {class: 'rot'}, ordem.length === 1 ? '1 processo' : ordem.length + ' processos', nomes.size < 2 && vivos.length > 1 && [' ', m.todos(vivos, vivos.length === pode.length)]), ordem.map(c => h('section', {class: 'pr'},
+      h('div', {class: 'pr-t'}, h('label', {class: 'esc'}, c.atende !== false && m.caixa(c.processo), selo(seloDoCadastro(c.situacao)), h('strong', {}, c.cliente || (c.digitado ? 'O número que você digitou' : 'Cliente sem nome no cadastro'))), h('span', {class: 'num'}, c.processo)),
       h('div', {class: 'dupla'}, h('span', {class: 'c'}, [c.digitado && c.cliente && 'o que você digitou', c.parte_contraria && 'x ' + c.parte_contraria, c.tribunal, c.situacao, c.encontrado_em.length && 'no ' + c.encontrado_em.map(x => x[0].toUpperCase() + x.slice(1)).join(' e no ')].filter(Boolean).join(' · ')),
-        c.atende === false ? h('span', {class: 'c pq'}, 'O ONO ainda não baixa deste tribunal') : botao('Usar este', 'escolher', {id: p.id, processo: c.processo}))))));
-    const vivos = ordem.filter(c => seloDoCadastro(c.situacao) !== 'Arquivado' && c.atende !== false).length;
-    if (nomes.size === 1 && vivos > 1) acoes.append(botao(vivos > 5 ? 'Consultar os 5 primeiros' : `Consultar todos os ${vivos}`, 'escolher', {id: p.id, processo: 'todos'}, 'on'));
+        c.atende === false ? h('span', {class: 'c pq'}, 'O ONO ainda não baixa deste tribunal') : ordem.length > 1 && botao('Só este', 'escolher', {id: p.id, processo: c.processo}))))));
+    if (pode.length) { el.append(m.nota); acoes.append(m.consultar); }
     if (p.falta_astrea) acoes.append(listaAstrea(p));
     acoes.append(botao('Nenhum destes', 'cancelar', {id: p.id}));
   } else if (pronto) {
@@ -219,16 +238,19 @@ function cartaoPedido(p, fechado) {
       (r.pdfs || []).forEach((f, i) => acoes.append(botao(r.pdfs.length > 1 ? `Abrir PDF ${i + 1}` : 'Abrir PDF', 'abrir', {arquivo: f})));
       acoes.append(copiar('Copiar resposta', () => emTexto(r)),
         p.tipo !== 'autos' && p.origem !== 'liz' && botao('Ler o processo inteiro', 'aprofundar', {id: p.id}) || '',
+        outrosDoCliente(p).length ? botao(outrosDoCliente(p).length === 1 ? 'Consultar o outro processo' : `Escolher entre os outros ${outrosDoCliente(p).length}`, 'outros', {id: p.id}) : '',
         h('button', {class: 'pl', onclick: () => { $('#busca').value = p.processos.join(' '); $('#pergunta').value = ''; ir('consultar'); $('#pergunta').focus(); }}, 'Perguntar mais'),
         fechado && h('button', {class: 'pl', onclick: () => { abertos.delete(p.id); desenhar(true); }}, 'Recolher') || '');
     }
   } else if (['falhou', 'cancelado'].includes(p.etapa)) {
     el.append(alerta(p.motivo));
-    if (p.etapa === 'falhou' && ['config', 'claude'].includes(p.acao)) acoes.append(h('button', {class: 'pl on', onclick: () => ir('config')}, 'Abrir Configurações'));
+    if (p.volta) el.append(h('p', {class: 'c volta'}, `O ONO tenta de novo sozinho às ${horaDe(p.volta.em)} (${p.volta.vez} de ${p.volta.de}). Deixe o programa aberto.`));
+    if (p.etapa === 'falhou' && ['config', 'claude'].includes(p.acao)) acoes.append(h('button', {class: 'pl on', onclick: () => Caras.passar('config')}, 'Abrir Configurações'));
     if (p.etapa === 'falhou' && (p.acao === 'astrea' || p.falta_astrea && !p.processos.length)) acoes.append(E.astrea.total ? '' : listaAstrea(p));
-    if (p.etapa === 'falhou' && p.acao === 'acessos') acoes.append(h('button', {class: 'pl on', onclick: () => ir('acessos')}, 'Abrir Acessos'));
+    if (p.etapa === 'falhou' && p.acao === 'acessos') acoes.append(h('button', {class: 'pl on', onclick: () => Caras.passar('acessos')}, 'Abrir Acessos'));
     if (p.etapa === 'falhou' && p.processos.length && !['acessos', 'config', 'claude'].includes(p.acao)) acoes.append(enviarPdf(p));
     acoes.append(botao('Tentar de novo', 'repetir', {id: p.id}));
+    if (p.volta) acoes.append(botao('Não tentar mais', 'parar-de-tentar', {id: p.id}));
     if (p.etapa === 'falhou' && !p.dispensado && aba === 'precisa') acoes.append(botao('Dispensar', 'dispensar', {id: p.id}));
   }
   acoes.append(h('span', {class: 'erro', role: 'alert'}));
@@ -254,7 +276,7 @@ function pauta() {   // o resultado aparece ao lado do botão que pediu
 }
 function cartaoRotina(r) {
   const viva = ['fila', 'rodando'].includes(r.estado), espera = r.estado === 'espera';
-  return h('article', {}, h('div', {}, h('strong', {}, r.titulo), h('div', {class: 'c'}, quando(r.quando))),
+  return h('article', {'data-e': r.estado}, h('div', {}, h('strong', {}, r.titulo), h('div', {class: 'c'}, quando(r.quando))), Caras.rota(r),
     viva ? andando(r.texto || 'Esperando a vez') : h('p', {class: 'c'}, r.texto === 'Pronto.' ? EST[r.estado] : r.texto),
     h('div', {class: 'linha-b'}, r.arquivos.map(f => baixar(f)), (viva || espera) && botao('Cancelar', 'rotina-cancelar', {id: r.id}), h('span', {class: 'erro', role: 'alert'})));
 }
@@ -262,19 +284,19 @@ function cartaoRotina(r) {
 function pendencias() {
   const l = [];
   if (E.agora.precisa) l.push(h('article', {class: 'cd'}, h('strong', {}, 'O site está esperando você'), h('p', {}, E.agora.precisa),
-    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => ir('aovivo')}, 'Abrir Ao vivo'))));
+    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => Caras.passar('aovivo')}, 'Abrir Ao vivo'))));
   if (E.situacao.bloqueio) l.push(h('article', {class: 'cd'}, h('strong', {}, 'O login do PJe está suspenso'),
     h('p', {class: 'c'}, (maiuscula(E.situacao.bloqueio.split(' — ')[1]) || 'O PJe recusou a senha') + '. O ONO parou de tentar, para não bloquear o seu acesso. Entre no site do PJe, acerte a senha e guarde a nova em Acessos.'),
-    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => ir('acessos')}, 'Abrir Acessos'), h('button', {class: 'pl', onclick: () => ir('senhas')}, 'Abrir Senhas'),
+    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => Caras.passar('acessos')}, 'Abrir Acessos'), h('button', {class: 'pl', onclick: () => Caras.passar('senhas')}, 'Abrir Senhas'),
       botao('A senha guardada está certa', 'liberar', {}), h('span', {class: 'erro', role: 'alert'}))));
   E.senhas.logins.filter(x => x.parado && x.id !== 'PDPJ').forEach(x => l.push(comId(h('article', {class: 'cd'}, h('strong', {}, `O login do ${NOME[x.id] || x.id} está suspenso`),
     h('p', {class: 'c'}, `${comoFoi(x)}. O ONO parou de tentar, para não bloquear o seu acesso. Entre no site do tribunal, confira a senha e guarde a certa.`),
-    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => ir('senhas')}, 'Abrir Senhas'), botao('Tentar de novo', 'senhas-tentar', {login: x.id}), h('span', {class: 'erro', role: 'alert'}))), 'login-' + x.id)));
+    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => Caras.passar('senhas')}, 'Abrir Senhas'), botao('Tentar de novo', 'senhas-tentar', {login: x.id}), h('span', {class: 'erro', role: 'alert'}))), 'login-' + x.id)));
   const s = E.situacao, falta = s.cpf && s.cofre && !s.bloqueio ? [!s.senha && 'a senha do PJe', !s.pdpj_2fa && 'o autenticador do PJe, para o código não ficar esperando você'].filter(Boolean) : [];
   if (falta.length) l.push(comId(h('article', {class: 'cd'}, h('strong', {}, 'Falta para o ONO entrar sozinho'), h('p', {class: 'c'}, maiuscula(falta.join(' e ')) + '.'),
-    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => ir('acessos')}, 'Abrir Acessos'))), 'falta-acesso'));
+    h('div', {class: 'linha-b'}, h('button', {class: 'pl on', onclick: () => Caras.passar('acessos')}, 'Abrir Acessos'))), 'falta-acesso'));
   l.forEach(enfeitar);
-  E.pedidos.filter(p => p.etapa === 'escolher' || (p.etapa === 'falhou' && !p.dispensado)).forEach(p => l.push(cartaoPedido(p)));
+  E.pedidos.filter(p => p.etapa === 'escolher' || (p.etapa === 'falhou' && !p.dispensado && !p.volta)).forEach(p => { const c = cartaoPedido(p); c.dataset.trib = Caras.tribunal(p); l.push(c); });
   return l;
 }
 
@@ -289,6 +311,7 @@ function senhas() {
   const S = E.senhas, um = !!(E.acessos[0] && E.acessos[0].senha);
   estado('#s1-e', um, um ? 'guardada' : 'não guardada');
   [2, 3].forEach(n => { const tem = !!S.extras[n]; $('#s' + n).placeholder = tem ? 'guardada' : ''; $(`[data-tira="${n}"]`).hidden = !tem; });
+  Caras.tres();
   const el = $('#l-logins'), novo = JSON.stringify([S.logins, E.situacao.bloqueio]); $('#c-logins').hidden = !S.logins.length;
   if (el.dataset.de === novo) return;
   el.dataset.de = novo;
@@ -335,6 +358,7 @@ function tribunais() {
           h('div', {class: 'c pq'}, x.liberado ? `Você disse que o site abre. Até ${quando(x.liberado)}, o ONO tenta as pesquisas normalmente.` : (x.como || 'Conferido') + ', ' + quando(x.em) + '. O ONO olha de novo em até 5 minutos.'),
           h('div', {class: 'linha-b'}, botao('Abrir o site', 'tribunal-site', {id: x.id}), !x.liberado && botao('Para mim está abrindo', 'tribunal-abre', {id: x.id}), h('span', {class: 'erro', role: 'alert'})), esperam(x) > 0 && h('div', {class: 'c'}, esperam(x) === 1 ? '1 pesquisa esperando' : esperam(x) + ' pesquisas esperando'))))), 'g-' + k);
   }).filter(Boolean).map(enfeitar);
+  if (Caras.nova()) return trocar('#l-tribunais', Caras.mapa(t, cartoes), 'A lista aparece aqui depois da primeira conferência.');
   const bons = t.lista.filter(x => x.estado === 'ok');
   cartoes.unshift(enfeitar(cartaoAvisos(t.avisos)));
   if (t.em && !caidos.length && !t.sem_internet) cartoes.unshift(comId(h('div', {class: 'cd'}, h('strong', {}, 'Nenhum tribunal em manutenção ou fora do ar')), 'g-nada'));
@@ -367,7 +391,7 @@ function topo() {
   const l = E.agora.precisa || aba === 'aovivo' ? '' : viva ? viva.texto : ult ? 'última consulta ' + (ult.startsWith(hoje) ? 'às ' + ult.slice(11, 16) : quando(ult)) : '';
   $('#linha').textContent = l; $('#linha').title = l;
 }
-$('#situacao').addEventListener('click', () => ir(irPara));
+$('#situacao').addEventListener('click', () => Caras.passar(irPara));
 
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CURVA = {entra: 'cubic-bezier(.05,.7,.1,1)', anda: 'cubic-bezier(.2,0,0,1)', viagem: 'cubic-bezier(.5,0,.1,1)'};
@@ -402,18 +426,19 @@ function desenhar(forcar) {
   tribunal();
   const av = (E.agora.tela && aba === 'aovivo' ? '' : E.agora.precisa) || (v.cofre ? '' : 'O Gerenciador de Credenciais do Windows não respondeu. Sem ele o ONO não consegue guardar a senha.');
   $('#aviso').hidden = !av; $('#aviso').textContent = av;
-  if (aba === 'consultar') {
+  if (aba === 'consultar' && Caras.nova()) Caras.autos();
+  else if (aba === 'consultar') {
     const vivos = E.pedidos.filter(p => [...ATIVOS, 'escolher'].includes(p.etapa));
     trocar('#l-recentes', [...E.lotes.filter(l => !l.terminado || l.falharam).slice(0, 5).map(cartaoLote), ...[...vivos, ...E.pedidos.filter(p => !vivos.includes(p) && p.origem !== 'liz').slice(0, 5)].map((p, i) => cartao('r', p, i > 0))],
       'As respostas aparecem aqui.');
   }
   if (aba === 'rotinas') pauta();
   if (aba === 'rotinas') trocar('#l-rotinas', E.rotinas.filter(r => !r.nome.startsWith('login')).map(r => comId(cartaoRotina(r), r.id)), 'Nenhuma rotina executada ainda.');
-  if (aba === 'precisa') trocar('#l-precisa', pr, 'Nada precisa de você agora.');
+  if (aba === 'precisa') trocar('#l-precisa', Caras.nova() ? Caras.bilhetes(pr) : pr, 'Nada precisa de você agora.');
   tribunais();
   if (aba === 'historico') {
     const f = $('#filtro').value.trim().toLowerCase();
-    trocar('#l-historico', E.pedidos.filter(p => !f || JSON.stringify([p.busca, p.pergunta, p.processos, p.candidatos, p.origem === 'liz' && 'Pedido da Liz']).toLowerCase().includes(f)).map(p => cartao('h', p, true)),
+    trocar('#l-historico', E.pedidos.filter(p => !f || JSON.stringify([p.busca, p.pergunta, p.processos, p.candidatos, p.origem === 'liz' && 'Pedido da Liz']).toLowerCase().includes(f)).flatMap(Caras.nova() ? Caras.arquivo : p => cartao('h', p, true)),
       f ? 'Nada encontrado com esse texto.' : 'Nenhuma pesquisa feita ainda.');
   }
   if (marca) { const b = document.getElementById(marca[0]).querySelectorAll('button')[marca[1]]; if (b) b.focus({preventScroll: true}); }
@@ -460,20 +485,20 @@ function capsula(anima) {
   if (!anima) nav.classList.remove('pronta');
   if (!anima) ind.replaceChildren(...$$('#abas button').map(x => { const c = h('span', {class: 'pl'}); c.innerHTML = x.innerHTML; c.querySelectorAll('[id]').forEach(y => y.removeAttribute('id')); return c; }));
   const rb = b.getBoundingClientRect(), ri = ind.getBoundingClientRect();
-  ind.style.clipPath = `inset(${rb.top - ri.top}px ${ri.right - rb.right}px ${ri.bottom - rb.bottom}px ${rb.left - ri.left}px round ${rb.height / 2}px)`;
+  ind.style.clipPath = Caras.nova() ? Caras.recorte(ri, rb) : `inset(${rb.top - ri.top}px ${ri.right - rb.right}px ${ri.bottom - rb.bottom}px ${rb.left - ri.left}px round ${rb.height / 2}px)`;
   if (!anima) void ind.offsetWidth;
   nav.classList.add('pronta'); nav.classList.toggle('rola', nav.scrollWidth > nav.clientWidth + 1);
   const l = b.offsetLeft - 4, r = l + b.offsetWidth + 8;   // janela estreita: a linha das abas rola até a escolhida
   if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollTo({left: l < nav.scrollLeft ? l : r - nav.clientWidth, behavior: anima && !calmo() ? 'smooth' : 'auto'});
 }
-function ir(nova) {
+function ir(nova, junto) {   // junto: a cara inteira já está se dissolvendo na outra, e a tela não desliza
   const bs = $$('#abas button'), de = bs.findIndex(b => b.dataset.aba === aba), para = bs.findIndex(b => b.dataset.aba === nova), primeira = !aba;
-  aba = nova;
+  aba = nova; Caras.vestir(nova);
   $$('[data-tela]').forEach(s => { s.hidden = s.dataset.tela !== nova; });
   bs.forEach(b => { b.classList.toggle('on', b.dataset.aba === nova); b.setAttribute('aria-selected', b.dataset.aba === nova); });
-  capsula(!primeira);
+  capsula(!primeira && !junto);
   $('#tela').scrollTo(0, 0); trocando = true; desenhar(true); trocando = false;
-  if (primeira || de === para || calmo()) return;
+  if (primeira || junto || de === para || calmo()) return;
   // a tela nova chega do lado da aba clicada, junto com a cápsula
   $(`[data-tela="${nova}"]`).animate([{opacity: 0, transform: `translateX(${Math.sign(para - de) * 16}px)`}, {opacity: 1, transform: 'none'}], {duration: 250, easing: CURVA.entra});
 }
@@ -486,7 +511,7 @@ async function atualizar() {
 
 /* ---------------------------------------------------------------- eventos */
 setTimeout(() => { enfeitar(document.body); });
-$('#abas').addEventListener('click', ev => { const b = ev.target.closest('[data-aba]'); if (b) ir(b.dataset.aba); });
+$('#abas').addEventListener('click', ev => { const b = ev.target.closest('[data-aba]'); if (b) Caras.passar(b.dataset.aba); });
 $('#filtro').addEventListener('input', () => desenhar());
 [['Status', 'Qual é o status atual do processo?'], ['Última movimentação', 'Qual foi a última movimentação e o que ela significa?'],
  ['Resumo', 'Faça um resumo do processo: partes, pedidos, decisões, valores, situação atual e próximo passo.'],
@@ -503,7 +528,7 @@ $('#pdf').addEventListener('change', async () => {
   catch (e) { mostrarPdf(null); dizer(b, e.message); }
   $('#pdf').value = '';
 });
-enviar('#f-pedido', async b => { const r = await fazer(b, 'pedido', {busca: $('#busca').value, pergunta: $('#pergunta').value, pdf: pdfPronto ? pdfPronto.chave : ''}); if (r) { $('#busca').value = ''; $('#pergunta').value = ''; mostrarPdf(null); } });
+enviar('#f-pedido', async b => { const r = await fazer(b, 'pedido', {busca: $('#busca').value, pergunta: $('#pergunta').value, pdf: pdfPronto ? pdfPronto.chave : ''}); if (r) { $('#busca').value = ''; $('#pergunta').value = ''; mostrarPdf(null); Caras.novoPedido(); } });
 $('#pergunta').addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); $('#f-pedido').requestSubmit(); } });
 /* Acessos: o formulário mostra um tribunal por vez. O que já está guardado nunca volta para a tela. */
 let codigosAgora = {}, relogio = 0, testado = '';
@@ -520,11 +545,11 @@ function acessos() {
   estado('#ac-2fa', a.codigo, a.codigo ? 'Autenticador guardado' : 'Autenticador não guardado');
   const r = E.rotinas.find(x => x.nome === (trt ? 'login_trt' : 'login_eproc'));
   $('#ac-r').textContent = r && testado === a.id ? (['fila', 'rodando'].includes(r.estado) ? r.texto || 'Na fila' : r.texto) : '';
-  const linhas = L.map(x => h('button', {class: 'ac', type: 'button', 'data-ac': x.id, 'aria-current': String(x.id === a.id), title: 'Alterar'},
+  const linhas = L.map(x => h('button', {class: 'ac', type: 'button', 'data-ac': x.id, 'aria-current': String(x.id === a.id), title: 'Alterar'}, Caras.glifo(x),
     h('strong', {}, NOME[x.id] || x.id), h('span', {class: 'c'}, x.usuario),
     h('span', {class: 'est' + (x.senha || (x.id !== 'PDPJ' && geral.senha) ? ' ok' : '')}, x.senha || x.id === 'PDPJ' ? 'senha' : 'senha do PJe'),
     codigosAgora[x.id] ? h('span', {class: 'cod'}, codigosAgora[x.id]) : h('span', {class: 'est' + (x.codigo ? ' ok' : '')}, 'código')));
-  const novo = JSON.stringify([L, a.id, codigosAgora, geral.senha]), el = $('#l-acessos');
+  const novo = JSON.stringify([L, a.id, codigosAgora, geral.senha, Caras.nova()]), el = $('#l-acessos');
   $('#c-guardados').hidden = !L.length;
   if (el.dataset.de === novo) return;
   const foco = document.activeElement.dataset?.ac; el.dataset.de = novo; el.replaceChildren(...linhas);
@@ -548,7 +573,7 @@ enviar('#f-acesso', async b => {
   const t = $('#ac-t').value, r = await fazer(b, 'acesso', {tribunal: t, usuario: $('#ac-u').value, senha: $('#ac-s').value});
   if (r) { limparAcesso(); dizer(b, `${NOME[t] || t}: guardado.`, true); }
 });
-$('#b-s1').addEventListener('click', () => ir('acessos'));
+$('#b-s1').addEventListener('click', () => Caras.passar('acessos'));
 const esconder = (id, ver) => { const b = $(`[data-ver="${id}"]`); $('#' + id).type = ver ? 'text' : 'password'; b.textContent = ver ? 'ocultar' : 'mostrar'; b.setAttribute('aria-pressed', ver); };
 $$('[data-ver]').forEach(b => b.addEventListener('click', () => esconder(b.dataset.ver, $('#' + b.dataset.ver).type === 'password')));
 $$('[data-tira]').forEach(b => b.addEventListener('click', async () => { if (await fazer(b, 'senha-extra-apagar', {n: +b.dataset.tira})) dizer($('#f-senhas .on'), `Senha ${b.dataset.tira}: removida.`, true); }));
@@ -654,13 +679,14 @@ const ICONES = Object.fromEntries(Object.entries({x: '<path d="M18 6 6 18"/><pat
   sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   lua: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>'})
   .map(([k, v]) => [k, `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v}</svg>`]));
+const temaAgora = () => document.documentElement.dataset.luz || document.documentElement.dataset.tema || '';
 function mostrarTema() {
-  const i = TEMAS.findIndex(t => t[0] === (document.documentElement.dataset.tema || '')), prox = TEMAS[(i + 1) % TEMAS.length];
-  $('#tema-t').textContent = TEMAS[i][1]; $('#tema-i').innerHTML = ICONES[i ? i % 2 ? 'sol' : 'lua' : 'contraste']; $('#tema').title = `Tema ${TEMAS[i][1]}. Tocar para o tema ${prox[1]}`;
+  const i = TEMAS.findIndex(t => t[0] === temaAgora()), prox = TEMAS[(i + 1) % TEMAS.length];
+  $('#tema-t').textContent = TEMAS[i][1]; $('#tema-i').innerHTML = ICONES[TEMAS[i][0] ? /claro$/.test(TEMAS[i][0]) ? 'sol' : 'lua' : 'contraste']; $('#tema').title = `Tema ${TEMAS[i][1]}. Tocar para o tema ${prox[1]}`;
   return prox;
 }
 $('#tema').addEventListener('click', () => {
-  const muda = () => { aplicarTema(mostrarTema()[0], true); mostrarTema(); };
+  const muda = () => { aplicarTema(mostrarTema()[0], true); mostrarTema(); Caras.trocouTema(); };
   if (document.startViewTransition && !calmo()) document.startViewTransition(muda); else muda();   // um tema se dissolve no outro
 });
 mostrarTema();
@@ -711,7 +737,7 @@ function tribunal() {
   if (chegou && aba !== 'aovivo' && !document.activeElement.matches('input,textarea')) return ir('aovivo');
   navegadores(f);
   if (aba !== 'aovivo') return;
-  mostrarQuadro();
+  mostrarQuadro(); Caras.filme();
   const ativa = E.vivo.ativas.find(v => v.quem === f.quem) || (escolhido ? null : E.vivo.ativas[E.vivo.ativas.length - 1]), nova = sua ? 'entrar' : ativa ? ativa.cena : 'calma';
   $('#av').classList.toggle('calma', !ativa); $('#av').classList.toggle('volta', VOLTA.includes(nova));
   $('#av-sobre').textContent = ativa ? ativa.sobre || QUEM[ativa.quem] : 'Nada em andamento';
@@ -805,7 +831,7 @@ const LEITURA = (() => {
   return {quadros: q.map(({t: em, ...k}) => ({...k, offset: em / t})), duracao: t};
 })();
 let olhos = [], passo = 1;
-const ler = espera => { if (!calmo()) olhos = $$('.oculos .olhar').map(o => o.animate(LEITURA.quadros, {duration: LEITURA.duracao, delay: espera, iterations: Infinity, fill: 'backwards'})); };
+const ler = espera => { if (!calmo() && !Caras.nova()) olhos = $$('.oculos .olhar').map(o => o.animate(LEITURA.quadros, {duration: LEITURA.duracao, delay: espera, iterations: Infinity, fill: 'backwards'})); };
 function ritmo(trabalhando) {   // trabalhando, lê mais depressa; o ritmo muda sem o olhar pular de lugar
   const novo = trabalhando ? 1.5 : 1;
   if (novo !== passo) { passo = novo; olhos.forEach(a => a.updatePlaybackRate(novo)); }
@@ -832,7 +858,7 @@ function revelar(direto) {
   const cena = $('#cena');
   if (direto) { corpo.classList.remove('abrindo'); cena.remove(); return; }
   // O óculos e o nome já são os do canto: só voltam para casa, juntos, na mesma curva. Não há troca de peça no fim.
-  const o = $('#oculos'), de = getComputedStyle(o).transform, voos = [['#ia-voa', '#h-ia'], ['.t5', '#h-n']].map(([s, d]) => [$(s), $(d), $(s).getBoundingClientRect(), $(d).getBoundingClientRect()]);
+  const o = $('#oculos'), de = getComputedStyle(o).transform, voos = [['#ia-voa', '#h-ia'], ['.t5', '#h-n']].filter(v => $(v[1]).offsetWidth).map(([s, d]) => [$(s), $(d), $(s).getBoundingClientRect(), $(d).getBoundingClientRect()]);
   corpo.classList.remove('abrindo');
   const viagem = {duration: 850, easing: CURVA.viagem, fill: 'backwards'};
   o.animate([{transform: de}, {transform: 'none'}], viagem);

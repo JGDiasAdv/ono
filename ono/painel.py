@@ -27,8 +27,9 @@ from .motor_exec import Motores
 from . import recebidos
 from .pedidos import Fila, leitura_para
 from .rotinas import Rotinas
-from .tribunais import Tribunais
+from .tribunais import Tribunais, largar
 from .avisos import Avisos
+from .janela import Janela, avisar as _avisar
 
 PORTA = int(os.environ.get("ONO_PORTA") or 38931)
 TIPOS = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
@@ -59,6 +60,7 @@ class Painel:
         self.claude = {"instalado": None, "login": None}
         self.inicio, self.batida, self.janela = time.time(), time.time(), 0.0   # janela: quando a tela falou com o programa pela última vez
         self.encerrar = False   # a pessoa mandou fechar o programa
+        self.tela: Janela | None = None   # a janela própria; nos testes e no modo sem janela pode não haver
 
     def conferir_claude(self) -> None:
         self.claude = claude.situacao()
@@ -82,7 +84,10 @@ class Painel:
         return r
 
     def _acao(self, nome: str, d: dict):   # noqa: C901
-        if nome == "abriu":   # a janela acabou de abrir, com o programa novo ou já trabalhando em segundo plano
+        if nome == "vestir":   # a tela diz o tema, e a janela veste o ícone e a cor dele
+            if self.tela:
+                self.tela.vestir(str(d.get("tema") or ""), str(d.get("fundo") or ""))
+        elif nome == "abriu":   # a janela acabou de abrir, com o programa novo ou já trabalhando em segundo plano
             return {"retomados": self.fila.ao_abrir()}
         elif nome == "encerrar":
             self.encerrar = self.fila.parando = self.rotinas.parando = True   # termina o que está rodando; a fila fica guardada para a próxima abertura
@@ -133,7 +138,11 @@ class Painel:
         elif nome == "usar-pdf":
             self.fila.usar_pdf(str(d.get("id")), str(d.get("pdf") or ""))
         elif nome == "escolher":
-            self.fila.escolher(str(d.get("id")), str(d.get("processo")))
+            self.fila.escolher(str(d.get("id")), d["processos"] if isinstance(d.get("processos"), list) else str(d.get("processo")))
+        elif nome == "outros":
+            return {"id": self.fila.outros(str(d.get("id")))}
+        elif nome == "parar-de-tentar":
+            self.fila.parar_de_tentar(str(d.get("id")))
         elif nome == "linha":
             self.fila.corrigir_linha(str(d.get("id")), str(d.get("processo")), str(d.get("situacao")))
         elif nome == "cancelar":
@@ -186,7 +195,17 @@ class Painel:
         n = str(n or "1")
         return next((m for m in self.motores.lista if str(m.n) == n), self.motor)
 
+    def mostrar(self) -> bool:
+        """Outra pessoa clicou no atalho com o ONO já aberto: a janela dele aparece."""
+        if self.tela is None or self.encerrar:
+            return False
+        self.tela.mostrar()
+        return True
+
     def escolher_pasta(self) -> str:
+        pasta = self.tela.escolher_pasta() if self.tela else None
+        if pasta is not None:
+            return pasta
         codigo = ("import sys,tkinter as t;from tkinter import filedialog as f;sys.stdout.reconfigure(encoding='utf-8');"
                   "r=t.Tk();r.withdraw();r.attributes('-topmost',True);print(f.askdirectory(title='Escolha a pasta'))")
         try:
@@ -241,7 +260,7 @@ class Painel:
         """O programa segue aberto? Fechar a janela só o encerra se a pessoa desligou o segundo plano."""
         if self.encerrar:
             return any(self.fila.agora.values()) or self.motores.rodando() or self.rotinas.rodando()
-        if sem_janela or C.ler()["segundo_plano"]:
+        if sem_janela or C.ler()["segundo_plano"] or (self.tela and self.tela.aberta()):
             return True
         # ao voltar da suspensão a janela demora a falar: o silêncio dela não quer dizer que foi fechada
         return time.time() - max(self.batida, self.fila.acordou) < 90 or self.ocupado()
@@ -280,7 +299,7 @@ class Painel:
                 try:
                     caminho = urlparse(self.path).path
                     if caminho == "/api/vivo":
-                        return self.responder(200, {"programa": "ONO", "versao": __version__, "janela": time.time() - painel.janela < 20, "ha": int(time.time() - painel.inicio)}) if self._aceito(False) else None
+                        return self.responder(200, {"programa": "ONO", "versao": __version__, "janela": time.time() - painel.janela < 20 or bool(painel.tela and painel.tela.aberta()), "ha": int(time.time() - painel.inicio)}) if self._aceito(False) else None
                     if caminho == "/api/estado":
                         if self._aceito(True):
                             painel.batida = painel.janela = time.time()
@@ -317,6 +336,11 @@ class Painel:
 
             def do_POST(self):   # noqa: N802
                 try:
+                    if urlparse(self.path).path == "/api/mostrar":   # quem pede é o próprio ONO, aberto de novo pelo atalho. Uma página da internet não consegue mandar este cabeçalho
+                        if self._aceito(False):
+                            pediu = self.headers.get("X-ONO-Mostrar") == "1" and painel.mostrar()
+                            self.responder(200 if pediu else 409, {"mostrou": pediu})
+                        return None
                     if not self._aceito(True):
                         return None
                     tam = int(self.headers.get("Content-Length") or 0)
@@ -347,20 +371,17 @@ class Painel:
         return Servidor(("127.0.0.1", porta), Pedido)
 
 
-NAVEGADORES = [r"%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe", r"%ProgramFiles%\Microsoft\Edge\Application\msedge.exe",
-               r"%ProgramFiles%\Google\Chrome\Application\chrome.exe", r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"]
-
-
-def abrir_janela(porta: int) -> subprocess.Popen | None:
-    url = f"http://127.0.0.1:{porta}/"
-    exe = next((p for p in map(os.path.expandvars, NAVEGADORES) if os.path.exists(p)), None)
-    if not exe:
-        webbrowser.open(url)
-        return None
-    return subprocess.Popen([exe, f"--app={url}", f"--user-data-dir={K.BASE / 'janela'}", "--window-size=1040,820", "--no-first-run",
-                             "--no-default-browser-check", "--disable-extensions", "--disable-background-mode",
-                             "--disable-background-timer-throttling", "--disable-renderer-backgrounding"],
-                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def _pedir_janela(porta: int) -> bool:
+    """O ONO já está aberto: ele mesmo mostra a janela dele."""
+    if os.name == "nt":
+        import ctypes
+        ctypes.windll.user32.AllowSetForegroundWindow(-1)   # o clique foi neste processo; sem isto, a janela do outro só piscaria na barra de tarefas
+    try:
+        pedido = urllib.request.Request(f"http://127.0.0.1:{porta}/api/mostrar", data=b"{}", headers={"X-ONO-Mostrar": "1", "Content-Type": "application/json"})
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(pedido, timeout=10) as r:
+            return r.status == 200
+    except (OSError, ValueError):
+        return False
 
 
 def _nao_dormir(sim: bool) -> None:
@@ -410,10 +431,7 @@ def _entrar(com_janela: bool, espera: float = 40):
             if trava:
                 return trava
         else:
-            novo = aberto.get("ha", 99) < 15
-            if not novo or aberto.get("janela"):   # acabou de abrir: ele mesmo mostra a janela dele, e abrir outra daria duas
-                if com_janela and not novo:
-                    abrir_janela(PORTA)
+            if not com_janela or _pedir_janela(PORTA):
                 return None
         if time.time() > fim:
             K.anotar("já existe um ONO aberto, mas ele não responde")
@@ -422,18 +440,33 @@ def _entrar(com_janela: bool, espera: float = 40):
         time.sleep(.5)
 
 
-def _avisar(texto: str) -> None:
-    if os.name == "nt":
-        import ctypes
-        ctypes.windll.user32.MessageBoxW(0, texto, "ONO", 0x30)
+def _conferir() -> int:
+    """O instalador pergunta se o ONO.exe consegue rodar tudo neste computador."""
+    try:
+        import webview   # noqa: F401
+        if os.name == "nt":
+            from webview.platforms import winforms   # noqa: F401
+        return 0
+    except Exception as e:   # noqa: BLE001
+        K.BASE.mkdir(parents=True, exist_ok=True)
+        K.anotar(f"conferência: {type(e).__name__}: {e}")
+        return 4
 
 
-def principal() -> None:
-    if sys.stdout is None:   # pythonw: sem terminal
+def principal() -> int:
+    if sys.stdout is None:   # sem terminal
         sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8")
-    trava = _entrar("--sem-janela" not in sys.argv)
+    if os.name == "nt" and not os.environ.get("ONO_PROGRAMA"):   # aberto pelo Python, e não pelo ONO.exe: a barra de tarefas não pode juntar o ONO aos outros programas em Python
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("JGDias.ONO")
+    for nome in ("ONO_PROGRAMA", "__PYVENV_LAUNCHER__"):   # eram só para este processo, não para os que ele abre
+        os.environ.pop(nome, None)
+    if "--confere" in sys.argv:
+        return _conferir()
+    sem_janela = "--sem-janela" in sys.argv
+    trava = _entrar(not sem_janela)
     if trava is None:
-        return
+        return 0
     K.preparar()
     p = Painel()
     for vez in range(10):   # fechado e aberto em seguida: o Windows demora um pouco a devolver a porta
@@ -445,17 +478,33 @@ def principal() -> None:
     else:
         K.anotar(f"a porta {PORTA} está em uso por outro programa")
         _avisar(f"A porta {PORTA} está em uso por outro programa. Reinicie o computador e abra o ONO de novo.")
-        return
+        return 1
     K.anotar(f"ONO {__version__} aberto")
+    p.tela = Janela(f"http://127.0.0.1:{PORTA}/")
     p.ligar()
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     threading.Thread(target=p.conferir_claude, daemon=True).start()
-    if "--sem-janela" not in sys.argv:
-        abrir_janela(PORTA)
+    if not sem_janela:
+        p.tela.mostrar()
+    vigia = threading.Thread(target=_vigiar, args=(p, sem_janela), daemon=True)
+    vigia.start()
+    p.tela.rodar()   # a janela precisa da linha principal; volta quando o vigia manda sair ou o Windows desliga
+    _nao_dormir(False)
+    p.fila.parando = p.tribunais.parando = p.avisos.parando = True
+    largar()
+    srv.shutdown()
+    srv.server_close()
+    K.anotar("ONO fechado")
+    trava.close()
+    return 0
+
+
+def _vigiar(p: Painel, sem_janela: bool) -> None:
+    """Decide quando o programa termina e segura o Windows acordado enquanto há pesquisa."""
     acordado = False
     while True:
         try:
-            if not p.continua("--sem-janela" in sys.argv):
+            if not p.continua(sem_janela):
                 break
             if p.ocupado() != acordado:
                 acordado = not acordado
@@ -463,9 +512,4 @@ def principal() -> None:
         except Exception as e:   # noqa: BLE001 - uma leitura que falhou não fecha o programa
             K.anotar(f"programa: {type(e).__name__}: {e}")
         time.sleep(2)
-    _nao_dormir(False)
-    p.fila.parando = p.tribunais.parando = p.avisos.parando = True
-    srv.shutdown()
-    srv.server_close()
-    K.anotar("ONO fechado")
-    trava.close()
+    p.tela.sair()

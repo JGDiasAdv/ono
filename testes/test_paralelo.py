@@ -28,7 +28,7 @@ def test_tres_pedidos_ao_mesmo_tempo_cada_um_com_a_sua_resposta(p):
     for i, n in zip(ids, ns):
         assert p.fila.pedidos[i]["etapa"] == "pronto", p.fila.pedidos[i]
         assert [c["processo"] for c in K.ler_json(K.PEDIDOS / i / "resultado.json")["consultas"]] == [n]
-    assert not p.motores.em_uso and {(K.DADOS_MOTOR / f"perfil_tribunal{s}").is_dir() for s in ("", "-2", "-3")} == {True}
+    assert not p.motores.em_uso and {(K.DADOS_MOTOR / f"perfil_proprio{s}").is_dir() for s in ("", "-2", "-3")} == {True}
 
 
 def fila_de_mentira(monkeypatch, tmp_path, pesquisar):

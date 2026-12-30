@@ -23,8 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import __version__
 from . import caminhos as K
-from . import configuracao as C
 from .diagnostico import frase_relogio
+from .motor_exec import Motor
 
 FORA = ("manutencao", "fora")
 VALE, VALE_FORA = 600, 120              # segundos em que a última conferência ainda serve para começar uma pesquisa
@@ -104,6 +104,15 @@ def olhar(enderecos: list[str]) -> tuple[str, str, bool]:
     return (*V.melhor(achados), respondeu)
 
 
+OLHANDO: set[subprocess.Popen] = set()
+
+
+def largar() -> None:
+    """O ONO está fechando: a conferência em andamento fecha junto, com o navegador dela."""
+    for p in list(OLHANDO):
+        Motor._matar(p)
+
+
 def pelo_navegador(quais: dict[str, list[str]]) -> dict[str, tuple[str, str, str]]:
     """Segunda opinião, com o navegador que faz as pesquisas. Se ele não abrir, vale a primeira."""
     exe = sys.executable
@@ -111,9 +120,16 @@ def pelo_navegador(quais: dict[str, list[str]]) -> dict[str, tuple[str, str, str
         exe = exe[:-5] + ".exe"
     env = {**os.environ, "PYTHONUTF8": "1", "PLAYWRIGHT_BROWSERS_PATH": str(K.NAVEGADOR)}
     try:
-        r = subprocess.run([exe, str(K.CODIGO_MOTOR / "ver_tribunais.py"), C.navegador()], input=json.dumps(quais), capture_output=True, text=True, encoding="utf-8",
-                           cwd=str(K.CODIGO_MOTOR), env=env, timeout=70 + 100 * len(quais), creationflags=K.SEM_JANELA)
-        return {k: tuple(v) for k, v in json.loads(r.stdout.strip().splitlines()[-1]).items()}
+        p = subprocess.Popen([exe, str(K.CODIGO_MOTOR / "ver_tribunais.py")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
+                             cwd=str(K.CODIGO_MOTOR), env=env, creationflags=K.SEM_JANELA)
+        OLHANDO.add(p)
+        try:
+            fala, _ = p.communicate(json.dumps(quais), timeout=70 + 100 * len(quais))
+        finally:
+            OLHANDO.discard(p)
+            if p.poll() is None:
+                Motor._matar(p)
+        return {k: tuple(v) for k, v in json.loads(fala.strip().splitlines()[-1]).items()}
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired) as x:
         K.anotar(f"tribunais: o navegador não conferiu ({type(x).__name__})")
         return {}

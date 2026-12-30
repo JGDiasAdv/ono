@@ -1,10 +1,13 @@
-﻿ONO 1.17.0
+﻿ONO 1.20.0
 
 INSTALAR
-1. Extraia o zip inteiro numa pasta.
-2. Dê dois cliques em "INSTALAR ONO.bat". Não precisa de administrador.
+1. Dê dois cliques em Instalar-ONO. Não precisa de administrador nem de instalar mais nada antes.
    Se o Windows mostrar o aviso azul do SmartScreen, clique em "Mais informações" e em "Executar assim mesmo".
-3. O ONO abre em Acessos. O atalho fica na área de trabalho.
+   O aviso aparece porque o instalador não tem assinatura digital paga.
+2. Deixe a internet ligada: o instalador baixa o navegador do ONO, cerca de 320 MB. Se ele já estiver instalado, não baixa de novo.
+3. O ONO abre no fim. O atalho fica na área de trabalho e no Menu Iniciar.
+Para atualizar, clique em Encerrar o ONO, em Configurações, e abra o instalador novo. Os dados e as senhas ficam.
+Para tirar o programa, use Aplicativos instalados, no Windows. Os dados em AppData\Local\ONO também ficam.
 
 PRIMEIRO USO
 1. Se aparecer "Robô PJe encontrado", clique em Copiar configurações.
@@ -16,17 +19,48 @@ PRIMEIRO USO
    Sem isso, a busca por nome fica sem o Astrea, e o cartão da busca avisa.
 7. Vá em Consultar.
 
+O VISUAL
+O ONO abre no claro ou no escuro. O botão no alto, à direita, troca o visual. Os cinco temas antigos continuam nele.
+Cada aba tem um de três desenhos, conforme o que ela faz:
+- Autos, com pastas e folhas: Consultar, Precisa de você, Histórico e Configurações.
+- Leitora, com a máquina e os rolos: Ao vivo, Acessos e Senhas.
+- Linha, com o mapa de linhas: Rotinas e Tribunais.
+Em Consultar, a pasta mostra o pedido que está andando: as folhas chegam com a contagem do tribunal e a resposta fica presa na frente.
+Clique em outro pedido da lista para trazer a pasta dele. O trecho grifado só aparece quando o ONO sabe de onde a resposta saiu.
+
 PROCURAR PELO NOME DO CLIENTE
 O Infinitum mostra só os processos acompanhados pelas publicações. Processo antigo ou fora desse acompanhamento não aparece ali.
 Para achar os outros, marque Google Drive em Configurações, em Onde achar o cliente. O ONO procura o nome nas peças do escritório
 e tira o número do cabeçalho. Ele só pesquisa: não abre, não muda e não apaga arquivo. A conta do Claude precisa ter o Google Drive ligado.
 O Astrea também ajuda, se a lista estiver carregada. Quando procurar só no Infinitum, o cartão avisa que pode haver outros processos.
 
+O ONO procura o nome de vários jeitos: sem acento, só com o primeiro nome e um sobrenome e com outra grafia, como Luiz e Luis.
+Se nada aparecer, faz mais uma rodada e depois olha os processos que ele mesmo já consultou. Nome parecido vem com aviso para você conferir.
+Pode escrever como uma ordem, por exemplo "puxa os processos do João da Silva".
+
+ESCOLHER VÁRIOS PROCESSOS
+Marque os processos que quer e clique em Consultar. "Marcar todos" deixa os arquivados de fora; se quiser um deles, marque à mão.
+Só este consulta um processo sem mexer nas marcas. Acima de 5, o ONO divide em pedidos de até 5 e trabalha neles ao mesmo tempo.
+Depois da resposta, dá para escolher os outros processos do mesmo cliente sem procurar de novo.
+
+QUANDO O PROCESSO NÃO VEM
+Se o tribunal falhar, o ONO tenta mais duas vezes na hora. No PJe dos TRTs e do TJPE, procura também no jus.br e avisa que a resposta veio de lá.
+Se ainda assim não vier, ele volta sozinho em 10 minutos, meia hora e duas horas, com o programa aberto. O cartão mostra a hora da próxima tentativa.
+Para parar, clique em Não tentar mais. Isso vale para o que você pede na tela.
+Ele não insiste quando o problema é senha, código, captcha ou recusa do site: insistir nesses casos pode bloquear o seu acesso.
+
+UM PROGRAMA SÓ, COM JANELA PRÓPRIA
+O ONO não abre mais no Edge nem no Chrome. Ele tem a janela dele, com o nome e o ícone dele na barra de tarefas e no alto da janela.
+O ícone e a cor da barra de cima acompanham o tema. A janela lembra o tamanho em que você a deixou.
+Se o ONO antigo estava preso na barra de tarefas, solte-o e prenda o novo.
+A janela usa o WebView2, uma peça do Windows 10 e 11. Se ela faltar, o ONO mostra a tela no navegador que vem com ele.
+
 O NAVEGADOR DO ONO
-O ONO entra nos tribunais com o Microsoft Edge deste computador, do mesmo jeito que o Robô PJe, com um perfil só dele.
-A janela fica fora da área visível, para não atrapalhar. Abra a aba Ao vivo para ver a página e o que ele está fazendo.
+O ONO entra nos tribunais com o navegador dele, que o instalador baixa para a pasta do programa. O seu Edge e o seu Chrome não são usados.
+Ele trabalha escondido, sem aparecer na barra de tarefas. Abra a aba Ao vivo para ver a página e o que ele está fazendo.
 Quando o site pedir algo que só você pode fazer, a página aparece sozinha e você clica e digita ali mesmo.
 Na primeira vez depois de atualizar, o ONO entra de novo em cada tribunal, porque o navegador é outro.
+Só o botão que abre o site oficial do tribunal, quando você clica nele, usa o navegador do seu computador.
 
 O ONO NÃO PARA QUANDO A JANELA FECHA
 Fechar a janela não encerra mais o programa: ele continua atendendo a Liz e a fila. Clicar no atalho mostra a janela de novo.

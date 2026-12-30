@@ -168,15 +168,19 @@ def conferir_localizar(o: dict, ident: str, ligados: list[str]) -> dict:
     ressalva = _t(o.get("ressalva"), 1500)
     if invalidos:
         ressalva = (ressalva + f" {invalidos} número(s) de processo com dígito inválido foram descartados.").strip()
+    ditos = [_t(x, 30).lower() for x in o.get("consultados") or []] if isinstance(o.get("consultados"), list) else None
+    faltou = [x for x in ("infinitum", "drive") if x in ligados and ditos and x not in ditos]   # a lista vazia ou ausente não prova nada
+    if "infinitum" in faltou:
+        ressalva = (ressalva + " Não consegui procurar no Infinitum. Confira se ele está ligado na sua conta do Claude.").strip()
     if "drive" in ligados and "drive" not in [_t(x, 30).lower() for x in o.get("consultados") or []]:   # falha não vira "não tem"
         ressalva = (ressalva + " Não consegui procurar no Drive. Confira se o Google Drive está ligado na sua conta do Claude.").strip()
     if estado == "nao-consegui" and not cand:
-        return {"estado": "nao-consegui", "candidatos": [], "ressalva": ressalva, "motivo": _t(o.get("motivo"), 1000)}
+        return {"estado": "nao-consegui", "candidatos": [], "faltou": faltou, "ressalva": ressalva, "motivo": _t(o.get("motivo"), 1000)}
     if not cand:
         estado = "nao-encontrado"
     elif estado != "localizado" or len(cand) > 1 or invalidos:
         estado = "escolher"
-    return {"estado": estado, "candidatos": cand, "ressalva": ressalva, "motivo": _t(o.get("motivo"), 1000)}
+    return {"estado": estado, "candidatos": cand, "faltou": faltou, "ressalva": ressalva, "motivo": _t(o.get("motivo"), 1000)}
 
 
 def conferir_resposta(o: dict, ident: str, processos: list[str], pode_pesquisar: bool) -> dict:

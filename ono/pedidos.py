@@ -23,6 +23,7 @@ from . import claude
 from . import linha
 from . import configuracao as C
 from . import markdown
+from . import procura
 from . import recebidos
 from . import diagnostico
 from . import tribunais as T
@@ -39,7 +40,12 @@ PAUSA_CLAUDE = (900, 3600)   # o uso da conta acabou: espera 15 minutos, depois 
 DESISTIR_CLAUDE = 24 * 3600
 SUSPENSO = 90          # segundos sem o relógio da fila bater: o computador dormiu ou travou nesse meio tempo
 SENHA_VALE = 24 * 3600  # guardou a senha: volta sozinho só o que parou por causa dela no último dia
-NOVA_TENTATIVA = 20   # segundos até tentar de novo, uma vez só, quando a falha não é de login
+NOVA_TENTATIVA = 20   # segundos até tentar de novo quando a falha não é de login
+TENTA_NA_HORA = (1, 3)   # duas novas tentativas seguidas, a segunda com três vezes mais espera
+VOLTAS = (600, 1800, 7200)   # não veio de jeito nenhum: o ONO volta sozinho em 10 minutos, meia hora e duas horas
+VOLTA_VALE = 24 * 3600
+# login, senha, captcha, recusa e excesso de acessos não se resolvem insistindo, e insistir pode bloquear a conta
+RX_NAO_INSISTIR = re.compile(r"login|entrei|entrar|entrou|senha|autenticador|código|captcha|bloque|sem acesso|recus|\b403\b|\b429\b|limitou|suspens", re.I)
 RX_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9.-]{0,79}")
 GRAUS = {"primeirograu": "1º grau", "segundograu": "2º grau", "tst": "TST"}
 
@@ -134,21 +140,23 @@ def candidatos_astrea(busca: str) -> dict | None:
     d = K.ler_json(K.DADOS_MOTOR / "astrea_processos.json")
     if not isinstance(d, dict):
         return None
-    lista, digitado = d.get("processos") or [], K.numeros(busca)
+    lista, digitado, melhor = d.get("processos") or [], K.numeros(busca), 3
     if digitado:   # pelo número: acha de quem é e traz todos os processos dessa pessoa
         donos = {simples(p.get("cliente")) for p in lista if K.numeros(p.get("numero") or "") == digitado[:1]} - {""}
         serve = lambda p: simples(p.get("cliente")) in donos or K.numeros(p.get("numero") or "") == digitado[:1]  # noqa: E731
     else:
-        palavras = [p for p in simples(busca).split() if len(p) > 2 or p.isdigit()]
-        serve = lambda p: bool(palavras) and set(palavras) <= set(simples(f"{p.get('cliente')} {p.get('titulo')}").split())  # noqa: E731
+        notas = {id(p): procura.grau(busca, f"{p.get('cliente')} {p.get('titulo')}") for p in lista}
+        melhor = max(notas.values(), default=0)   # só abre a busca quando o nome como foi escrito não existe na lista
+        serve = lambda p: melhor and notas[id(p)] == melhor  # noqa: E731
     achados = []
     for p in lista:
         if serve(p):
             achados.append({"processo": (K.numeros(p.get("numero") or "") or [p.get("numero")])[0], "cliente": p.get("cliente"),
                             "titulo": p.get("titulo"), "situacao": SITUACAO_ASTREA.get(simples(p.get("situacao")), p.get("situacao")), "instancia": p.get("instancia")})
-    return {"lista_atualizada_em": d.get("gerado_em"), "total_encontrado": len(achados), "processos": achados[:60]}
+    return {"lista_atualizada_em": d.get("gerado_em"), "total_encontrado": len(achados), "processos": achados[:60], "parecidos": bool(achados) and melhor < 3}
 
 
+PARECIDOS = "Não achei o nome exatamente como foi escrito. Estes são parecidos: confira se é a mesma pessoa."
 SITUACAO_ASTREA = {"active": "Ativo", "archived": "Arquivado", "suspended": "Suspenso"}
 
 
@@ -160,7 +168,8 @@ def so_astrea(busca: str, ident: str) -> dict:
     cand = [{"processo": str(c["processo"] or ""), "cliente": c["cliente"], "situacao": c["situacao"], "encontrado_em": ["astrea"],
              "parte_contraria": "" if simples(c["titulo"]) == simples(c["cliente"]) else c["titulo"]} for c in a["processos"]]
     return {"id": ident, "acao": "localizar", "estado": "escolher" if cand else "nao-encontrado", "candidatos": cand, "motivo": "",
-            "ressalva": f"Achei {a['total_encontrado']} processos e mostro os 60 primeiros. Escreva o nome completo." if a["total_encontrado"] > 60 else ""}
+            "ressalva": " ".join(t for t in (PARECIDOS if a["parecidos"] else "",
+                                             f"Achei {a['total_encontrado']} processos e mostro os 60 primeiros. Escreva o nome completo." if a["total_encontrado"] > 60 else "") if t)}
 
 
 FONTES = (("Infinitum", "usar_infinitum"), ("Astrea", "usar_astrea"), ("Drive", "usar_drive"))
@@ -174,7 +183,7 @@ def aviso_da_busca(cfg: dict) -> str:
             "Para procurar mais, ligue o Drive ou o Astrea em Configurações, em Onde achar o cliente.")
 
 
-MAX_DE_UMA_VEZ = 5   # processos baixados inteiros em um só pedido
+MAX_DE_UMA_VEZ = 5   # processos em um só pedido; a escolha maior vira vários, que andam juntos
 
 
 def arquivado(situacao: str | None) -> bool:
@@ -368,9 +377,10 @@ class Fila:
             raise ValueError("Esse número de processo está incompleto. Ele tem 20 dígitos.")
         for n in ns:
             self._conferir_numero(n)
-        if ns and (len(ns) > MAX_DE_UMA_VEZ or lote or quando):   # nenhum processo fica de fora: cada um vira um pedido
-            if len(ns) > MAX_LOTE:
-                raise ValueError(f"São {len(ns)} processos. Mande até {MAX_LOTE} por vez.")
+        partes = self._partes(ns) if origem == "pessoa" and len(ns) > MAX_DE_UMA_VEZ and not lote and not quando else []   # quem está na tela quer ver cada resposta
+        if len(ns) > MAX_LOTE:
+            raise ValueError(f"São {len(ns)} processos. Mande até {MAX_LOTE} por vez.")
+        if ns and (len(ns) > MAX_DE_UMA_VEZ or lote or quando) and not partes:   # nenhum processo fica de fora: cada um vira um pedido
             return self._criar_lote(ident, ns, {"origem": origem, "pergunta": pergunta, "tipo": tipo, "dias": dias, "so_baixar": so_baixar, "quando": quando})
         if (lote or quando) and not ns:
             raise ValueError("O lote precisa dos números dos processos.")
@@ -384,7 +394,10 @@ class Fila:
             self.pasta(ident).mkdir(parents=True)
             e = {"id": ident, "criado": agora(), "origem": origem, "busca": busca, "pergunta": pergunta, "processos": [] if listar else ns, "tipo": tipo, "dias": dias, "so_baixar": so_baixar,
                  "digitado": ns[0] if listar else "", "etapa": DO_NAVEGADOR if ns and not listar else "localizar", "buscas_restantes": BUSCAS_EXTRAS, "tentativas": 0, "andamento": ""}
+            if partes:
+                e.update(processos=partes[0], parte=[1, len(partes)])
             self._gravar(e)
+            self._abrir_partes(e, partes)
         for ev in self.acordar.values():
             ev.set()
         return e
@@ -414,7 +427,7 @@ class Fila:
             if not e or not e["processos"] or not (e["etapa"] == "falhou" or e.get("espera")):
                 raise ValueError("Esse pedido não está esperando um PDF.")
             g = recebidos.guardar(chave, e["processos"], Path(C.ler()["pasta_processos"]))
-            self.mudar(ident, etapa=DO_NAVEGADOR, processos=[g["numero"]], pdf_enviado=g, espera=None, tentativas=0, motivo="", acao="", andamento="", dispensado=False,
+            self.mudar(ident, etapa=DO_NAVEGADOR, processos=[g["numero"]], pdf_enviado=g, espera=None, volta=None, tentativas=0, motivo="", acao="", andamento="", dispensado=False,
                        buscas_restantes=0)
 
     def _ler_pdf(self, ident: str, g: dict) -> None:
@@ -444,19 +457,62 @@ class Fila:
         if not sistema(n):
             raise ValueError(f"O número {n} não é de um processo que o ONO saiba procurar.")
 
-    def escolher(self, ident: str, numero: str) -> None:
+    @staticmethod
+    def _partes(ns: list[str]) -> list[list[str]]:
+        """Até cinco por pedido. Os do mesmo tribunal ficam juntos, para aproveitar a entrada e deixar os outros navegadores para os outros tribunais."""
+        ordem = list(dict.fromkeys((T.do_processo(n) or [""])[-1] for n in ns))
+        ns = sorted(ns, key=lambda n: ordem.index((T.do_processo(n) or [""])[-1]))
+        return [ns[i:i + MAX_DE_UMA_VEZ] for i in range(0, len(ns), MAX_DE_UMA_VEZ)]
+
+    def _irmao(self, e: dict, **campos) -> dict:
+        """Outro pedido com a mesma pergunta, para uma parte dos processos."""
+        with self.trava:
+            novo = f"{dt.datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"
+            self.pasta(novo).mkdir(parents=True)
+            n = {**{k: e[k] for k in ("origem", "busca", "pergunta", "tipo", "dias", "candidatos", "so_baixar", "ressalva_busca") if k in e}, "id": novo, "criado": agora(), "digitado": "", "etapa": DO_NAVEGADOR,
+                 "buscas_restantes": BUSCAS_EXTRAS, "tentativas": 0, "andamento": "", **campos}
+            self._gravar(n)
+        for ev in self.acordar.values():
+            ev.set()
+        return n
+
+    def _abrir_partes(self, e: dict, partes: list[list[str]]) -> None:
+        for i, ns in enumerate(partes[1:], 2):
+            self._irmao(e, processos=ns, parte=[i, len(partes)])
+
+    def escolher(self, ident: str, numero) -> None:
+        """Um número, uma lista de números marcados na tela, ou "todos": os que não estão arquivados."""
         with self.trava:
             e = self.pedidos.get(ident)
-            if e and e["etapa"] == "escolher" and numero == "todos":
-                ns = [c["processo"] for c in e.get("candidatos") or [] if K.cnj_valido(c["processo"]) and sistema(c["processo"]) and not arquivado(c.get("situacao"))][:MAX_DE_UMA_VEZ]
-                if not ns or len({simples(c.get("cliente") or "") for c in e["candidatos"]}) > 1:
-                    raise ValueError("Escolha um processo por vez.")
-                self.mudar(ident, processos=ns, etapa=DO_NAVEGADOR, tentativas=0)
-                return
-            if not e or e["etapa"] != "escolher" or numero not in [c["processo"] for c in e.get("candidatos") or []]:
+            if not e or e["etapa"] != "escolher":
                 raise ValueError("Essa escolha não vale mais.")
-            self._conferir_numero(numero)
-            self.mudar(ident, processos=[numero], etapa=DO_NAVEGADOR, tentativas=0)
+            cand = {c["processo"]: c for c in e.get("candidatos") or []}
+            if numero == "todos":
+                ns = [n for n, c in cand.items() if K.cnj_valido(n) and sistema(n) and not arquivado(c.get("situacao"))]
+                if not ns or len({simples(c.get("cliente") or "") for c in cand.values()}) > 1:
+                    raise ValueError("Há nomes diferentes nesta busca. Marque os processos certos.")
+            else:
+                ns = list(dict.fromkeys(map(str, numero if isinstance(numero, list) else [numero])))
+                if not ns:
+                    raise ValueError("Marque pelo menos um processo.")
+                if any(n not in cand for n in ns):
+                    raise ValueError("Essa escolha não vale mais.")
+                for n in ns:
+                    self._conferir_numero(n)
+            partes = self._partes(ns)
+            e = self.mudar(ident, processos=partes[0], etapa=DO_NAVEGADOR, tentativas=0, parte=[1, len(partes)] if len(partes) > 1 else None)
+            self._abrir_partes(e, partes)
+
+    def outros(self, ident: str) -> str:
+        """Da resposta de um processo para os outros do mesmo cliente: abre a escolha de novo, com a mesma pergunta."""
+        with self.trava:
+            e = self.pedidos.get(ident) or {}
+            feitos = set(e.get("processos") or [])
+            dono = {simples(c.get("cliente")) for c in e.get("candidatos") or [] if c["processo"] in feitos} - {""}
+            resta = [c for c in e.get("candidatos") or [] if c["processo"] not in feitos and simples(c.get("cliente")) in dono]
+            if e.get("etapa") != "pronto" or not resta:
+                raise ValueError("Não há outro processo deste cliente na lista.")
+            return self._irmao(e, processos=[], candidatos=resta, etapa="escolher")["id"]
 
     def cancelar(self, ident: str) -> None:
         with self.trava:
@@ -468,7 +524,7 @@ class Fila:
                 if self.agora[m.nome] == ident:
                     m.parar()
 
-    def repetir(self, ident: str) -> None:
+    def repetir(self, ident: str, voltas: int = 0) -> None:
         with self.trava:
             e = self.pedidos.get(ident)
             if e and e["etapa"] == "escolher" and e.get("falta_astrea"):   # a lista do Astrea chegou depois: procura de novo, agora nos dois
@@ -480,7 +536,7 @@ class Fila:
                 self.sem_registro.pop(n, None)
                 self.lidos.pop(n, None)
             volta = e.get("parou_em") if e.get("parou_em") in ATIVOS else ""
-            self.mudar(ident, etapa=volta or (DO_NAVEGADOR if e["processos"] else "localizar"), tentativas=0, motivo="", acao="", andamento="", dispensado=False, espera=None, assim_mesmo=False, quando="", sem_reuso=True,
+            self.mudar(ident, etapa=volta or (DO_NAVEGADOR if e["processos"] else "localizar"), volta=None, voltas=voltas, tentativas=0, motivo="", acao="", andamento="", dispensado=False, espera=None, assim_mesmo=False, quando="", sem_reuso=True,
                        buscas_restantes=BUSCAS_EXTRAS)
 
     def aprofundar(self, ident: str) -> None:
@@ -544,7 +600,37 @@ class Fila:
         """Tira o aviso de "Precisa de você". O pedido continua no histórico."""
         with self.trava:
             if ident in self.pedidos and self.pedidos[ident]["etapa"] == "falhou":
-                self.mudar(ident, dispensado=True)
+                self.mudar(ident, dispensado=True, volta=None)
+
+    # -------------------------------------------------------------- insistir: o que não veio volta sozinho mais tarde
+    def _proxima_volta(self, e: dict, motivo: str, acao: str) -> dict | None:
+        """Só para quem pediu na tela e só para falha que o tempo resolve. A Liz e os outros programas já receberam a falha e seguiram."""
+        feitas = e.get("voltas") or 0
+        if e["origem"] != "pessoa" or e.get("lote") or e.get("pdf_enviado") or acao != "repetir" or feitas >= len(VOLTAS) or RX_NAO_INSISTIR.search(K.RX_CNJ.sub("", motivo)):
+            return None
+        return {"em": (dt.datetime.now() + dt.timedelta(seconds=VOLTAS[feitas])).isoformat(timespec="seconds"), "vez": feitas + 1, "de": len(VOLTAS)}
+
+    def voltar(self) -> int:
+        """O relógio da fila chama: quem está na hora de tentar outra vez entra na fila."""
+        n, t = 0, dt.datetime.now()
+        with self.trava:
+            for e in list(self.pedidos.values()):
+                v = e.get("volta")
+                if not v or e["etapa"] != "falhou" or dt.datetime.fromisoformat(v["em"]) > t:
+                    continue
+                if (t - dt.datetime.fromisoformat(v["em"])).total_seconds() > VOLTA_VALE or K.BLOQUEIO.exists() and "pdpj" in grupos_de(e["processos"]):
+                    self.mudar(e["id"], volta=None)
+                    continue
+                K.anotar(f"pedido {e['id']}: tentando de novo sozinho ({v['vez']} de {v['de']})")
+                self.repetir(e["id"], v["vez"])
+                n += 1
+        return n
+
+    def parar_de_tentar(self, ident: str) -> None:
+        with self.trava:
+            if not (self.pedidos.get(ident) or {}).get("volta"):
+                raise ValueError("Esse pedido não está marcado para tentar de novo.")
+            self.mudar(ident, volta=None)
 
     def ler_ordens(self) -> None:
         """Ordens deixadas por outras skills (a Liz, por exemplo) em ordens\\entrada."""
@@ -597,6 +683,7 @@ class Fila:
         while not self.parando:
             try:
                 self.pulso()
+                self.voltar()
                 if time.time() - limpou > 24 * 3600:
                     limpou = time.time()
                     self._limpar()
@@ -779,7 +866,7 @@ class Fila:
             return
         K.gravar_json(self.pasta(ident) / "resposta.json", {"formato": "ono-resposta/1", "id": ident, "acao": "responder", "estado": "nao-consegui",
                                                             "resposta": "", "fontes": [], "motivo": motivo, "ressalva": "", "consultadoEm": agora()})
-        self.mudar(ident, etapa="falhou", motivo=motivo, acao=acao, parou_em=etapa, andamento="")
+        self.mudar(ident, etapa="falhou", motivo=motivo, acao=acao, parou_em=etapa, andamento="", volta=self._proxima_volta(self.pedidos[ident], motivo, acao) if etapa == DO_NAVEGADOR else None)
 
     def _seguir(self, ident: str, **campos) -> None:
         """Passa para a próxima etapa, se a pessoa não cancelou no meio."""
@@ -797,9 +884,10 @@ class Fila:
         if sem_lista:
             cfg = {**cfg, "usar_astrea": False}
         self.mudar(ident, falta_astrea=sem_lista)
-        K.gravar_json(pasta / "pedido.json", {"formato": "ono-pedido/1", "id": ident, "etapa": "localizar", "origem": e["origem"],
-                                              "busca": e["busca"], "numero": digitado, "pergunta": e["pergunta"],
-                                              "usar_infinitum": cfg["usar_infinitum"], "usar_astrea": cfg["usar_astrea"], "usar_drive": cfg["usar_drive"]})
+        ordem = {"formato": "ono-pedido/1", "id": ident, "etapa": "localizar", "origem": e["origem"],
+                 "busca": procura.so_o_nome(e["busca"]), "variacoes": procura.variacoes(e["busca"]), "numero": digitado, "pergunta": e["pergunta"], "insistir": False,
+                 "usar_infinitum": cfg["usar_infinitum"], "usar_astrea": cfg["usar_astrea"], "usar_drive": cfg["usar_drive"]}
+        K.gravar_json(pasta / "pedido.json", ordem)
         arq = pasta / "candidatos_astrea.json"
         arq.unlink(missing_ok=True)
         if cfg["usar_astrea"]:
@@ -810,6 +898,12 @@ class Fila:
         fontes = [n.lower() for n, k in FONTES if cfg[k]]
         conectores = [n for n in fontes if n in claude.CONECTORES]
         r = claude.conferir_localizar(claude.chamar(pasta, conectores) if conectores else so_astrea(e["busca"], ident), ident, fontes)
+        if conectores and (r["faltou"] or not r["candidatos"] and not digitado) and self.pedidos[ident]["etapa"] != "cancelado":
+            r = self._procurar_de_novo(ident, pasta, ordem, conectores, fontes, r)
+        if not r["candidatos"] and not digitado:   # nada nos cadastros: o que o próprio ONO já leu desta pessoa
+            r["candidatos"] = self.ja_consultados(e["busca"])
+            if r["candidatos"]:
+                r.update(estado="escolher", ressalva=f"Não achei no {onde}. Estes são processos que o ONO já consultou antes para um nome igual ou parecido: confira se é a mesma pessoa. {r['ressalva']}".strip())
         for c in r["candidatos"]:
             c["atende"], c["digitado"] = bool(sistema(c["processo"])), c["processo"] == digitado
         if sem_lista:
@@ -838,6 +932,38 @@ class Fila:
         # nada é baixado antes de a pessoa escolher, mesmo quando só apareceu um processo
         self._seguir(ident, etapa="escolher", candidatos=r["candidatos"], ressalva_busca=r["ressalva"])
 
+    def _procurar_de_novo(self, ident: str, pasta: Path, ordem: dict, conectores: list[str], fontes: list[str], antes: dict) -> dict:
+        """Nada apareceu, ou um cadastro não respondeu: mais uma rodada, dizendo ao Claude o que falta. Uma só."""
+        frase = "Ainda não achei tudo. Procurando com outras grafias do nome"
+        self.mudar(ident, andamento=frase)
+        self.motor.vivo.dizer(self.quem, frase, "pensar")
+        K.gravar_json(pasta / "pedido.json", {**ordem, "insistir": True, "faltou_consultar": antes["faltou"], "ja_achados": [c["processo"] for c in antes["candidatos"]]})
+        try:
+            r = claude.conferir_localizar(claude.chamar(pasta, conectores), ident, fontes)
+        except claude.FalhaClaude as x:   # a primeira resposta continua valendo
+            K.anotar(f"pedido {ident}: a segunda busca não terminou: {str(x)[:120]}")
+            return {**antes, "ressalva": f"{antes['ressalva']} Tentei procurar uma segunda vez e não terminou.".strip()}
+        if not r["candidatos"] and (antes["candidatos"] or r["estado"] == "nao-consegui"):
+            return antes
+        vistos = {c["processo"] for c in r["candidatos"]}
+        r["candidatos"] += [c for c in antes["candidatos"] if c["processo"] not in vistos]
+        if len(r["candidatos"]) > 1:
+            r["estado"] = "escolher"
+        return r
+
+    def ja_consultados(self, busca: str) -> list[dict]:
+        achados: dict[str, tuple[int, dict]] = {}
+        with self.trava:
+            for e in self.pedidos.values():
+                if e["etapa"] != "pronto":
+                    continue
+                for c in e.get("candidatos") or []:
+                    g = procura.grau(busca, c.get("cliente") or "")
+                    if g and c["processo"] in e["processos"]:
+                        achados[c["processo"]] = g, {**c, "encontrado_em": ["histórico do ONO"]}
+        melhor = max((g for g, _ in achados.values()), default=0)
+        return [c for g, c in achados.values() if g == melhor][:60]
+
     # -------------------------------------------------------------- etapa: baixar
     def _baixar(self, ident: str) -> None:
         e = self.pedidos[ident]
@@ -861,6 +987,7 @@ class Fila:
         falar = lambda t: self.mudar(ident, andamento=t)  # noqa: E731
         vigia = None if e.get("assim_mesmo") else self.tribunais
         presos: dict[str, list[str]] = {}
+        voltam: dict[str, tuple[str, str]] = {}
         if vigia:   # tribunal em manutenção ou fora do ar não é procurado: espera voltar
             falar("Conferindo se o tribunal está no ar")
             caidos = vigia.conferir([s for n in e["processos"] for s in T.do_processo(n)])
@@ -879,7 +1006,7 @@ class Fila:
                 consultas.append(c)
                 if c["situacao"] == "ok":
                     self.lidos[n] = (time.time(), e["tipo"], e["dias"], pasta, c)
-                if self.tribunais:
+                if self.tribunais and not c.get("reserva"):
                     for s in T.do_processo(n)[-1:]:
                         self.tribunais.abriu(s)
             except Falha as x:
@@ -901,6 +1028,8 @@ class Fila:
                 if len(e["processos"]) == 1 or x.acao == "acessos":
                     raise x from None
                 consultas.append({"processo": n, "tipo": e["tipo"], "consultado_em": agora(), "situacao": "falhou", "motivo": str(x)})
+                if not anterior:
+                    voltam[n] = (str(x), x.acao)
             if self.pedidos[ident]["etapa"] == "cancelado":
                 return
         if presos and not consultas:
@@ -910,6 +1039,14 @@ class Fila:
             e = self.mudar(ident, processos=[n for n in e["processos"] if n not in presos], ressalva_busca=" ".join(t for t in (e.get("ressalva_busca"), aviso) if t))
         if all(c["situacao"] == "falhou" for c in consultas):
             raise Falha(f"Não consegui consultar nenhum dos {len(consultas)} processos.\n{juntar_motivos(consultas)}", "repetir")
+        ditos, base = [], e
+        for n, (motivo, acao) in voltam.items():   # os outros já respondem agora, e este continua sendo procurado num pedido só dele
+            v = self._proxima_volta(base, motivo, acao)
+            if v:
+                self._irmao(base, processos=[n], etapa="falhou", motivo=motivo, acao=acao, parou_em=DO_NAVEGADOR, volta=v)
+                ditos.append(f"O processo {n} não veio agora. O ONO vai tentar de novo sozinho, em outro pedido.")
+        if ditos:
+            e = self.mudar(ident, ressalva_busca=" ".join(t for t in (e.get("ressalva_busca"), *ditos) if t))
         K.gravar_json(pasta / "resultado.json", {"formato": "ono-resultado/1", "id": ident, "processos": e["processos"],
                                                  "gerado_em": agora(), "consultas": consultas})
         if e.get("so_baixar"):
@@ -917,7 +1054,7 @@ class Fila:
         self._seguir(ident, etapa="responder", leu=agora())   # a tela já mostra os andamentos enquanto o Claude lê
 
     def _insistir(self, ident: str, n: str, e: dict, pasta: Path, falar) -> dict:
-        """Tenta mais uma vez, sozinho, quando o tribunal falhou. Login que não entrou não é repetido: poderia bloquear a conta."""
+        """Tenta até mais duas vezes, sozinho, quando o tribunal falhou, e depois procura no jus.br. Login que não entrou não é repetido: poderia bloquear a conta."""
         def atrapalhou(motivo: str) -> bool:   # o login não abriu e havia outro navegador no PJe: sozinho, uma vez, pode dar certo
             return (not e.get("refeito") and self.motor.n in self.motores.companhia and sistema(n) in ("trt", "tjpe", "jusbr") and not K.BLOQUEIO.exists()
                     and "recusou o acesso" not in motivo and bool(re.search(r"login|entrei|429|limitou", motivo, re.I)))
@@ -926,21 +1063,42 @@ class Fila:
             if [g for g in r.get("graus_nao_lidos") or [] if g != "TST"] and atrapalhou("não entrei"):
                 raise Sozinho()
             return r
-        except BuscaEncerrada:
-            raise
         except Falha as x:
-            if x.acao == "repetir" and atrapalhou(str(x)):
+            falha = x
+        for vezes in TENTA_NA_HORA:
+            if falha.acao == "repetir" and not isinstance(falha, BuscaEncerrada) and atrapalhou(str(falha)):
                 raise Sozinho() from None
-            if x.acao != "repetir" or re.search(r"login|entrei|entrar|entrou|senha|autenticador|código|sem acesso|recusou|fora do ar|429|limitou|tempo máximo", str(x), re.I):
+            if isinstance(falha, BuscaEncerrada) or falha.acao != "repetir" or re.search(r"login|entrei|entrar|entrou|senha|autenticador|código|sem acesso|recusou|fora do ar|429|limitou|tempo máximo", str(falha), re.I):
+                break
+            K.anotar(f"  nova tentativa: {K.RX_CNJ.sub('(processo)', str(falha))[:200]}")
+            falar("O tribunal não respondeu direito. Vou tentar de novo")
+            fim = time.time() + NOVA_TENTATIVA * vezes
+            while time.time() < fim:
+                if self.pedidos[ident]["etapa"] == "cancelado":
+                    raise Cancelado()
+                time.sleep(.2)
+            try:
+                return self.pesquisar(n, e["tipo"], e["dias"], pasta, falar)
+            except Falha as x:
+                falha = x
+        return self._pela_reserva(n, e["tipo"], pasta, falar, falha)
+
+    def _pela_reserva(self, n: str, tipo: str, pasta: Path, falar, falha: Falha) -> dict:
+        """O PJe do tribunal não entregou, e não foi por login nem por recusa: o jus.br mostra o que tem, com o aviso de que o tribunal não foi lido."""
+        t = K.RX_CNJ.sub("", str(falha))
+        if falha.acao != "repetir" or falha.nao_tem or sistema(n) not in ("trt", "tjpe") or K.BLOQUEIO.exists() or RX_NAO_INSISTIR.search(t) or "fora do ar" in t:
+            raise falha
+        falar("O tribunal não entregou. Procurando no jus.br, o portal nacional")
+        try:
+            r = self._no_jusbr(n, tipo, pasta, falar)
+        except Falha as y:
+            if K.BLOQUEIO.exists():
                 raise
-            K.anotar(f"  nova tentativa: {K.RX_CNJ.sub('(processo)', str(x))[:200]}")
-        falar("O tribunal não respondeu direito. Vou tentar mais uma vez")
-        fim = time.time() + NOVA_TENTATIVA
-        while time.time() < fim:
-            if self.pedidos[ident]["etapa"] == "cancelado":
-                raise Cancelado()
-            time.sleep(.2)
-        return self.pesquisar(n, e["tipo"], e["dias"], pasta, falar)
+            raise type(falha)(f"{str(falha).rstrip('. ')}. Também procurei no jus.br e não veio.", falha.acao) from None
+        nome = "TJPE" if sistema(n) == "tjpe" else f"TRT-{int(K.RX_CNJ.fullmatch(n)[5])}"
+        r["avisos"].insert(0, f"O {nome} não entregou o processo desta vez, depois de mais de uma tentativa. O que aparece aqui veio do jus.br.")
+        r.update(situacao="parcial", reserva=True, graus_nao_lidos=[*(r.get("graus_nao_lidos") or []), f"o PJe do {nome}"])
+        return r
 
     def pesquisar(self, numero: str, tipo: str, dias: int, pasta: Path, falar) -> dict:
         """Uma pesquisa no tribunal, já conferida. O número não diz em que sistema o processo está: se um não tem, o ONO procura no outro."""

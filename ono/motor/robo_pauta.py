@@ -143,14 +143,10 @@ def cpf_do_config(cfg):
 
 
 def abrir_contexto(pw, cfg, visivel=None, **extra):
-    """Abre o navegador como o Robô PJe abre, com um perfil próprio (dados_locais\\perfil_tribunal).
-    O perfil_ono, das versões até a 1.9.0, era de outro navegador e não serve para este."""
+    """Abre o navegador do ONO, com perfil próprio (dados_locais\\perfil_proprio).
+    O perfil_tribunal, da 1.10.0 à 1.18.0, era do Edge e não serve para este."""
     import navegador
-    return navegador.abrir_tribunal(pw, os.path.join(DADOS, "perfil_tribunal" + SUFIXO), qual_navegador(cfg), **extra)
-
-
-def qual_navegador(cfg):
-    return (cfg.get("robo", "navegador", fallback="") or "").strip().lower() if cfg is not None else ""
+    return navegador.abrir_tribunal(pw, os.path.join(DADOS, "perfil_proprio" + SUFIXO), **extra)
 
 
 def abrir_impressor(pw):
@@ -184,7 +180,7 @@ def apagar_credenciais(cpf):
         robo_eproc.apagar_senhas_tribunais(cpf)  # senhas próprias de cada eproc
     except Exception:
         pass
-    for perfil in (os.path.join(DADOS, p) for p in ("perfil_tribunal", *(f"perfil_tribunal-{n}" for n in range(2, 10)), "perfil_ono", "perfil_ono-2", "perfil_ono-3", "perfil_navegador")):
+    for perfil in (os.path.join(DADOS, p) for p in ("perfil_proprio", *(f"perfil_proprio-{n}" for n in range(2, 10)), "perfil_tribunal", *(f"perfil_tribunal-{n}" for n in range(2, 10)), "perfil_ono", "perfil_ono-2", "perfil_ono-3", "perfil_navegador")):
         if not os.path.exists(perfil):
             continue
         shutil.rmtree(perfil, ignore_errors=True)

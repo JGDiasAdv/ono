@@ -83,14 +83,14 @@ with sync_playwright() as pw:
     print(json.dumps({"http": r.status, "ua": pg.evaluate("navigator.userAgent"), "robo": pg.evaluate("navigator.webdriver"), "x": pg.evaluate("screenX"), "canais": pedidos[0],
                       "visivel": pg.evaluate("document.visibilityState"), "quadros": len(n), "perfil": sorted(p for p in os.listdir(rp.DADOS) if p.startswith("perfil"))}))
     ctx.close()
-    nav = navegador.abrir_para_conferir(pw, "chrome"); pg = nav.new_page(); print(pg.goto(sys.argv[2]).status); nav.close()
+    nav = navegador.abrir_para_conferir(pw); pg = nav.new_page(); print(pg.goto(sys.argv[2]).status); nav.close()
 """
 
 
 @pytest.mark.skipif(os.name == "nt" or not shutil.which("xvfb-run"), reason="precisa de uma tela de mentira")
-@pytest.mark.parametrize("escolha,primeiro", [("", "msedge"), ("msedge", "msedge"), ("chrome", "chrome"), ("outro", "msedge")])
-def test_tribunal_recebe_o_mesmo_navegador_do_robo(tmp_path, escolha, primeiro):
-    """Site que recusa navegador sem janela, como o TRT-2. O ONO entra com o navegador do computador, com janela, sem mudar a identificação dele."""
+@pytest.mark.parametrize("escolha,primeiro", [("", "chromium"), ("msedge", "chromium")])
+def test_tribunal_recebe_o_navegador_do_ono(tmp_path, escolha, primeiro):
+    """Site que recusa navegador sem janela, como o TRT-2. O ONO entra com o navegador que vem com ele, com janela, sem mudar a identificação dele, mesmo que o config.ini do robô peça o Edge."""
     class Exigente(Site):
         def do_GET(self):
             if "Headless" not in self.headers["User-Agent"]: return super().do_GET()
@@ -101,7 +101,7 @@ def test_tribunal_recebe_o_mesmo_navegador_do_robo(tmp_path, escolha, primeiro):
     assert r.returncode == 0, r.stderr[-1500:]
     d, conferir = r.stdout.strip().splitlines(); d = __import__("json").loads(d)
     assert d["http"] == 200 and conferir == "200" and "Headless" not in d["ua"] and d["robo"] is True, d   # continua dizendo que é automatizado
-    assert d["canais"][0] == primeiro and d["canais"][-1] == "chromium" and d["perfil"] == ["perfil_tribunal"], d
+    assert d["canais"][0] == primeiro and d["canais"] == ["chromium", "msedge", "chrome"] and d["perfil"] == ["perfil_proprio"], d
     assert d["x"] < -10000 and d["visivel"] == "visible" and d["quadros"] >= 1, d   # longe da vista, mas desenhando para o Ao vivo
     with sync_playwright() as pw:
         import navegador

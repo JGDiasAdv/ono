@@ -131,3 +131,12 @@ def test_pauta_deixa_o_parado_para_depois(p, rede, monkeypatch):
 
 def test_toda_a_lista_tem_endereco():
     s = T.sites(); assert len([k for k in s if k.startswith("TRT")]) == 24 and all(e.startswith("https://") for x in s.values() for e in x["enderecos"])
+
+
+def test_fechar_o_ono_fecha_a_conferencia(tmp_path, monkeypatch):
+    """No PC, em 30/12/2026, o navegador da conferência ficava vivo cerca de um minuto depois de o ONO fechar."""
+    (tmp_path / "ver_tribunais.py").write_text("import time; time.sleep(60)"); monkeypatch.setattr(T.K, "CODIGO_MOTOR", tmp_path); r = []
+    t = threading.Thread(target=lambda: r.append(T.pelo_navegador({"a": []}))); t.start()
+    fim = time.time() + 5
+    while not T.OLHANDO and time.time() < fim: time.sleep(.02)
+    T.largar(); t.join(5); assert not t.is_alive() and r == [{}] and not T.OLHANDO

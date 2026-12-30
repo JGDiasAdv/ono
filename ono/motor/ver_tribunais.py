@@ -108,7 +108,7 @@ def main():
     import navegador
     sites, r = json.loads(sys.stdin.read()), {}
     with sync_playwright() as pw:
-        nav = navegador.abrir_para_conferir(pw, sys.argv[1] if len(sys.argv) > 1 else "")
+        nav = navegador.abrir_para_conferir(pw)
         r = {i: olhar(nav, es) for i, es in sites.items()}
         parados = [i for i in r if r[i][0] in PARADOS]
         if parados:

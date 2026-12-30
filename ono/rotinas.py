@@ -90,7 +90,7 @@ ROTINAS = {   # nome: (título, monta, texto que confirma o sucesso ou None)
     "audiencias": ("Audiências do processo", _audiencias, "Planilha"),
     "eproc": ("Todos os processos do eproc", _eproc, "Planilha"),
     "novidades": ("Novidades por cliente", _novidades, None),
-    "astrea": ("Carregar a lista do Astrea", lambda p: ("astrea_login_e_lista.py", [], 15), "processos no Astrea"),
+    "astrea": ("Carregar a lista do Astrea", lambda p: ("astrea_login_e_lista.py", [], 22), "processos no Astrea"),
     "login_trt": ("Teste de login no TRT", _login_trt, "LOGIN OK"),
     "login_eproc": ("Teste de login no eproc", _login_eproc, "LOGIN OK"),
 }

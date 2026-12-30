@@ -10,6 +10,7 @@
 <script src="tema.js"></script>
 <link rel="stylesheet" href="ono.css">
 <link rel="stylesheet" href="movimentos.css">
+<link rel="stylesheet" href="caras.css">
 </head>
 <body class="abrindo">
 <div class="cena" id="cena" aria-hidden="true">
@@ -34,7 +35,7 @@
 </div>
 <div class="tela" id="tela"><div class="ct">
   <header class="topo">
-    <svg class="oculos" id="oculos" viewBox="-42 -18 84 36" width="94" height="40" role="img" aria-label="ONO"><defs><filter id="mao-p" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="r"><animate attributeName="seed" values="3;8;13" dur=".42s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="r" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="hachura-p" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3.4" style="stroke:var(--m-tinta)" stroke-width="1"/></pattern></defs><g class="corpo"><defs><clipPath id="p-c"><circle r="14.6"/></clipPath></defs><g class="oc" filter="url(#mao-p)"><g transform="translate(-19.5 0)"><g transform="scale(-1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 -7.6 C 15.4 -9.2, 17.4 -9.5, 19.6 -9.1 L 19.3 -5" stroke-width="2.4"/><path class="haste" d="M19.2 -5 C 19.2 -1.4, 18.6 2, 17.4 5" stroke-width="1.5" opacity=".6"/></g>
+    <span class="simbolo so-novo" id="simbolo" aria-hidden="true"></span><svg class="oculos" id="oculos" viewBox="-42 -18 84 36" width="94" height="40" role="img" aria-label="ONO"><defs><filter id="mao-p" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="r"><animate attributeName="seed" values="3;8;13" dur=".42s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="r" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="hachura-p" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3.4" style="stroke:var(--m-tinta)" stroke-width="1"/></pattern></defs><g class="corpo"><defs><clipPath id="p-c"><circle r="14.6"/></clipPath></defs><g class="oc" filter="url(#mao-p)"><g transform="translate(-19.5 0)"><g transform="scale(-1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 -7.6 C 15.4 -9.2, 17.4 -9.5, 19.6 -9.1 L 19.3 -5" stroke-width="2.4"/><path class="haste" d="M19.2 -5 C 19.2 -1.4, 18.6 2, 17.4 5" stroke-width="1.5" opacity=".6"/></g>
   <path class="papel" d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" transform="scale(-1 1)"/>
   <g clip-path="url(#p-c)"><g class="olhar"><circle r="8.4" style="fill:url(#hachura-p)" stroke-width="1.5"/><circle class="pupila" r="3.1"/></g></g>
   <g transform="scale(-1 1)" fill="none"><path d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" stroke-width="2.4" stroke-linejoin="round"/></g></g><g transform="translate(19.5 0)"><g transform="scale(1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 -7.6 C 15.4 -9.2, 17.4 -9.5, 19.6 -9.1 L 19.3 -5" stroke-width="2.4"/><path class="haste" d="M19.2 -5 C 19.2 -1.4, 18.6 2, 17.4 5" stroke-width="1.5" opacity=".6"/></g>
@@ -69,6 +70,7 @@
       <textarea class="msg" id="pergunta" rows="1" maxlength="4000" placeholder="O que você quer saber"></textarea>
       <div class="linha-b"><div class="linha-b junta" id="sugestoes"></div><span class="erro" role="alert"></span><label class="pl ponta" id="b-pdf" title="Para tribunal que recusa o ONO: baixe o processo no site e envie o PDF aqui"><input type="file" id="pdf" accept="application/pdf,.pdf"><span id="pdf-t">Usar PDF</span></label><button class="pl on" type="submit">Pesquisar</button></div>
     </form>
+    <div class="so-novo" id="mesa"></div><div class="so-novo" id="fila-a"></div>
     <div class="lista" id="l-recentes"></div>
   </section>
 
@@ -101,6 +103,7 @@
       <div class="cab"><strong class="rot forte"><i class="av-ponto"></i>Ao vivo</strong><span class="pl mot" id="av-sobre"></span></div>
       <div class="nota" id="trib-t" role="alert" hidden></div>
       <div class="av-cena">
+        <div class="so-novo" id="filme" aria-hidden="true"></div>
         <div class="av-ono" id="av-ono" aria-hidden="true"></div>
         <svg class="sinapse" viewBox="0 0 72 40" aria-hidden="true"><path class="fio" d="M0 20C24 4 48 36 72 20"/><path class="pulso" pathLength="100" d="M0 20C24 4 48 36 72 20"/></svg>
         <div class="av-jan" id="av-jan"><div class="av-bar"><i></i><i></i><i></i><span id="av-site"></span><button class="lk" id="trib-b" type="button" aria-pressed="false" aria-controls="trib-q" hidden>ampliar</button></div>
@@ -163,7 +166,7 @@
   </div></section>
 
   <section data-tela="senhas" hidden><div class="lista">
-    <div class="cd" id="c-senhas"><h2>Tentar até três senhas</h2>
+    <div class="cd" id="c-senhas"><h2>Tentar até três senhas</h2><div class="so-novo" id="tres" aria-hidden="true"></div>
       <p class="c">Quando o site recusa uma senha, o ONO tenta a próxima. Use só senhas do seu próprio login.</p>
       <div class="item"><div><strong>Senha 1</strong> <span class="c pq">a que está em Acessos</span></div><span class="est" id="s1-e"></span><button class="pl" type="button" id="b-s1">Abrir Acessos</button></div>
       <form id="f-senhas"><div class="par">
@@ -217,6 +220,7 @@
 </div></div>
 <script src="linha.js"></script>
 <script src="movimentos.js"></script>
+<script src="caras.js"></script>
 <script src="ono.js"></script>
 </body>
 </html>
