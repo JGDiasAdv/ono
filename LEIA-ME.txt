@@ -1,0 +1,119 @@
+﻿ONO 1.17.0
+
+INSTALAR
+1. Extraia o zip inteiro numa pasta.
+2. Dê dois cliques em "INSTALAR ONO.bat". Não precisa de administrador.
+   Se o Windows mostrar o aviso azul do SmartScreen, clique em "Mais informações" e em "Executar assim mesmo".
+3. O ONO abre em Acessos. O atalho fica na área de trabalho.
+
+PRIMEIRO USO
+1. Se aparecer "Robô PJe encontrado", clique em Copiar configurações.
+2. Guarde o CPF e a senha. Se já estiverem guardados, aparece "guardado".
+3. Envie a imagem do QR code do autenticador.
+4. Clique uma vez em Testar login.
+5. Confira se o Claude aparece como conectado. Ele precisa da mesma conta que tem o Infinitum ligado.
+6. Clique em Atualizar lista do Astrea e entre com o seu login na página que aparece dentro do ONO.
+   Sem isso, a busca por nome fica sem o Astrea, e o cartão da busca avisa.
+7. Vá em Consultar.
+
+PROCURAR PELO NOME DO CLIENTE
+O Infinitum mostra só os processos acompanhados pelas publicações. Processo antigo ou fora desse acompanhamento não aparece ali.
+Para achar os outros, marque Google Drive em Configurações, em Onde achar o cliente. O ONO procura o nome nas peças do escritório
+e tira o número do cabeçalho. Ele só pesquisa: não abre, não muda e não apaga arquivo. A conta do Claude precisa ter o Google Drive ligado.
+O Astrea também ajuda, se a lista estiver carregada. Quando procurar só no Infinitum, o cartão avisa que pode haver outros processos.
+
+O NAVEGADOR DO ONO
+O ONO entra nos tribunais com o Microsoft Edge deste computador, do mesmo jeito que o Robô PJe, com um perfil só dele.
+A janela fica fora da área visível, para não atrapalhar. Abra a aba Ao vivo para ver a página e o que ele está fazendo.
+Quando o site pedir algo que só você pode fazer, a página aparece sozinha e você clica e digita ali mesmo.
+Na primeira vez depois de atualizar, o ONO entra de novo em cada tribunal, porque o navegador é outro.
+
+O ONO NÃO PARA QUANDO A JANELA FECHA
+Fechar a janela não encerra mais o programa: ele continua atendendo a Liz e a fila. Clicar no atalho mostra a janela de novo.
+Para fechar de verdade, como antes de instalar uma versão, clique em Encerrar o ONO, em Configurações. Ele termina o que está rodando.
+Se o programa for fechado no meio ou o computador reiniciar, abra o ONO: consultas e rotinas continuam sozinhas, com os pedidos da tela e da Liz na frente.
+Ele não abre sozinho com o Windows: depois de reiniciar o computador, abra o ONO uma vez.
+Teste de login e lista do Astrea não se repetem sozinhos. O pedido que parar três vezes no mesmo ponto fica em Precisa de você.
+Se o computador suspender ou a internet cair, o ONO espera e retoma. Enquanto pesquisa, ele não deixa o Windows suspender por falta de uso.
+Quando você guarda a senha certa, os pedidos do último dia que pararam por causa dela voltam à fila.
+
+TENTAR ATÉ TRÊS SENHAS
+A Senha 1 é a que está em Acessos. Na aba Senhas, guarde a Senha 2 e a Senha 3. Use só senhas do seu próprio login.
+Quando o site recusa uma senha, o ONO tenta a próxima. Cada senha vai uma vez só, e a que entrar passa a ser a primeira naquele login.
+O ONO para e avisa em Precisa de você quando o site recusa todas, avisa bloqueio ou poucas tentativas, ou pede captcha.
+Depois de resolver no site do tribunal, guarde a senha certa ou clique em Tentar de novo.
+O PJe usa um login só para todos os tribunais dele. No eproc, cada tribunal tem o seu.
+
+RESPOSTA RÁPIDA OU PROCESSO INTEIRO
+Status, última movimentação, audiência e prazo: o ONO lê só a lista de andamentos do tribunal, sem baixar o processo, e responde.
+Os andamentos aparecem na tela assim que chegam, antes da resposta do Claude.
+Resumo, contestação, laudo, valores e outras perguntas sobre os documentos: o ONO baixa o processo inteiro, o que demora mais.
+Para ir da resposta rápida ao processo completo, clique em Ler o processo inteiro.
+A conversão divide o processo entre até seis conversores, conforme o computador, e junta tudo na ordem certa.
+Se não houver documento novo no tribunal, o ONO aproveita o PDF e a conversão que já fez.
+Se uma folha do PDF emperrar, o ONO passa para a próxima em até 20 segundos e avisa qual conferir no PDF.
+No TJPE, o tribunal só entrega os andamentos junto com o PDF: ali o ONO ainda baixa, mas não converte.
+
+A TELA DO PROCESSO
+No topo ficam a situação, há quanto tempo o processo está nela, quem precisa agir e o próximo passo.
+Em Movimentações está tudo o que o tribunal mostrou. Ícone cheio é decisão ou mudança de rumo, anel é algo importante e sem anel é petição.
+Toque em uma linha para ver o texto original do tribunal. Os botões separam decisões, audiências, perícia, petições e prazos.
+Cada petição diz quem juntou: Reclamante, Reclamada, Perito ou outro. Se o tribunal não disser, aparece "parte não informada". Vale para consultas feitas a partir desta versão.
+Os anexos ficam dentro da petição que os trouxe, para a sentença de outro processo não parecer deste.
+Intimações e prazos da outra parte e andamentos internos ficam só em Tudo. O que o ONO não reconhece aparece com o texto do tribunal.
+"Nova" é o que surgiu desde a consulta anterior do mesmo processo no ONO. A frase curta ajuda a ler: antes de contar um prazo, abra a linha e confira.
+
+MUITAS CONSULTAS AO MESMO TEMPO
+O ONO trabalha com até seis navegadores: até três no PJe e os outros nos demais sistemas. No mesmo TRT, vão no máximo dois juntos.
+Quem está na tela passa na frente, depois a Liz, depois os outros programas e, por fim, os lotes.
+Uma ordem com mais de cinco processos vira um lote, de até cem. Cada processo tem o próprio resultado, e o cartão do lote mostra o que falhou.
+O lote da noite roda das 20h às 7h, até 40 processos por noite. O que sobrar fica para a noite seguinte. O programa precisa estar aberto.
+Há tribunal que bloqueia quem consulta demais. O ONO conta as consultas de 30 dias em cada um e segura os lotes, a Liz e os outros programas
+antes do limite. O que você pede na tela não é segurado. A contagem é só do ONO: o que você consulta no site não entra nela.
+Se o Claude chegar ao limite de uso da conta, os pedidos esperam e voltam sozinhos. O da Liz falha na hora, para ela poder avisar.
+Os números ficam em Configurações, em Ritmo das consultas.
+
+MANUTENÇÃO MARCADA
+Uma vez por dia, o Claude procura nos sites dos tribunais os avisos de manutenção. Eles aparecem na aba Tribunais, com o link do aviso.
+Só o aviso que o ONO conseguiu conferir na página do tribunal muda o horário do lote. Nenhum dado de cliente ou de processo vai nessa pesquisa.
+
+TRIBUNAL EM MANUTENÇÃO OU FORA DO AR
+Ao abrir e antes de cada pesquisa, o ONO confere se o tribunal está no ar. A lista fica na aba Tribunais.
+O que for de tribunal parado fica esperando, e o ONO busca sozinho quando ele voltar. Para isso o programa precisa estar aberto;
+se você fechar, ele retoma a espera na próxima vez que abrir.
+O ONO só diz que um tribunal parou depois de abrir as entradas do site duas vezes no navegador. A aba mostra o que o site escreveu,
+o erro e a hora. "Em manutenção" é quando o próprio site usa essa palavra; o resto aparece como fora do ar.
+Se o site abre para você, clique em Para mim está abrindo: por uma hora, o ONO tenta as pesquisas sem esperar.
+
+PROCESSO QUE NÃO ESTÁ ONDE O ONO PROCUROU PRIMEIRO
+O número não diz em que sistema o processo está. Quando um não tem, o ONO procura no outro:
+- Tribunal do eproc: se não está nele, ou se ele não abre, o ONO procura no jus.br. No TJSP, no TJAL e no TJAC, também na consulta pública do e-SAJ.
+- TJCE e TJAM: na consulta pública do e-SAJ e no jus.br.
+- TJPE: no 1º grau e no 2º grau, onde também ficam as Turmas Recursais. Se o processo subiu, vêm os dois.
+- Outros tribunais do país, TRF5, processo que nasceu no TST e o que ainda está no Projudi do TJPR: pelo jus.br.
+O jus.br é o portal nacional do CNJ. Ele aceita a mesma entrada do PJe, e o ONO não digita senha nele. É uma cópia dos tribunais: pode estar
+atrasado, não mostra processo com sigilo e nem sempre entrega todos os documentos. A resposta avisa quando o ONO leu por ele.
+Na consulta pública do e-SAJ aparecem as movimentações e as decisões. Petições, provas e laudos não: para isso, baixe o PDF no site.
+Quando nenhum tem, o ONO diz onde procurou e, por 10 minutos, não procura de novo sozinho. Tentar de novo procura na hora.
+Se ele não achar, baixe o PDF no site do tribunal e clique em Enviar PDF do processo.
+
+QUANDO O TRIBUNAL RECUSA O ONO
+O ONO apaga os cookies e o cache daquele site, confere data, hora e DNS e tenta mais uma vez, sem repetir a senha.
+Se o site continuar recusando, baixe o processo completo em PDF no seu navegador e clique em Enviar PDF do processo, no pedido que falhou.
+Para começar direto pelo PDF, use Usar PDF na aba Consultar. O ONO confere se o PDF é do processo certo, lê e responde.
+Ele só sabe o que está no PDF: o que o tribunal juntou depois não aparece, e a resposta avisa isso.
+
+ONDE FICAM AS COISAS
+Programa: %LOCALAPPDATA%\Programs\ONO
+Navegador: %LOCALAPPDATA%\Programs\ONO\navegador
+Dados: %LOCALAPPDATA%\ONO (pedidos, processos baixados, registro em ono.log)
+Senhas e autenticador: Gerenciador de Credenciais do Windows
+
+CUIDADOS
+Cada advogado usa o próprio acesso. Não envie a pasta de dados a ninguém.
+Não use o ONO e o Robô PJe antigo ao mesmo tempo, para os dois não disputarem o login.
+O ONO abre uma vez só: clicar de novo no atalho mostra o que já está aberto.
+
+O QUE ESTA VERSÃO AINDA NÃO FAZ
+Leitura automática de documento escaneado (o Claude vê a imagem),
+designação de advogado, AdvBox e certificado digital.

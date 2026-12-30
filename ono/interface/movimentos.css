@@ -1,0 +1,44 @@
+/* Tela do processo e dos andamentos. Edita-se aqui: não é gerado pelo montar.py. */
+/* Quatro tamanhos e só: 20 a situação, 14 o que aconteceu, 13 o texto, 12 o apoio. Nada abaixo de 12. Uma família só dentro do processo. */
+.novo{--m:28px;--g:calc(1.5*var(--e));padding:calc(2*var(--e)) calc(2*var(--e))}
+.novo .id{margin:2px 0 0;font-size:12px;line-height:16px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.novo .selo,.novo .fatos span,.novo .al,.novo .quando,.novo .lt li,.novo .lt b,.novo .dl small,.novo .dl dt{font-size:12px;line-height:16px}
+.ag{margin-top:calc(3*var(--e))}.ag>div{display:flex;align-items:baseline;gap:var(--g);flex-wrap:wrap}.ag p{margin:4px 0 0;font-size:13px;line-height:20px;max-width:88ch;color:color-mix(in srgb,var(--texto) 82%,var(--fundo))}
+.sit{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}[data-tema] .sit{font-family:Lora,Georgia,serif;font-weight:600}.ha{font-size:14px;line-height:20px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.novo .fatos{border:0;padding:0;margin-top:calc(2*var(--e));gap:var(--e) calc(3*var(--e));grid-template-columns:repeat(auto-fit,minmax(160px,max-content))}.novo .fatos strong{font-size:14px;line-height:20px}
+.novo .lt{margin-top:calc(3*var(--e))}.novo .lt li{padding:0 1px}.novo .lt .atual i{box-shadow:0 0 0 4px color-mix(in srgb,var(--texto) 16%,transparent)}
+.avs{margin-top:calc(2*var(--e))}.avs .al{font-weight:400;margin-top:var(--e);grid-template-columns:16px minmax(0,1fr)}.avs .al>:first-child{width:16px;height:16px;border-radius:8px;font-size:12px;border-width:1px}
+.mv{margin-top:calc(3*var(--e));padding-top:calc(2*var(--e));border-top:1px solid var(--fio)}
+.mv-t{display:flex;align-items:baseline;gap:var(--g);flex-wrap:wrap}.mv h3{margin:0;font-size:14px;line-height:20px;font-weight:600}.mv-t .c{font-size:12px;line-height:16px}
+.mv-f{display:flex;gap:var(--e);flex-wrap:wrap;margin:var(--g) 0 var(--e)}.mv-f .pl b{background:color-mix(in srgb,var(--texto) 14%,transparent);color:inherit;font-weight:500;font-size:12px}.mv-f .pl.on b{background:color-mix(in srgb,var(--fundo) 16%,transparent);color:var(--fundo)}
+/* dia, ícone e texto em três colunas fixas: o olho desce reto. 20 + 12 + 28 + 12 = 72 até o texto */
+.mv-m{padding-top:calc(2*var(--e))}.mv h4{margin:0 0 4px;font-size:12px;line-height:16px;font-weight:400;color:var(--cinza)}.mv h4 b{font-weight:600;color:var(--texto)}
+.novo .it{padding:0;border:0;margin:0}.it summary{position:relative;display:grid;grid-template-columns:20px var(--m) minmax(0,1fr) auto auto auto;gap:0 var(--g);align-items:center;min-height:40px;padding:4px 0;list-style:none;cursor:pointer;font-weight:400;border-radius:var(--e);color:var(--texto)}
+.it summary::-webkit-details-marker,.pz summary::-webkit-details-marker{display:none}.it summary::before,.pz summary::before{content:none}
+.it time{font-size:14px;line-height:20px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.mi{display:grid;place-items:center;width:var(--m);height:var(--m);border-radius:calc(var(--m)/2);border:1px solid transparent}.mi svg{width:14px;height:14px;display:block}
+.tx{display:flex;align-items:baseline;gap:0 var(--e);flex-wrap:wrap}.tx b{font-size:14px;line-height:20px;font-weight:600}.tx span{font-size:13px;line-height:20px;color:var(--cinza)}
+/* peso visual: cheio = decide; anel = importa; sem anel = petição; ponto = rotina */
+.p1 .mi{background:var(--forte,var(--texto));color:var(--fundo)}.p2 .mi{border-color:color-mix(in srgb,var(--texto) 40%,transparent)}.p3 .mi{color:var(--cinza)}.p3 .tx b{font-weight:400}.p3 time{font-weight:400;color:var(--cinza)}
+.p0 summary{min-height:28px;padding:0}.p0 .mi{border:0;height:4px;width:4px;border-radius:2px;background:color-mix(in srgb,var(--texto) 40%,transparent);justify-self:center}.p0 .tx span{font-size:12px;line-height:16px}
+[data-tema]{--forte:var(--argila)}[data-tema$=claro] .p1 .mi{color:#fff}
+.sv .mi{width:16px;height:16px;border:0;background:none!important;color:var(--cinza)!important;opacity:.6;transition:transform var(--d1) var(--anda)}details[open]>summary .sv .mi{transform:rotate(180deg)}
+.it summary:hover{background:color-mix(in srgb,var(--texto) 4%,transparent)}.sv{grid-column:-2}.doc{font-size:12px;line-height:16px;color:var(--cinza)}
+.it em{font-style:normal;font-size:12px;line-height:16px;font-weight:600;padding:1px calc(8px + 10px*var(--corte) - 1px);border:1px solid currentColor;border-radius:10px}
+.mv-o{list-style:none;margin:0 0 var(--e);padding:0 0 0 72px}.mv-o li{padding:4px 0}.mv-o span{display:block;font-size:13px;line-height:20px;color:color-mix(in srgb,var(--texto) 82%,var(--fundo))}.mv-o small{display:block;font-size:12px;line-height:16px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.p0 .mv-o{margin:0}
+.mv-p{display:flex;align-items:center;gap:var(--g);margin-top:calc(2*var(--e));font-size:12px;line-height:16px;color:var(--cinza)}.mv-p::before,.mv-p::after{content:"";flex:1;border-top:1px dashed color-mix(in srgb,var(--texto) 24%,transparent)}
+.novo>details .sc{margin-top:var(--e)}.sc h4{margin:var(--g) 0 0;font-size:13px;line-height:20px;font-weight:600}
+/* vários processos: uma linha para cada um */
+.pzs{margin-top:calc(2*var(--e))}.novo .pz{margin:0;padding:0;border:0;border-top:1px solid var(--fio)}.pz>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 132px 16px;gap:calc(2*var(--e));align-items:center;padding:var(--g) 0;list-style:none;cursor:pointer;color:var(--texto);font-weight:400}
+.pz>summary b{display:block;font-size:14px;line-height:20px;font-weight:600}.pz-n span,.pz-d span{font-size:12px;line-height:16px;color:var(--cinza);font-variant-numeric:tabular-nums}.pz>summary .pz-d b{font-variant-numeric:tabular-nums}
+.ps{display:flex;gap:4px}.ps i{width:12px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--texto) 14%,transparent)}.ps .feita{background:color-mix(in srgb,var(--texto) 50%,transparent)}.ps .atual{background:var(--forte,var(--texto));width:24px}
+.pz[data-s=fim]>summary{color:var(--cinza)}.pz-c{padding-bottom:calc(3*var(--e))}.pz .ag{margin-top:var(--e)}.pz-c .sit{display:none}.pz-c .ha{display:none}
+@media(max-width:560px){.pz>summary{grid-template-columns:minmax(0,1fr) 16px}.ps,.pz-d{grid-column:1}.doc{display:none}}
+.mais{margin-top:calc(2*var(--e))}.novo textarea.msg{margin-top:var(--e);max-height:none}.pz>summary{grid-template-columns:minmax(0,1fr) 172px 132px 16px}.novo .mot{font-size:12px}
+.gr{font-size:12px!important}.novo .resp{margin:4px 0 0;font-size:13px;line-height:20px;max-width:88ch;color:color-mix(in srgb,var(--texto) 82%,var(--fundo))}.novo .resp p:last-child{margin-bottom:0}
+.novo .prs{margin:calc(2*var(--e)) 0}.novo .prs>.rot{font-size:12px;letter-spacing:0;text-transform:none;font-family:inherit}.novo .pr p.pq,.novo .pr-t .num{font-size:12px;line-height:16px;font-family:inherit}
+.pz-c .ag{margin-top:0}.pz-c>details{border-top:1px solid var(--fio);padding-top:var(--e);margin-top:calc(2*var(--e))}.pz-c .ha{display:none}.mv-cx:empty{display:none}
+/* quem juntou a peça: altura 18, raio 9. Reclamante cheio, a outra parte só com contorno: dá para separar os lados sem ler */
+.tx .qm{font-style:normal;font-size:12px;line-height:16px;font-weight:600;padding:0 calc(9px - 1px);border:1px solid color-mix(in srgb,var(--texto) 40%,transparent);border-radius:9px;color:var(--texto);white-space:nowrap}
+.tx .qm.at{background:color-mix(in srgb,var(--texto) 16%,transparent);border-color:transparent}.tx .qm.sem{border-color:transparent;padding:0;font-weight:400;color:var(--cinza)}

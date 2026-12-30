@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ono-chave" content="%CHAVE%">
+<title>ONO</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="icone.ico" sizes="16x16 24x24 32x32 48x48">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="ono.css">
+<link rel="stylesheet" href="movimentos.css">
+</head>
+<body class="abrindo">
+<div class="cena" id="cena" aria-hidden="true">
+  <svg class="palco" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="mao" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="r"><animate attributeName="seed" values="3;8;13" dur=".42s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="r" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <pattern id="hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--m-tinta)" stroke-width="1.8"/></pattern>
+      <radialGradient id="halo-k"><stop offset="0" style="stop-color:var(--halo)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--halo)" stop-opacity="0"/></radialGradient>
+      <filter id="grao" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 -.35"/></filter></defs>
+    <circle class="halo" cx="320" cy="180" r="200" fill="url(#halo-k)"/>
+    <g transform="translate(320 180)"><g class="resp"><defs><clipPath id="g-c"><circle r="51.1"/></clipPath></defs><g class="oc" filter="url(#mao)"><g transform="translate(-68.25 0)"><g transform="scale(-1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46.2 -26.6 C 53.9 -32.2, 60.9 -33.25, 68.6 -31.85 L 67.55 -17.5" stroke-width="5.2"/><path class="haste" d="M67.2 -17.5 C 67.2 -4.9, 65.1 7, 60.9 17.5" stroke-width="3" opacity=".6"/></g>
+  <path class="papel" d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" transform="scale(-1 1)"/>
+  <g clip-path="url(#g-c)"><g class="olhar"><circle r="29.4" style="fill:url(#hachura)" stroke-width="3"/><circle class="pupila" r="10.85"/><circle class="papel" cx="-10.85" cy="-11.55" r="3.85" style="stroke:var(--m-tinta)" stroke-width="1.4"/></g></g>
+  <g transform="scale(-1 1)" fill="none"><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" stroke-width="5.2" stroke-linejoin="round"/><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" fill="none" stroke-width="2.29" opacity=".6" transform="translate(1.93 -2.45) rotate(6)"/></g></g><g transform="translate(68.25 0)"><g transform="scale(1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46.2 -26.6 C 53.9 -32.2, 60.9 -33.25, 68.6 -31.85 L 67.55 -17.5" stroke-width="5.2"/><path class="haste" d="M67.2 -17.5 C 67.2 -4.9, 65.1 7, 60.9 17.5" stroke-width="3" opacity=".6"/></g>
+  <path class="papel" d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" transform="scale(1 1)"/>
+  <g clip-path="url(#g-c)"><g class="olhar"><circle r="29.4" style="fill:url(#hachura)" stroke-width="3"/><circle class="pupila" r="10.85"/><circle class="papel" cx="-10.85" cy="-11.55" r="3.85" style="stroke:var(--m-tinta)" stroke-width="1.4"/></g></g>
+  <g transform="scale(1 1)" fill="none"><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" stroke-width="5.2" stroke-linejoin="round"/><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" fill="none" stroke-width="2.29" opacity=".6" transform="translate(1.93 -2.45) rotate(6)"/></g></g><g class="ene" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M-18.9 -14 C -16.45 -17.15, -13.3 -18.2, -9.8 -17.5"/><path pathLength="1" d="M9.8 -17.5 C 13.3 -18.2, 16.45 -17.15, 18.9 -14"/><path pathLength="1" d="M-9.8 16.1 L-9.8 -17.5 L9.8 16.1 L9.8 -17.5"/></g></g>
+  <g class="lado" transform="translate(-68.25 0)"><g class="segue esq"><g class="pulsa"><g class="estrela"><path transform="scale(0.7955)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g><g class="lado" transform="translate(68.25 0)"><g class="segue dir"><g class="pulsa"><g class="estrela"><path transform="scale(0.7955)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g></g></g>
+    <rect width="640" height="360" filter="url(#grao)" opacity=".2"/>
+  </svg>
+  <div class="cena-texto">Ligando o ONO</div>
+  <div class="assinatura"><span class="ass-por">developed by</span><span class="ass-pr">&gt;</span><span class="ia-voa" id="ia-voa"><span class="tc t1">I</span><span class="tc t2">.</span><span class="tc t3">A</span></span><span class="ass-fim"><span class="tc t4">-</span><span class="tc t5">N</span><span class="ass-cur"></span><span class="ass-col"><span class="ass-and">and</span><span class="jgbox"><svg class="jgpx" viewBox="0 0 24 16" shape-rendering="crispEdges" aria-hidden="true"><rect class="pa" x="5" y="0" width="1" height="1" style="--dx:5.6px;--dy:16.2px;--g:-83deg;--z:.31s"/><rect class="pa" x="6" y="0" width="1" height="1" style="--dx:5.2px;--dy:14.6px;--g:86deg;--z:.27s"/><rect class="pa" x="7" y="0" width="1" height="1" style="--dx:2.2px;--dy:-6.8px;--g:65deg;--z:.51s"/><rect class="pa" x="4" y="1" width="1" height="1" style="--dx:-12px;--dy:2.2px;--g:-64deg;--z:.41s"/><rect class="pa" x="5" y="1" width="1" height="1" style="--dx:5.4px;--dy:-6.8px;--g:-10deg;--z:.21s"/><rect class="pa" x="6" y="1" width="1" height="1" style="--dx:3px;--dy:-7.2px;--g:-24deg;--z:.38s"/><rect class="pa" x="7" y="1" width="1" height="1" style="--dx:7.2px;--dy:-6.4px;--g:36deg;--z:.62s"/><rect class="pa" x="8" y="1" width="1" height="1" style="--dx:-4.2px;--dy:16.6px;--g:87deg;--z:.61s"/><rect class="pa" x="7" y="2" width="1" height="1" style="--dx:6.8px;--dy:5.2px;--g:31deg;--z:.62s"/><rect class="pa" x="8" y="2" width="1" height="1" style="--dx:-2px;--dy:9.4px;--g:69deg;--z:.61s"/><rect class="pa" x="7" y="3" width="1" height="1" style="--dx:3.6px;--dy:6px;--g:27deg;--z:.20s"/><rect class="pa" x="8" y="3" width="1" height="1" style="--dx:13.4px;--dy:-.2px;--g:52deg;--z:.38s"/><rect class="pa" x="7" y="4" width="1" height="1" style="--dx:-8.4px;--dy:16.8px;--g:-57deg;--z:.55s"/><rect class="pa" x="8" y="4" width="1" height="1" style="--dx:1.6px;--dy:11.2px;--g:35deg;--z:.34s"/><rect class="pa" x="7" y="5" width="1" height="1" style="--dx:-1.8px;--dy:-5.4px;--g:28deg;--z:.27s"/><rect class="pa" x="8" y="5" width="1" height="1" style="--dx:11.8px;--dy:7.6px;--g:15deg;--z:.46s"/><rect class="pa" x="7" y="6" width="1" height="1" style="--dx:-11.8px;--dy:11.4px;--g:10deg;--z:.19s"/><rect class="pa" x="8" y="6" width="1" height="1" style="--dx:-2.2px;--dy:-7px;--g:90deg;--z:.50s"/><rect class="pa" x="7" y="7" width="1" height="1" style="--dx:-11.8px;--dy:1.6px;--g:-80deg;--z:.54s"/><rect class="pa" x="8" y="7" width="1" height="1" style="--dx:1.2px;--dy:14.2px;--g:-5deg;--z:.33s"/><rect class="pa" x="7" y="8" width="1" height="1" style="--dx:1.4px;--dy:-2.4px;--g:-27deg;--z:.38s"/><rect class="pa" x="8" y="8" width="1" height="1" style="--dx:-10px;--dy:11px;--g:86deg;--z:.19s"/><rect class="pga" x="15" y="8" width="1" height="1" style="--dx:-1.8px;--dy:-.6px;--g:-27deg;--z:.39s"/><rect class="pga" x="16" y="8" width="1" height="1" style="--dx:-2.6px;--dy:-.4px;--g:-88deg;--z:.77s"/><rect class="pga" x="17" y="8" width="1" height="1" style="--dx:11.8px;--dy:6px;--g:-54deg;--z:.60s"/><rect class="pga" x="18" y="8" width="1" height="1" style="--dx:-9.4px;--dy:15px;--g:-56deg;--z:.50s"/><rect class="pga" x="19" y="8" width="1" height="1" style="--dx:-6.2px;--dy:13.2px;--g:3deg;--z:.39s"/><rect class="pa" x="7" y="9" width="1" height="1" style="--dx:12.6px;--dy:1px;--g:8deg;--z:.55s"/><rect class="pa" x="8" y="9" width="1" height="1" style="--dx:5.2px;--dy:12.4px;--g:39deg;--z:.19s"/><rect class="pga" x="16" y="9" width="1" height="1" style="--dx:-1.8px;--dy:-.4px;--g:-32deg;--z:.51s"/><rect class="pga" x="17" y="9" width="1" height="1" style="--dx:5px;--dy:-3.8px;--g:-65deg;--z:.53s"/><rect class="pga" x="18" y="9" width="1" height="1" style="--dx:7.6px;--dy:1.8px;--g:52deg;--z:.61s"/><rect class="pga" x="19" y="9" width="1" height="1" style="--dx:-2.6px;--dy:12.2px;--g:-33deg;--z:.41s"/><rect class="pa" x="7" y="10" width="1" height="1" style="--dx:-5px;--dy:-2.6px;--g:22deg;--z:.28s"/><rect class="pa" x="8" y="10" width="1" height="1" style="--dx:9.4px;--dy:.2px;--g:-38deg;--z:.18s"/><rect class="pga" x="18" y="10" width="1" height="1" style="--dx:4.2px;--dy:6.8px;--g:49deg;--z:.33s"/><rect class="pga" x="19" y="10" width="1" height="1" style="--dx:-1.4px;--dy:9.4px;--g:18deg;--z:.67s"/><rect class="pa" x="8" y="11" width="1" height="1" style="--dx:-8.8px;--dy:-1.4px;--g:25deg;--z:.59s"/><rect class="pa" x="9" y="11" width="1" height="1" style="--dx:-1.8px;--dy:-1.2px;--g:-86deg;--z:.42s"/><rect class="pga" x="18" y="11" width="1" height="1" style="--dx:-.4px;--dy:-1.8px;--g:73deg;--z:.53s"/><rect class="pga" x="19" y="11" width="1" height="1" style="--dx:-6.6px;--dy:.4px;--g:-65deg;--z:.40s"/><rect class="pa" x="8" y="12" width="1" height="1" style="--dx:-8.2px;--dy:5.2px;--g:0deg;--z:.25s"/><rect class="pa" x="9" y="12" width="1" height="1" style="--dx:.2px;--dy:4.4px;--g:55deg;--z:.60s"/><rect class="pa" x="10" y="12" width="1" height="1" style="--dx:-8.2px;--dy:-3.6px;--g:-74deg;--z:.52s"/><rect class="pga" x="18" y="12" width="1" height="1" style="--dx:-1.8px;--dy:8.8px;--g:-75deg;--z:.67s"/><rect class="pga" x="19" y="12" width="1" height="1" style="--dx:6px;--dy:16.6px;--g:-61deg;--z:.64s"/><rect class="pa" x="9" y="13" width="1" height="1" style="--dx:11.6px;--dy:4.8px;--g:-78deg;--z:.26s"/><rect class="pa" x="10" y="13" width="1" height="1" style="--dx:4.6px;--dy:-.4px;--g:20deg;--z:.25s"/><rect class="pa" x="11" y="13" width="1" height="1" style="--dx:11px;--dy:-3.2px;--g:-30deg;--z:.21s"/><rect class="pa" x="12" y="13" width="1" height="1" style="--dx:-.8px;--dy:14.2px;--g:77deg;--z:.50s"/><rect class="pga" x="16" y="13" width="1" height="1" style="--dx:-1.2px;--dy:-3.4px;--g:37deg;--z:.33s"/><rect class="pga" x="17" y="13" width="1" height="1" style="--dx:-4px;--dy:-5px;--g:84deg;--z:.53s"/><rect class="pga" x="18" y="13" width="1" height="1" style="--dx:2.2px;--dy:3.2px;--g:58deg;--z:.77s"/><rect class="pga" x="19" y="13" width="1" height="1" style="--dx:.8px;--dy:.8px;--g:-40deg;--z:.44s"/><rect class="pa" x="11" y="14" width="1" height="1" style="--dx:5.8px;--dy:15.6px;--g:38deg;--z:.31s"/><rect class="pa" x="12" y="14" width="1" height="1" style="--dx:-5.2px;--dy:-3.4px;--g:-48deg;--z:.64s"/><rect class="pga" x="13" y="14" width="1" height="1" style="--dx:-4.4px;--dy:-.6px;--g:-83deg;--z:.68s"/><rect class="pga" x="14" y="14" width="1" height="1" style="--dx:-1.6px;--dy:1px;--g:-49deg;--z:.56s"/><rect class="pga" x="15" y="14" width="1" height="1" style="--dx:-11.2px;--dy:11.2px;--g:9deg;--z:.58s"/><rect class="pga" x="16" y="14" width="1" height="1" style="--dx:11.2px;--dy:14.6px;--g:58deg;--z:.69s"/><rect class="pga" x="17" y="14" width="1" height="1" style="--dx:-12.2px;--dy:-1.6px;--g:-49deg;--z:.55s"/><rect class="pgb" x="13" y="0" width="1" height="1" style="--dx:-3.6px;--dy:.2px;--g:12deg;--z:.27s"/><rect class="pgb" x="14" y="0" width="1" height="1" style="--dx:13.2px;--dy:1.8px;--g:4deg;--z:.56s"/><rect class="pgb" x="15" y="0" width="1" height="1" style="--dx:4.6px;--dy:13.4px;--g:-36deg;--z:.58s"/><rect class="pgb" x="10" y="1" width="1" height="1" style="--dx:-4.8px;--dy:13.4px;--g:-75deg;--z:.36s"/><rect class="pgb" x="11" y="1" width="1" height="1" style="--dx:-8.8px;--dy:2.2px;--g:-47deg;--z:.62s"/><rect class="pgb" x="12" y="1" width="1" height="1" style="--dx:9px;--dy:9.2px;--g:48deg;--z:.58s"/><rect class="pgb" x="13" y="1" width="1" height="1" style="--dx:5.8px;--dy:8.2px;--g:55deg;--z:.42s"/><rect class="pgb" x="14" y="1" width="1" height="1" style="--dx:-10px;--dy:2.6px;--g:-75deg;--z:.57s"/><rect class="pgb" x="15" y="1" width="1" height="1" style="--dx:4.8px;--dy:7.4px;--g:-84deg;--z:.70s"/><rect class="pgb" x="16" y="1" width="1" height="1" style="--dx:-8.6px;--dy:1px;--g:-24deg;--z:.32s"/><rect class="pgb" x="17" y="1" width="1" height="1" style="--dx:6px;--dy:-5px;--g:-46deg;--z:.59s"/><rect class="pgb" x="18" y="1" width="1" height="1" style="--dx:-9.8px;--dy:.6px;--g:-82deg;--z:.43s"/><rect class="pgb" x="9" y="2" width="1" height="1" style="--dx:1.2px;--dy:10px;--g:30deg;--z:.48s"/><rect class="pgb" x="10" y="2" width="1" height="1" style="--dx:-3.2px;--dy:-1.2px;--g:35deg;--z:.38s"/><rect class="pgb" x="11" y="2" width="1" height="1" style="--dx:2.6px;--dy:.2px;--g:-30deg;--z:.63s"/><rect class="pgb" x="17" y="2" width="1" height="1" style="--dx:-3.4px;--dy:12.4px;--g:-44deg;--z:.50s"/><rect class="pgb" x="18" y="2" width="1" height="1" style="--dx:-8px;--dy:5.6px;--g:39deg;--z:.63s"/><rect class="pb" x="0" y="13" width="1" height="1" style="--dx:14px;--dy:.6px;--g:61deg;--z:.45s"/><rect class="pb" x="1" y="13" width="1" height="1" style="--dx:-4.8px;--dy:4.2px;--g:41deg;--z:.28s"/><rect class="pb" x="2" y="13" width="1" height="1" style="--dx:-1.8px;--dy:4.4px;--g:-22deg;--z:.35s"/><rect class="pb" x="1" y="14" width="1" height="1" style="--dx:-2.4px;--dy:.6px;--g:-14deg;--z:.15s"/><rect class="pb" x="2" y="14" width="1" height="1" style="--dx:7.6px;--dy:16.2px;--g:-14deg;--z:.39s"/><rect class="pb" x="3" y="14" width="1" height="1" style="--dx:-8.4px;--dy:-3.2px;--g:69deg;--z:.27s"/><rect class="pb" x="4" y="14" width="1" height="1" style="--dx:-.4px;--dy:1.4px;--g:72deg;--z:.57s"/><rect class="pb" x="5" y="14" width="1" height="1" style="--dx:6px;--dy:.2px;--g:22deg;--z:.11s"/><rect class="pb" x="6" y="14" width="1" height="1" style="--dx:5.6px;--dy:5px;--g:-51deg;--z:.13s"/><rect class="pb" x="7" y="14" width="1" height="1" style="--dx:9.2px;--dy:12px;--g:73deg;--z:.30s"/><rect class="pb" x="8" y="14" width="1" height="1" style="--dx:6.4px;--dy:9.2px;--g:-70deg;--z:.43s"/><rect class="pb" x="3" y="15" width="1" height="1" style="--dx:5.4px;--dy:4.4px;--g:-81deg;--z:.51s"/><rect class="pb" x="4" y="15" width="1" height="1" style="--dx:1.6px;--dy:15.8px;--g:-48deg;--z:.31s"/><rect class="pb" x="5" y="15" width="1" height="1" style="--dx:9.2px;--dy:-2.2px;--g:60deg;--z:.35s"/><rect class="pb" x="6" y="15" width="1" height="1" style="--dx:1.8px;--dy:-7px;--g:17deg;--z:.29s"/><rect class="pgb jgcur" x="21" y="11" width="2" height="4"/></svg></span></span></span></div>
+</div>
+<div class="tela" id="tela"><div class="ct">
+  <header class="topo">
+    <svg class="oculos" id="oculos" viewBox="-42 -18 84 36" width="94" height="40" role="img" aria-label="ONO"><defs><filter id="mao-p" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="r"><animate attributeName="seed" values="3;8;13" dur=".42s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="r" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="hachura-p" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3.4" style="stroke:var(--m-tinta)" stroke-width="1"/></pattern></defs><g class="corpo"><defs><clipPath id="p-c"><circle r="14.6"/></clipPath></defs><g class="oc" filter="url(#mao-p)"><g transform="translate(-19.5 0)"><g transform="scale(-1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 -7.6 C 15.4 -9.2, 17.4 -9.5, 19.6 -9.1 L 19.3 -5" stroke-width="2.4"/><path class="haste" d="M19.2 -5 C 19.2 -1.4, 18.6 2, 17.4 5" stroke-width="1.5" opacity=".6"/></g>
+  <path class="papel" d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" transform="scale(-1 1)"/>
+  <g clip-path="url(#p-c)"><g class="olhar"><circle r="8.4" style="fill:url(#hachura-p)" stroke-width="1.5"/><circle class="pupila" r="3.1"/></g></g>
+  <g transform="scale(-1 1)" fill="none"><path d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" stroke-width="2.4" stroke-linejoin="round"/></g></g><g transform="translate(19.5 0)"><g transform="scale(1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 -7.6 C 15.4 -9.2, 17.4 -9.5, 19.6 -9.1 L 19.3 -5" stroke-width="2.4"/><path class="haste" d="M19.2 -5 C 19.2 -1.4, 18.6 2, 17.4 5" stroke-width="1.5" opacity=".6"/></g>
+  <path class="papel" d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" transform="scale(1 1)"/>
+  <g clip-path="url(#p-c)"><g class="olhar"><circle r="8.4" style="fill:url(#hachura-p)" stroke-width="1.5"/><circle class="pupila" r="3.1"/></g></g>
+  <g transform="scale(1 1)" fill="none"><path d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" stroke-width="2.4" stroke-linejoin="round"/></g></g><g class="ene" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M-5.4 -4 C -4.7 -4.9, -3.8 -5.2, -2.8 -5"/><path pathLength="1" d="M2.8 -5 C 3.8 -5.2, 4.7 -4.9, 5.4 -4"/><path pathLength="1" d="M-2.8 4.6 L-2.8 -5 L2.8 4.6 L2.8 -5"/></g></g>
+  <g class="lado" transform="translate(-19.5 0)"><g class="segue esq"><g class="pulsa"><g class="estrela"><path transform="scale(0.2273)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g><g class="lado" transform="translate(19.5 0)"><g class="segue dir"><g class="pulsa"><g class="estrela"><path transform="scale(0.2273)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g></g></svg><h1><span id="h-ia">I.A</span><span class="c" id="h-dp">:</span> ONO</h1>
+    <button class="pl cx" id="situacao" type="button" data-v="abr"><span class="i" id="cx-i"></span><span id="cx-t">Ligando</span></button>
+    <span class="c linha" id="linha" role="status"></span>
+    <span class="c versao" id="versao" title="Versão do ONO instalada neste computador"></span>
+    <button class="pl" id="tema" type="button"><span class="i" id="tema-i" aria-hidden="true"></span><span id="tema-t"></span></button>
+  </header>
+  <div class="aviso" id="aviso" role="alert" hidden></div>
+  <nav class="abas" role="tablist" id="abas">
+    <button class="pl" role="tab" data-aba="consultar">Consultar</button>
+    <button class="pl" role="tab" data-aba="rotinas">Rotinas</button>
+    <button class="pl" role="tab" data-aba="aovivo">Ao vivo</button>
+    <button class="pl" role="tab" data-aba="precisa">Precisa de você<b id="n-precisa" hidden></b></button>
+    <button class="pl" role="tab" data-aba="tribunais">Tribunais<b id="n-tribunais" hidden></b></button>
+    <button class="pl" role="tab" data-aba="historico">Histórico</button>
+    <button class="pl" role="tab" data-aba="acessos">Acessos</button>
+    <button class="pl" role="tab" data-aba="senhas">Senhas</button>
+    <button class="pl" role="tab" data-aba="config">Configurações</button>
+  </nav>
+
+  <main>
+  <section data-tela="consultar" hidden>
+    <form class="cd" id="f-pedido">
+      <label class="so-leitor" for="busca">Cliente ou processo</label>
+      <input id="busca" maxlength="300" autocomplete="off" placeholder="Nome completo do cliente ou número do processo">
+      <label class="so-leitor" for="pergunta">O que você quer saber</label>
+      <textarea class="msg" id="pergunta" rows="1" maxlength="4000" placeholder="O que você quer saber"></textarea>
+      <div class="linha-b"><div class="linha-b junta" id="sugestoes"></div><span class="erro" role="alert"></span><label class="pl ponta" id="b-pdf" title="Para tribunal que recusa o ONO: baixe o processo no site e envie o PDF aqui"><input type="file" id="pdf" accept="application/pdf,.pdf"><span id="pdf-t">Usar PDF</span></label><button class="pl on" type="submit">Pesquisar</button></div>
+    </form>
+    <div class="lista" id="l-recentes"></div>
+  </section>
+
+  <section data-tela="rotinas" hidden>
+    <div class="lista" id="l-rotinas-form">
+      <form class="cd" data-rotina="pauta"><h2>Pauta de audiências</h2>
+        <div class="fila"><div><label for="p-ini">De</label><input type="date" id="p-ini" name="inicio"></div>
+          <div><label for="p-fim">Até</label><input type="date" id="p-fim" name="fim"></div>
+          <button class="pl on">Buscar pauta</button><span id="pauta-arq" class="junta linha-b"></span></div>
+        <label class="marca"><input type="checkbox" name="todas"> Incluir canceladas e realizadas</label>
+        <div id="pauta-r"></div><span class="erro" role="alert"></span></form>
+      <form class="cd" data-rotina="movimentacoes"><h2>Por número de processo</h2>
+        <textarea id="m-proc" name="processos" rows="1" aria-label="Números dos processos" placeholder="Um ou mais números de processo"></textarea>
+        <div class="linha-b"><button class="pl on" title="TRTs e eproc">Movimentações</button><button class="pl" data-nome="audiencias" title="Só TRTs, 1º grau">Audiências</button>
+          <label class="marca"><input type="checkbox" name="baixar"> Baixar atas, sentenças e decisões</label></div><span class="erro" role="alert"></span></form>
+      <div class="par">
+        <form class="cd" data-rotina="novidades"><h2>Novidades por cliente</h2>
+          <p class="c pq">O que mudou no eproc, no TJPE e no TRF5 desde a última vez.</p>
+          <div class="linha-b"><button class="pl on">Buscar novidades</button><label class="marca"><input type="checkbox" name="baixar"> Baixar decisões</label></div><span class="erro" role="alert"></span></form>
+        <form class="cd" data-rotina="eproc"><h2>Todos os processos do eproc</h2>
+          <p class="c pq">A relação completa nos tribunais marcados em Configurações.</p>
+          <div class="linha-b"><button class="pl on">Montar relação</button></div><span class="erro" role="alert"></span></form></div>
+      <div class="cd"><h2>Execuções</h2><div class="linhas" id="l-rotinas"></div></div>
+    </div>
+  </section>
+
+  <!-- Ao vivo, na linha da tela Ao vivo da Liz: o ONO à esquerda, a página do tribunal à direita e, embaixo, o que ele está fazendo. -->
+  <section data-tela="aovivo" hidden><div class="lista">
+    <div class="cd av calma" id="av">
+      <div class="cab"><strong class="rot forte"><i class="av-ponto"></i>Ao vivo</strong><span class="pl mot" id="av-sobre"></span></div>
+      <div class="nota" id="trib-t" role="alert" hidden></div>
+      <div class="av-cena">
+        <div class="av-ono" id="av-ono" aria-hidden="true"></div>
+        <svg class="sinapse" viewBox="0 0 72 40" aria-hidden="true"><path class="fio" d="M0 20C24 4 48 36 72 20"/><path class="pulso" pathLength="100" d="M0 20C24 4 48 36 72 20"/></svg>
+        <div class="av-jan" id="av-jan"><div class="av-bar"><i></i><i></i><i></i><span id="av-site"></span><button class="lk" id="trib-b" type="button" aria-pressed="false" aria-controls="trib-q" hidden>ampliar</button></div>
+          <div class="quadro" id="trib-q" role="application" aria-label="Página do tribunal"><img id="trib-i" alt="" draggable="false">
+            <div class="av-c" data-c="calma"><span class="varre"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span></div>
+            <div class="av-c" data-c="entrar"><span class="campo"><i></i></span><span class="campo"><i></i></span><span class="bt"></span></div>
+            <div class="av-c" data-c="ler"><span class="scan"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span></div>
+            <div class="av-c" data-c="docs"><span class="arq"></span></div>
+            <div class="av-c" data-c="converter"><span class="arq"></span><span class="seta">›</span><span class="md"><i></i><i></i><i></i><i></i></span></div>
+            <div class="av-c" data-c="planilha"><span class="grade"></span></div>
+            <div class="av-c" data-c="pensar"><svg viewBox="-50 -50 100 100"><path d="M0-7C.5-1 1-.5 7 0C1 .5.5 1 0 7C-.5 1-1 .5-7 0C-1-.5-.5-1 0-7Z" transform="translate(0-34)"/><path d="M0-7C.5-1 1-.5 7 0C1 .5.5 1 0 7C-.5 1-1 .5-7 0C-1-.5-.5-1 0-7Z" transform="translate(29.4 17)" opacity=".6"/><path d="M0-7C.5-1 1-.5 7 0C1 .5.5 1 0 7C-.5 1-1 .5-7 0C-1-.5-.5-1 0-7Z" transform="translate(-29.4 17)" opacity=".35"/></svg></div>
+          </div></div>
+      </div>
+      <p class="c pq" id="trib-d" hidden>Clique e digite na página acima. Para sair dela pelo teclado, aperte Esc.</p>
+      <div class="av-barra" id="av-p" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    </div>
+    <div class="cd navs">
+      <div class="cab"><strong class="rot forte">Navegadores</strong><span class="c" id="navs-t"></span></div>
+      <div class="navs-l" id="navs" role="group" aria-label="Escolha qual navegador ver na janela grande"></div>
+    </div>
+    <div class="cd terminal" id="av-term" role="log" aria-label="O que o ONO está fazendo"></div>
+  </div></section>
+
+  <section data-tela="precisa" hidden><div class="lista" id="l-precisa"></div></section>
+
+  <section data-tela="tribunais" hidden><div class="lista">
+    <div class="cd"><div class="cab meio"><h2>Tribunais</h2><button class="pl ponta" type="button" data-acao="tribunais" id="b-tribunais">Conferir agora</button></div>
+      <p class="c pq" id="tr-t" role="status"></p><span class="erro" role="alert"></span></div>
+    <div class="lista" id="l-tribunais"></div>
+  </div></section>
+
+  <section data-tela="historico" hidden>
+    <label for="filtro" class="so-leitor">Procurar no histórico</label>
+    <input id="filtro" placeholder="Procurar por cliente, processo ou pergunta" autocomplete="off">
+    <div class="lista" id="l-historico"></div>
+  </section>
+
+  <section data-tela="acessos" hidden><div class="lista">
+    <div class="cd" id="c-importar" hidden><h2>Robô PJe encontrado</h2>
+      <p class="c">Este computador já tem o Robô PJe configurado. O ONO pode copiar dele o CPF, o usuário do eproc, os tribunais e as pastas, menos as que estiverem no OneDrive. A senha e o autenticador que já estiverem guardados no Windows também são reconhecidos. Nada muda no robô antigo.</p>
+      <div class="linha-b fim"><button class="pl on" data-acao="importar">Copiar configurações</button><span class="erro" role="alert"></span></div></div>
+
+    <div class="cd" id="c-acesso">
+      <form id="f-acesso"><div class="campos tres">
+        <div><label for="ac-t">Tribunal</label><select class="pl" id="ac-t"></select></div>
+        <div><label for="ac-u" id="ac-ul">Usuário</label><input id="ac-u" autocomplete="off" maxlength="20" spellcheck="false"></div>
+        <div><div class="rot dupla"><label for="ac-s">Senha</label><button type="button" class="lk" id="ac-v" aria-pressed="false">mostrar</button></div><input id="ac-s" type="password" autocomplete="new-password"></div></div>
+        <p class="c pq" id="ac-d"></p>
+        <div class="linha-b fim"><button class="pl on">Guardar</button><button type="button" class="pl" id="ac-teste">Testar login</button><button type="button" class="pl" id="ac-x" hidden>Remover</button>
+          <span class="c pq" id="ac-r" role="status"></span><span class="erro" role="alert"></span></div></form>
+      <div class="linha-b teste codigo"><span class="est" id="ac-2fa"></span>
+        <label class="pl" id="solta"><input type="file" id="qr" accept="image/png,image/jpeg,image/webp,image/bmp" multiple>Enviar QR code</label>
+        <button class="pl" type="button" id="ac-chave" aria-expanded="false" aria-controls="f-chave">Digitar chave</button>
+        <span class="c pq">Também dá para arrastar a imagem ou colar com Ctrl+V.</span></div>
+      <form id="f-chave" hidden><label for="ch">Chave em texto do autenticador</label><div class="com-b"><input id="ch" type="password" autocomplete="off"><button class="pl on">Guardar chave</button></div><span class="erro" role="alert"></span></form>
+      <div class="erro" id="qr-erro" role="alert"></div><div id="qr-res"></div>
+    </div>
+    <div class="cd" id="c-guardados"><div class="cab"><h2>Guardados</h2><button class="lk" type="button" data-acao="ver-codigos">ver códigos de agora</button></div>
+      <div id="l-acessos"></div><p class="c pq" id="ac-nota"></p></div>
+  </div></section>
+
+  <section data-tela="senhas" hidden><div class="lista">
+    <div class="cd" id="c-senhas"><h2>Tentar até três senhas</h2>
+      <p class="c">Quando o site recusa uma senha, o ONO tenta a próxima. Use só senhas do seu próprio login.</p>
+      <div class="item"><div><strong>Senha 1</strong> <span class="c pq">a que está em Acessos</span></div><span class="est" id="s1-e"></span><button class="pl" type="button" id="b-s1">Abrir Acessos</button></div>
+      <form id="f-senhas"><div class="par">
+        <div><div class="rot dupla"><label for="s2">Senha 2</label><span><button type="button" class="lk" data-tira="2" hidden>remover</button> <button type="button" class="lk" data-ver="s2" aria-pressed="false">mostrar</button></span></div><input id="s2" type="password" autocomplete="new-password"></div>
+        <div><div class="rot dupla"><label for="s3">Senha 3</label><span><button type="button" class="lk" data-tira="3" hidden>remover</button> <button type="button" class="lk" data-ver="s3" aria-pressed="false">mostrar</button></span></div><input id="s3" type="password" autocomplete="new-password"></div></div>
+        <div class="linha-b fim"><button class="pl on">Guardar senhas</button><span class="erro" role="alert"></span></div></form>
+      <p class="c pq" id="s-regra">Cada senha vai uma vez só em cada login, e a que entrar passa a ser a primeira. Se o site recusar todas, avisar bloqueio ou poucas tentativas, ou pedir captcha, o ONO para e avisa você, para não bloquear a sua conta.</p>
+    </div>
+    <div class="cd" id="c-logins" hidden><h2>Em cada login</h2><div id="l-logins"></div></div>
+  </div></section>
+
+  <section data-tela="config" hidden><div class="lista">
+    <div class="cd"><h2>Tribunais das rotinas</h2>
+      <div class="rot">TRTs da pauta <button class="lk" data-acao="trts-todos">marcar todos</button> <button class="lk" data-acao="trts-nenhum">limpar</button></div>
+      <div class="chips" id="k-trts"></div>
+      <div class="rot">eproc</div><div class="chips" id="k-eproc"></div>
+      <div class="rot">Justiça comum e federal, só 1º grau</div><div class="chips" id="k-pje2"></div>
+      <div class="linha-b"><button class="pl on" data-acao="salvar-tribunais">Guardar tribunais</button>
+        <label class="marca"><input type="checkbox" id="lembrar" data-liga="lembrar_dispositivo"> Marcar este computador como confiável no eproc</label><span class="erro" role="alert"></span></div>
+    </div>
+    <div class="par">
+      <div class="cd"><h2>Onde achar o cliente <span class="est" id="e-busca"></span></h2>
+        <label class="marca"><input type="checkbox" id="u-infinitum" data-liga="usar_infinitum"> Infinitum, pela sua conta do Claude</label>
+        <label class="marca"><input type="checkbox" id="u-astrea" data-liga="usar_astrea"> Astrea, por uma lista neste computador</label>
+        <label class="marca"><input type="checkbox" id="u-drive" data-liga="usar_drive"> Google Drive, nas peças do escritório, pela sua conta do Claude</label>
+        <div class="linha-b"><button class="pl" data-acao="astrea">Atualizar lista do Astrea</button><span class="c pq" id="r-astrea" role="status"></span><span class="erro" role="alert"></span></div></div>
+      <div class="cd"><h2>Claude <span class="est" id="e-claude"></span></h2>
+        <p class="c pq" id="t-claude"></p>
+        <div class="linha-b"><button class="pl" data-acao="claude-login" id="b-claude">Entrar na conta</button><button class="pl" data-acao="claude">Verificar de novo</button><span class="erro" role="alert"></span></div></div></div>
+    <div class="cd" id="c-ritmo"><h2>Ritmo das consultas</h2>
+      <p class="c pq">Há tribunal que bloqueia o acesso de quem consulta demais. Estes números seguram o ONO antes disso.</p>
+      <form id="f-ritmo"><div class="par">
+        <div><label for="r-pje">Navegadores juntos no PJe, de 1 a 6</label><input id="r-pje" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="r-ler">Leituras do Claude juntas, de 1 a 6</label><input id="r-ler" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="r-lim">Consultas por tribunal em 30 dias</label><input id="r-lim" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="r-lote">Processos do lote por noite</label><input id="r-lote" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="linha-b"><button class="pl on">Guardar ritmo</button>
+          <label class="marca"><input type="checkbox" id="u-avisos" data-liga="pesquisar_avisos"> Pesquisar avisos de manutenção todo dia, com o Claude</label><span class="erro" role="alert"></span></div></form></div>
+    <div class="cd"><h2>Pastas</h2>
+      <form id="f-pastas"><div class="par">
+        <div><label for="pp">Processos baixados</label><div class="com-b"><input id="pp"><button type="button" class="pl" data-pasta="pp">Escolher</button></div></div>
+        <div><label for="pa">Pautas de audiência</label><div class="com-b"><input id="pa"><button type="button" class="pl" data-pasta="pa">Escolher</button></div></div></div>
+        <div class="linha-b"><button class="pl on">Guardar pastas</button><span class="erro" role="alert"></span></div></form></div>
+    <div class="cd"><div class="cab meio"><h2>Trabalhar com a janela fechada</h2><button class="pl ponta" id="b-encerrar">Encerrar o ONO</button></div>
+      <p class="c pq">Fechar a janela não para o ONO: ele continua atendendo a Liz e a fila. Para fechar de verdade, como antes de instalar uma versão, use Encerrar. Ele termina o que está rodando, e a fila continua na próxima vez que abrir.</p>
+      <label class="marca"><input type="checkbox" id="u-fundo" data-liga="segundo_plano"> Continuar trabalhando com a janela fechada</label><span class="erro" role="alert"></span></div>
+    <div class="cd"><div class="cab meio"><h2>Remover meu acesso</h2><button class="pl ponta" id="b-apagar">Remover acesso</button></div>
+      <p class="c pq">Apaga deste computador o CPF, as senhas, o autenticador e as sessões. O Robô PJe antigo também perde o acesso. Os processos baixados ficam.</p><span class="erro" role="alert"></span></div>
+  </div></section>
+  </main>
+</div></div>
+<script src="linha.js"></script>
+<script src="movimentos.js"></script>
+<script src="ono.js"></script>
+</body>
+</html>

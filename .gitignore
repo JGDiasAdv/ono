@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# dados e senhas nunca sobem
+config.ini
+dados_locais/
+pedidos/
+autos/
+perfil*/
+*.log
+*.zip

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ono-chave" content="%CHAVE%">
+<title>ONO</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="icone.ico" sizes="16x16 24x24 32x32 48x48">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="ono.css">
+</head>
+<body class="abrindo">
+<div class="cena" id="cena" aria-hidden="true">
+  <svg class="palco" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="mao" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="r"><animate attributeName="seed" values="3;8;13" dur=".42s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="r" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <pattern id="hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--m-tinta)" stroke-width="1.8"/></pattern>
+      <radialGradient id="halo-k"><stop offset="0" style="stop-color:var(--halo)" stop-opacity=".22"/><stop offset="1" style="stop-color:var(--halo)" stop-opacity="0"/></radialGradient>
+      <filter id="grao" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 -.35"/></filter></defs>
+    <circle class="halo" cx="320" cy="180" r="200" fill="url(#halo-k)"/>
+    <g transform="translate(320 180)"><g class="resp"><defs><clipPath id="g-c"><circle r="51.1"/></clipPath></defs><g class="oc" filter="url(#mao)"><g transform="translate(-68.25 0)"><g transform="scale(-1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46.2 -26.6 C 53.9 -32.2, 60.9 -33.25, 68.6 -31.85 L 67.55 -17.5" stroke-width="5.2"/><path class="haste" d="M67.2 -17.5 C 67.2 -4.9, 65.1 7, 60.9 17.5" stroke-width="3" opacity=".6"/></g>
+  <path class="papel" d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" transform="scale(-1 1)"/>
+  <g clip-path="url(#g-c)"><g class="olhar"><circle r="29.4" style="fill:url(#hachura)" stroke-width="3"/><circle class="pupila" r="10.85"/><circle class="papel" cx="-10.85" cy="-11.55" r="3.85" style="stroke:var(--m-tinta)" stroke-width="1.4"/></g></g>
+  <g transform="scale(-1 1)" fill="none"><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" stroke-width="5.2" stroke-linejoin="round"/><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" fill="none" stroke-width="2.29" opacity=".6" transform="translate(1.93 -2.45) rotate(6)"/></g></g><g transform="translate(68.25 0)"><g transform="scale(1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46.2 -26.6 C 53.9 -32.2, 60.9 -33.25, 68.6 -31.85 L 67.55 -17.5" stroke-width="5.2"/><path class="haste" d="M67.2 -17.5 C 67.2 -4.9, 65.1 7, 60.9 17.5" stroke-width="3" opacity=".6"/></g>
+  <path class="papel" d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" transform="scale(1 1)"/>
+  <g clip-path="url(#g-c)"><g class="olhar"><circle r="29.4" style="fill:url(#hachura)" stroke-width="3"/><circle class="pupila" r="10.85"/><circle class="papel" cx="-10.85" cy="-11.55" r="3.85" style="stroke:var(--m-tinta)" stroke-width="1.4"/></g></g>
+  <g transform="scale(1 1)" fill="none"><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" stroke-width="5.2" stroke-linejoin="round"/><path d="M0 -52.5 C 30.45 -53.2, 53.2 -29.4, 52.5 0.7 C 51.8 30.8, 29.05 53.2, -0.7 52.5 C -30.8 51.8, -53.2 29.05, -52.5 -1.4 C -51.8 -30.8, -29.75 -51.8, 0 -52.5 Z" fill="none" stroke-width="2.29" opacity=".6" transform="translate(1.93 -2.45) rotate(6)"/></g></g><g class="ene" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M-18.9 -14 C -16.45 -17.15, -13.3 -18.2, -9.8 -17.5"/><path pathLength="1" d="M9.8 -17.5 C 13.3 -18.2, 16.45 -17.15, 18.9 -14"/><path pathLength="1" d="M-9.8 16.1 L-9.8 -17.5 L9.8 16.1 L9.8 -17.5"/></g></g>
+  <g class="lado" transform="translate(-68.25 0)"><g class="segue esq"><g class="pulsa"><g class="estrela"><path transform="scale(0.7955)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g><g class="lado" transform="translate(68.25 0)"><g class="segue dir"><g class="pulsa"><g class="estrela"><path transform="scale(0.7955)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g></g></g>
+    <rect width="640" height="360" filter="url(#grao)" opacity=".2"/>
+  </svg>
+  <div class="cena-texto">Ligando o ONO</div>
+  <div class="assinatura"><span class="ass-por">developed by</span><span class="ass-pr">&gt;</span><span class="ia-voa" id="ia-voa"><span class="tc t1">I</span><span class="tc t2">.</span><span class="tc t3">A</span></span><span class="ass-fim"><span class="tc t4">-</span><span class="tc t5">N</span><span class="ass-cur"></span><span class="ass-col"><span class="ass-and">and</span><span class="jgbox"><svg class="jgvet" viewBox="17 36 257 171" aria-hidden="true"><defs><clipPath id="jg-g-lado"><rect x="150" y="0" width="140" height="220"/></clipPath></defs><path style="fill:var(--jg-a)" d="M66 40 L105 40 L105 57 L54 57 Z"/><path style="fill:var(--jg-a)" d="M87 48 L105 48 L105 135 C 106 168, 132 186, 165 186 C 197 186, 213 174, 213 150 L213 124 L231 124 L231 150 C 231 190, 206 204, 165 204 C 121 204, 88 178, 87 135 Z"/><path clip-path="url(#jg-g-lado)" style="fill:var(--jg-ga,var(--jg-a))" d="M87 48 L105 48 L105 135 C 106 168, 132 186, 165 186 C 197 186, 213 174, 213 150 L213 124 L231 124 L231 150 C 231 190, 206 204, 165 204 C 121 204, 88 178, 87 135 Z"/><path style="fill:var(--jg-ga,var(--jg-a))" d="M180 124 L231 124 L231 137 L180 137 Z"/><path style="fill:var(--jg-gb,var(--jg-b))" d="M117 80 C 115 52, 142 39, 170 39 C 196 39, 218 51, 228 70 L 221 74 C 210 61, 192 55, 170 55.5 C 146 56, 126 65, 119 80 Z"/><path style="fill:var(--jg-b)" d="M17 171 C 24 196, 60 210, 86 205 C 101 201, 110 193, 113 184 C 101 188, 80 190, 58 187 C 38 184, 26 178, 17 171 Z"/><rect class="jgvcur" x="242" y="154" width="21" height="43" style="fill:var(--jg-gb,var(--jg-b))"/></svg></span></span></span></div>
+</div>
+<div class="fundo" aria-hidden="true"><div class="luz-f"></div><svg class="fx f0" viewBox="0 0 680 560" preserveAspectRatio="xMidYMid slice"><path class="fx-l" d="M520 -20 C 470 120, 640 200, 590 340 S 520 500, 600 600"/><g class="fx-m"><path class="q" d="M519.0 -20L516.8 -10L513.9 1L511.9 11L511.4 20L510.7 30L511.5 39L512.9 49L512.2 58L512.5 67L516.5 76L520.7 84L523.1 93L526.4 102L530.5 110L532.8 119L535.3 127L541.0 135L547.6 143L551.3 152L554.2 160L559.3 168L565.0 177L568.6 185L571.7 193L576.1 201L580.2 210L583.7 218L588.1 227L592.2 236L593.7 244L594.2 253L596.1 262L597.8 271L599.1 281L600.8 290L600.0 300L596.3 309L595.2 319L594.4 330L589.1 340L589.1 340L585.6 350L584.1 360L579.8 370L575.6 379L573.2 387L569.6 396L565.1 404L562.8 411L562.5 419L561.4 426L558.4 432L555.0 439L552.4 445L550.7 451L549.2 457L548.0 463L547.4 469L547.4 474L547.5 480L547.2 485L546.4 490L546.0 495L546.4 500L547.8 506L549.3 511L550.5 516L551.1 521L552.1 526L554.1 531L557.2 537L560.7 542L563.7 548L566.4 554L570.1 560L575.4 566L581.1 572L585.2 579L587.6 586L591.4 593L598.6 600"/><path class="q q1" d="M519.2 -20L514.9 -10L514.7 1L512.5 11L508.9 20L509.9 30L512.4 39L512.2 49L512.8 58L515.7 67L517.5 76L519.1 84L523.4 93L528.1 102L529.6 110L531.3 119L536.5 127L542.6 135L546.0 143L548.9 152L554.2 160L559.6 168L562.8 177L566.9 185L573.6 193L578.9 201L580.3 210L582.5 218L588.5 227L593.2 236L593.6 244L594.6 253L598.0 262L598.7 271L597.3 281L599.1 290L600.3 300L595.9 309L593.1 319L594.5 330L590.8 340L590.8 340L584.8 350L583.3 360L580.6 370L575.5 379L573.2 387L572.4 396L568.4 404L562.7 411L559.8 419L559.8 426L559.1 432L555.8 439L551.8 445L549.3 451L548.8 457L548.8 463L547.9 469L546.3 474L545.1 480L545.3 485L546.4 490L547.5 495L547.8 500L547.3 506L547.1 511L548.3 516L551.1 521L554.7 526L557.8 531L559.8 537L561.1 542L563.0 548L566.4 554L570.9 560L575.5 566L579.4 572L583.5 579L588.8 586L594.6 593L599.8 600"/><path class="q q2" d="M522.1 -20L516.5 -10L513.8 1L511.4 11L509.1 20L511.4 30L513.8 39L511.9 49L511.6 58L514.7 67L516.2 76L517.4 84L522.5 93L528.7 102L531.4 110L532.8 119L536.0 127L540.3 135L544.8 143L550.5 152L557.0 160L561.7 168L564.0 177L566.6 185L571.2 193L576.7 201L581.1 210L584.1 218L587.6 227L591.6 236L593.7 244L594.0 253L596.1 262L599.2 271L599.5 281L598.8 290L599.6 300L597.8 309L594.7 319L594.5 330L590.9 340L590.9 340L583.8 350L582.2 360L581.5 370L576.8 379L572.3 387L569.8 396L566.4 404L562.3 411L560.4 419L560.2 426L559.1 432L556.3 439L553.3 445L551.2 451L550.0 457L548.7 463L547.0 469L545.4 474L544.7 480L545.3 485L546.8 490L548.5 495L549.6 500L549.8 506L549.5 511L549.1 516L549.3 521L550.8 526L553.5 531L556.9 537L560.4 542L564.0 548L567.8 554L572.1 560L576.3 566L579.7 572L582.5 579L586.6 586L593.1 593L600.7 600"/></g></svg><svg class="fx f1" viewBox="0 0 680 560" preserveAspectRatio="xMidYMid slice"><path class="fx-l" d="M600 -20 C 680 110, 520 220, 610 350 S 690 480, 560 600"/><g class="fx-m"><path class="q" d="M600.0 -20L605.9 -10L611.3 -1L613.5 9L615.5 18L620.1 28L623.7 37L623.6 47L623.6 56L624.9 65L623.7 74L620.5 84L618.6 93L617.0 102L613.7 111L611.7 120L613.0 129L613.4 138L609.8 147L605.3 156L602.0 165L598.0 174L593.7 183L592.1 192L591.8 201L589.0 210L585.1 219L583.9 228L583.9 237L581.8 246L580.2 256L581.2 265L582.4 274L582.8 283L585.8 293L590.2 302L591.7 312L592.4 321L597.1 331L603.7 340L609.5 350L609.5 350L616.2 360L623.2 369L627.6 377L631.1 385L636.7 393L644.0 401L650.1 408L653.9 414L656.8 421L660.0 427L663.4 433L665.9 439L667.0 444L667.1 449L667.0 455L667.3 460L667.9 464L668.1 469L667.3 474L665.6 479L663.3 483L661.1 488L659.6 493L658.7 498L657.7 502L655.6 507L652.0 512L647.0 518L641.3 523L635.7 529L630.0 534L623.6 540L616.1 547L608.4 553L602.0 560L596.8 567L590.3 575L580.6 583L569.5 591L559.8 600"/><path class="q q1" d="M599.0 -20L605.8 -10L611.5 -1L613.5 9L614.5 18L619.3 28L624.6 37L624.5 47L621.7 56L622.0 65L623.7 74L622.7 84L620.1 93L617.9 102L615.5 111L613.3 120L612.6 129L611.4 138L607.2 147L602.7 156L601.4 165L600.6 174L596.6 183L591.9 192L589.8 201L588.4 210L585.6 219L583.7 228L583.7 237L582.9 246L581.3 256L581.7 265L583.5 274L583.9 283L584.4 293L587.1 302L590.0 312L592.2 321L597.4 331L604.9 340L610.2 350L610.2 350L614.8 360L622.5 369L630.8 377L636.0 385L639.2 393L642.8 401L647.2 408L651.4 414L655.0 421L658.4 427L661.6 433L664.1 439L665.4 444L665.6 449L665.6 455L666.3 460L667.8 464L669.8 469L671.2 474L671.0 479L668.8 483L665.2 488L661.0 493L657.4 498L654.7 502L652.8 507L650.7 512L647.4 518L642.3 523L635.9 529L628.9 534L622.0 540L615.2 547L608.6 553L602.5 560L596.8 567L589.7 575L579.3 583L567.2 591L558.3 600"/><path class="q q2" d="M599.3 -20L607.1 -10L611.9 -1L613.3 9L616.9 18L622.2 28L623.0 37L620.6 47L621.8 56L625.0 65L623.8 74L619.3 84L617.8 93L618.9 102L617.9 111L614.7 120L611.6 129L608.9 138L606.7 147L605.4 156L603.5 165L599.1 174L594.6 183L592.9 192L591.8 201L588.6 210L585.5 219L584.3 228L582.8 237L580.5 246L580.7 256L582.9 265L582.7 274L581.4 283L584.2 293L589.4 302L591.4 312L592.7 321L598.6 331L605.7 340L610.2 350L610.2 350L614.8 360L621.9 369L629.0 377L634.4 385L638.7 393L642.4 401L646.1 408L650.2 414L655.1 421L660.1 427L663.7 433L665.1 439L665.1 444L664.9 449L665.9 455L668.0 460L670.5 464L672.0 469L671.7 474L669.6 479L666.4 483L663.2 488L660.6 493L658.7 498L656.9 502L654.2 507L650.1 512L644.8 518L639.3 523L634.2 529L629.4 534L624.0 540L617.0 547L609.0 553L601.5 560L595.2 567L588.3 575L579.3 583L569.2 591L560.2 600"/></g></svg><svg class="fx f2" viewBox="0 0 680 560" preserveAspectRatio="xMidYMid slice"><path class="fx-l" d="M650 -20 C 600 150, 700 240, 640 370 S 600 520, 660 600"/><g class="fx-m"><path class="q" d="M648.6 -20L644.1 -7L646.2 5L644.0 17L636.9 29L636.5 40L636.9 52L635.8 63L636.1 73L635.7 84L635.5 94L636.5 105L636.9 115L638.3 125L639.9 134L639.6 144L640.6 153L645.3 163L647.8 172L646.2 181L646.7 190L650.8 199L653.1 208L652.9 217L654.5 226L657.3 234L657.8 243L657.3 252L658.8 261L660.8 269L660.9 278L659.7 287L658.0 296L656.3 305L656.7 314L658.4 323L656.3 332L650.4 341L646.1 351L643.2 360L638.1 370L638.1 370L635.0 380L635.2 389L632.0 397L624.2 406L617.8 414L615.3 422L614.5 429L613.3 436L611.9 443L610.9 450L609.9 456L608.3 462L606.2 468L604.3 473L603.2 479L602.7 484L602.4 489L602.3 494L602.8 499L604.1 504L606.2 508L608.4 513L610.3 517L611.4 522L612.1 526L612.9 531L614.6 535L617.5 540L621.1 544L624.8 549L627.7 553L629.5 558L630.8 563L632.8 567L636.4 572L641.8 578L647.9 583L653.4 588L657.5 594L661.0 600"/><path class="q q1" d="M651.8 -20L646.9 -7L643.7 5L639.9 17L637.7 29L637.3 40L636.6 52L636.7 63L637.5 73L635.9 84L633.6 94L634.7 105L637.8 115L638.6 125L638.2 134L640.2 144L643.6 153L645.2 163L644.9 172L645.9 181L649.0 190L651.9 199L653.4 208L654.5 217L655.6 226L655.9 234L655.5 243L655.8 252L657.4 261L658.8 269L658.9 278L659.1 287L660.8 296L662.3 305L660.5 314L656.0 323L652.4 332L651.0 341L648.6 351L643.4 360L638.1 370L638.1 370L634.7 380L631.6 389L627.2 397L622.9 406L619.9 414L617.8 422L615.8 429L613.9 436L612.6 443L611.8 450L610.9 456L609.3 462L607.0 468L604.6 473L602.9 479L602.4 484L602.8 489L603.5 494L604.1 499L604.3 504L604.3 508L604.6 513L605.6 517L607.6 522L610.4 526L613.8 531L617.3 535L620.4 540L622.8 544L624.7 549L626.5 553L628.5 558L631.3 563L634.9 567L639.0 572L643.4 578L647.4 583L651.2 588L655.1 594L659.5 600"/><path class="q q2" d="M649.5 -20L646.4 -7L642.1 5L641.7 17L641.1 29L638.3 40L637.1 52L633.8 63L633.3 73L636.2 84L636.3 94L637.5 105L638.8 115L637.0 125L638.1 134L641.4 144L641.9 153L643.4 163L646.4 172L646.4 181L646.8 190L651.0 199L653.6 208L653.7 217L655.9 226L657.7 234L655.8 243L655.9 252L659.4 261L660.3 269L659.6 278L661.3 287L661.0 296L656.8 305L655.5 314L656.4 323L653.4 332L650.7 341L650.0 351L644.3 360L637.6 370L637.6 370L635.8 380L632.0 389L626.9 397L625.4 406L623.4 414L618.0 422L613.4 429L612.6 436L612.2 443L609.7 450L606.9 456L606.3 462L607.0 468L606.8 473L604.7 479L602.2 484L601.1 489L602.2 494L604.2 499L605.7 504L606.2 508L606.5 513L607.6 517L610.0 522L613.4 526L616.4 531L618.3 535L619.0 540L619.5 544L621.0 549L624.1 553L628.3 558L632.3 563L635.4 567L637.9 572L641.4 578L646.8 583L653.1 588L658.1 594L661.1 600"/></g></svg><div class="grao"></div></div>
+<div class="tela" id="tela"><div class="ct">
+  <header class="topo">
+    <svg class="oculos" id="oculos" viewBox="-42 -18 84 36" width="94" height="40" role="img" aria-label="ONO"><defs><filter id="mao-p" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="r"><animate attributeName="seed" values="3;8;13" dur=".42s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="r" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="hachura-p" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3.4" style="stroke:var(--m-tinta)" stroke-width="1"/></pattern></defs><g class="corpo"><defs><clipPath id="p-c"><circle r="14.6"/></clipPath></defs><g class="oc" filter="url(#mao-p)"><g transform="translate(-19.5 0)"><g transform="scale(-1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 -7.6 C 15.4 -9.2, 17.4 -9.5, 19.6 -9.1 L 19.3 -5" stroke-width="2.4"/><path class="haste" d="M19.2 -5 C 19.2 -1.4, 18.6 2, 17.4 5" stroke-width="1.5" opacity=".6"/></g>
+  <path class="papel" d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" transform="scale(-1 1)"/>
+  <g clip-path="url(#p-c)"><g class="olhar"><circle r="8.4" style="fill:url(#hachura-p)" stroke-width="1.5"/><circle class="pupila" r="3.1"/></g></g>
+  <g transform="scale(-1 1)" fill="none"><path d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" stroke-width="2.4" stroke-linejoin="round"/></g></g><g transform="translate(19.5 0)"><g transform="scale(1 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 -7.6 C 15.4 -9.2, 17.4 -9.5, 19.6 -9.1 L 19.3 -5" stroke-width="2.4"/><path class="haste" d="M19.2 -5 C 19.2 -1.4, 18.6 2, 17.4 5" stroke-width="1.5" opacity=".6"/></g>
+  <path class="papel" d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" transform="scale(1 1)"/>
+  <g clip-path="url(#p-c)"><g class="olhar"><circle r="8.4" style="fill:url(#hachura-p)" stroke-width="1.5"/><circle class="pupila" r="3.1"/></g></g>
+  <g transform="scale(1 1)" fill="none"><path d="M0 -15 C 8.7 -15.2, 15.2 -8.4, 15 0.2 C 14.8 8.8, 8.3 15.2, -0.2 15 C -8.8 14.8, -15.2 8.3, -15 -0.4 C -14.8 -8.8, -8.5 -14.8, 0 -15 Z" stroke-width="2.4" stroke-linejoin="round"/></g></g><g class="ene" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M-5.4 -4 C -4.7 -4.9, -3.8 -5.2, -2.8 -5"/><path pathLength="1" d="M2.8 -5 C 3.8 -5.2, 4.7 -4.9, 5.4 -4"/><path pathLength="1" d="M-2.8 4.6 L-2.8 -5 L2.8 4.6 L2.8 -5"/></g></g>
+  <g class="lado" transform="translate(-19.5 0)"><g class="segue esq"><g class="pulsa"><g class="estrela"><path transform="scale(0.2273)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g><g class="lado" transform="translate(19.5 0)"><g class="segue dir"><g class="pulsa"><g class="estrela"><path transform="scale(0.2273)" d="M0 -66 C 4 -12, 12 -4, 66 0 C 12 4, 4 12, 0 66 C -4 12, -12 4, -66 0 C -12 -4, -4 -12, 0 -66 Z"/></g></g></g></g></g></svg><h1><span id="h-ia">I.A</span><span class="c" id="h-dp">:</span> ONO</h1>
+    <button class="pl cx" id="situacao" type="button" data-v="abr"><span class="i" id="cx-i"></span><span id="cx-t">Ligando</span></button>
+    <span class="c linha" id="linha" role="status"></span>
+    <span class="c versao" id="versao" title="Versão do ONO instalada neste computador"></span>
+    <button class="pl" id="tema" type="button"><span class="i" id="tema-i" aria-hidden="true"></span><span id="tema-t"></span></button>
+  </header>
+  <div class="aviso" id="aviso" role="alert" hidden></div>
+  <nav class="abas" role="tablist" id="abas">
+    <button class="pl" role="tab" data-aba="consultar">Consultar</button>
+    <button class="pl" role="tab" data-aba="rotinas">Rotinas</button>
+    <button class="pl" role="tab" data-aba="aovivo">Ao vivo</button>
+    <button class="pl" role="tab" data-aba="precisa">Precisa de você<b id="n-precisa" hidden></b></button>
+    <button class="pl" role="tab" data-aba="historico">Histórico</button>
+    <button class="pl" role="tab" data-aba="acessos">Acessos</button>
+    <button class="pl" role="tab" data-aba="config">Configurações</button>
+  </nav>
+
+  <main>
+  <section data-tela="consultar" hidden>
+    <form class="cd" id="f-pedido">
+      <label class="so-leitor" for="busca">Cliente ou processo</label>
+      <input id="busca" maxlength="300" autocomplete="off" placeholder="Nome completo do cliente ou número do processo">
+      <label class="so-leitor" for="pergunta">O que você quer saber</label>
+      <textarea class="msg" id="pergunta" rows="1" maxlength="4000" placeholder="O que você quer saber"></textarea>
+      <div class="linha-b"><div class="linha-b junta" id="sugestoes"></div><span class="erro" role="alert"></span><button class="pl on ponta" type="submit">Pesquisar</button></div>
+    </form>
+    <div class="lista" id="l-recentes"></div>
+  </section>
+
+  <section data-tela="rotinas" hidden>
+    <div class="lista" id="l-rotinas-form">
+      <form class="cd" data-rotina="pauta"><h2>Pauta de audiências</h2>
+        <div class="fila"><div><label for="p-ini">De</label><input type="date" id="p-ini" name="inicio"></div>
+          <div><label for="p-fim">Até</label><input type="date" id="p-fim" name="fim"></div>
+          <button class="pl on">Buscar pauta</button><span id="pauta-arq" class="junta linha-b"></span></div>
+        <label class="marca"><input type="checkbox" name="todas"> Incluir canceladas e realizadas</label>
+        <div id="pauta-r"></div><span class="erro" role="alert"></span></form>
+      <form class="cd" data-rotina="movimentacoes"><h2>Por número de processo</h2>
+        <textarea id="m-proc" name="processos" rows="1" aria-label="Números dos processos" placeholder="Um ou mais números de processo"></textarea>
+        <div class="linha-b"><button class="pl on" title="TRTs e eproc">Movimentações</button><button class="pl" data-nome="audiencias" title="Só TRTs, 1º grau">Audiências</button>
+          <label class="marca"><input type="checkbox" name="baixar"> Baixar atas, sentenças e decisões</label></div><span class="erro" role="alert"></span></form>
+      <div class="par">
+        <form class="cd" data-rotina="novidades"><h2>Novidades por cliente</h2>
+          <p class="c pq">O que mudou no eproc, no TJPE e no TRF5 desde a última vez.</p>
+          <div class="linha-b"><button class="pl on">Buscar novidades</button><label class="marca"><input type="checkbox" name="baixar"> Baixar decisões</label></div><span class="erro" role="alert"></span></form>
+        <form class="cd" data-rotina="eproc"><h2>Todos os processos do eproc</h2>
+          <p class="c pq">A relação completa nos tribunais marcados em Configurações.</p>
+          <div class="linha-b"><button class="pl on">Montar relação</button></div><span class="erro" role="alert"></span></form></div>
+      <div class="cd"><h2>Execuções</h2><div class="linhas" id="l-rotinas"></div></div>
+    </div>
+  </section>
+
+  <!-- Ao vivo, na linha da tela Ao vivo da Liz: o ONO à esquerda, a página do tribunal à direita e, embaixo, o que ele está fazendo. -->
+  <section data-tela="aovivo" hidden><div class="lista">
+    <div class="cd av calma" id="av">
+      <div class="cab"><strong class="rot forte"><i class="av-ponto"></i>Ao vivo</strong><span class="pl mot" id="av-sobre"></span></div>
+      <div class="nota" id="trib-t" role="alert" hidden></div>
+      <div class="av-cena">
+        <div class="av-ono" id="av-ono" aria-hidden="true"></div>
+        <svg class="sinapse" viewBox="0 0 72 40" aria-hidden="true"><path class="fio" d="M0 20C24 4 48 36 72 20"/><path class="pulso" pathLength="100" d="M0 20C24 4 48 36 72 20"/></svg>
+        <div class="av-jan" id="av-jan"><div class="av-bar"><i></i><i></i><i></i><span id="av-site"></span><button class="lk" id="trib-b" type="button" aria-pressed="false" aria-controls="trib-q" hidden>ampliar</button></div>
+          <div class="quadro" id="trib-q" role="application" aria-label="Página do tribunal"><img id="trib-i" alt="" draggable="false">
+            <div class="av-c" data-c="calma"><span class="varre"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span></div>
+            <div class="av-c" data-c="entrar"><span class="campo"><i></i></span><span class="campo"><i></i></span><span class="bt"></span></div>
+            <div class="av-c" data-c="ler"><span class="scan"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span><span class="lin"></span></div>
+            <div class="av-c" data-c="docs"><span class="arq"></span></div>
+            <div class="av-c" data-c="converter"><span class="arq"></span><span class="seta">›</span><span class="md"><i></i><i></i><i></i><i></i></span></div>
+            <div class="av-c" data-c="planilha"><span class="grade"></span></div>
+            <div class="av-c" data-c="pensar"><svg viewBox="-50 -50 100 100"><path d="M0-7C.5-1 1-.5 7 0C1 .5.5 1 0 7C-.5 1-1 .5-7 0C-1-.5-.5-1 0-7Z" transform="translate(0-34)"/><path d="M0-7C.5-1 1-.5 7 0C1 .5.5 1 0 7C-.5 1-1 .5-7 0C-1-.5-.5-1 0-7Z" transform="translate(29.4 17)" opacity=".6"/><path d="M0-7C.5-1 1-.5 7 0C1 .5.5 1 0 7C-.5 1-1 .5-7 0C-1-.5-.5-1 0-7Z" transform="translate(-29.4 17)" opacity=".35"/></svg></div>
+          </div></div>
+      </div>
+      <p class="c pq" id="trib-d" hidden>Clique e digite na página acima. Para sair dela pelo teclado, aperte Esc.</p>
+      <div class="av-barra" id="av-p" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    </div>
+    <div class="cd terminal" id="av-term" role="log" aria-label="O que o ONO está fazendo"></div>
+  </div></section>
+
+  <section data-tela="precisa" hidden><div class="lista" id="l-precisa"></div></section>
+
+  <section data-tela="historico" hidden>
+    <label for="filtro" class="so-leitor">Procurar no histórico</label>
+    <input id="filtro" placeholder="Procurar por cliente, processo ou pergunta" autocomplete="off">
+    <div class="lista" id="l-historico"></div>
+  </section>
+
+  <section data-tela="acessos" hidden><div class="lista">
+    <div class="cd" id="c-importar" hidden><h2>Robô PJe encontrado</h2>
+      <p class="c">Este computador já tem o Robô PJe configurado. O ONO pode copiar dele o CPF, o usuário do eproc, os tribunais e as pastas, menos as que estiverem no OneDrive. A senha e o autenticador que já estiverem guardados no Windows também são reconhecidos. Nada muda no robô antigo.</p>
+      <div class="linha-b fim"><button class="pl on" data-acao="importar">Copiar configurações</button><span class="erro" role="alert"></span></div></div>
+
+    <div class="cd" id="c-acesso">
+      <form id="f-acesso"><div class="campos tres">
+        <div><label for="ac-t">Tribunal</label><select class="pl" id="ac-t"></select></div>
+        <div><label for="ac-u" id="ac-ul">Usuário</label><input id="ac-u" autocomplete="off" maxlength="20" spellcheck="false"></div>
+        <div><div class="rot dupla"><label for="ac-s">Senha</label><button type="button" class="lk" id="ac-v" aria-pressed="false">mostrar</button></div><input id="ac-s" type="password" autocomplete="new-password"></div></div>
+        <p class="c pq" id="ac-d"></p>
+        <div class="linha-b fim"><button class="pl on">Guardar</button><button type="button" class="pl" id="ac-teste">Testar login</button><button type="button" class="pl" id="ac-x" hidden>Remover</button>
+          <span class="c pq" id="ac-r" role="status"></span><span class="erro" role="alert"></span></div></form>
+      <div class="linha-b teste codigo"><span class="est" id="ac-2fa"></span>
+        <label class="pl" id="solta"><input type="file" id="qr" accept="image/png,image/jpeg,image/webp,image/bmp" multiple>Enviar QR code</label>
+        <button class="pl" type="button" id="ac-chave" aria-expanded="false" aria-controls="f-chave">Digitar chave</button>
+        <span class="c pq">Também dá para arrastar a imagem ou colar com Ctrl+V.</span></div>
+      <form id="f-chave" hidden><label for="ch">Chave em texto do autenticador</label><div class="com-b"><input id="ch" type="password" autocomplete="off"><button class="pl on">Guardar chave</button></div><span class="erro" role="alert"></span></form>
+      <div class="erro" id="qr-erro" role="alert"></div><div id="qr-res"></div>
+    </div>
+    <div class="cd" id="c-guardados"><div class="cab"><h2>Guardados</h2><button class="lk" type="button" data-acao="ver-codigos">ver códigos de agora</button></div>
+      <div id="l-acessos"></div><p class="c pq" id="ac-nota"></p></div>
+  </div></section>
+
+  <section data-tela="config" hidden><div class="lista">
+    <div class="cd"><h2>Tribunais das rotinas</h2>
+      <div class="rot">TRTs da pauta <button class="lk" data-acao="trts-todos">marcar todos</button> <button class="lk" data-acao="trts-nenhum">limpar</button></div>
+      <div class="chips" id="k-trts"></div>
+      <div class="rot">eproc</div><div class="chips" id="k-eproc"></div>
+      <div class="rot">Justiça comum e federal, só 1º grau</div><div class="chips" id="k-pje2"></div>
+      <div class="linha-b"><button class="pl on" data-acao="salvar-tribunais">Guardar tribunais</button>
+        <label class="marca"><input type="checkbox" id="lembrar" data-liga="lembrar_dispositivo"> Marcar este computador como confiável no eproc</label><span class="erro" role="alert"></span></div>
+    </div>
+    <div class="par">
+      <div class="cd"><h2>Onde achar o cliente <span class="est" id="e-busca"></span></h2>
+        <label class="marca"><input type="checkbox" id="u-infinitum" data-liga="usar_infinitum"> Infinitum, pela sua conta do Claude</label>
+        <label class="marca"><input type="checkbox" id="u-astrea" data-liga="usar_astrea"> Astrea, por uma lista neste computador</label>
+        <div class="linha-b"><button class="pl" data-acao="astrea">Atualizar lista do Astrea</button><span class="c pq" id="r-astrea" role="status"></span><span class="erro" role="alert"></span></div></div>
+      <div class="cd"><h2>Claude <span class="est" id="e-claude"></span></h2>
+        <p class="c pq" id="t-claude"></p>
+        <div class="linha-b"><button class="pl" data-acao="claude-login" id="b-claude">Entrar na conta</button><button class="pl" data-acao="claude">Verificar de novo</button><span class="erro" role="alert"></span></div></div></div>
+    <div class="cd"><h2>Pastas</h2>
+      <form id="f-pastas"><div class="par">
+        <div><label for="pp">Processos baixados</label><div class="com-b"><input id="pp"><button type="button" class="pl" data-pasta="pp">Escolher</button></div></div>
+        <div><label for="pa">Pautas de audiência</label><div class="com-b"><input id="pa"><button type="button" class="pl" data-pasta="pa">Escolher</button></div></div></div>
+        <div class="linha-b"><button class="pl on">Guardar pastas</button><span class="erro" role="alert"></span></div></form></div>
+    <div class="cd"><div class="cab meio"><h2>Remover meu acesso</h2><button class="pl ponta" id="b-apagar">Remover acesso</button></div>
+      <p class="c pq">Apaga deste computador o CPF, as senhas, o autenticador e as sessões. O Robô PJe antigo também perde o acesso. Os processos baixados ficam.</p><span class="erro" role="alert"></span></div>
+  </div></section>
+  </main>
+</div></div>
+<aside class="lc" id="lc" aria-label="ONO and Claude: peça e acompanhe de qualquer aba">
+  <div class="lc-cab"><svg class="bon" id="lc-bon" viewBox="-2 -2 20 20" shape-rendering="crispEdges" aria-hidden="true"><g class="bon-sombra"><rect x="3" y="17" width="10" height="1" fill="var(--bon-sombra)"/></g><g class="bon-tudo"><g class="bon-ant"><rect x="7" y="0" width="2" height="1" fill="var(--bon-brilho)"/><rect x="7.5" y="1" width="1" height="1" fill="var(--bon-corpo)"/></g><g class="bon-braco e"><rect x="-1" y="10" width="2" height="2" fill="var(--bon-corpo)"/></g><g class="bon-braco d"><rect x="15" y="10" width="2" height="2" fill="var(--bon-corpo)"/></g><g class="bon-pes"><rect class="pe e" x="4" y="14" width="2" height="2" fill="var(--bon-corpo)"/><rect class="pe d" x="10" y="14" width="2" height="2" fill="var(--bon-corpo)"/></g><g class="bon-cab"><rect x="6" y="2" width="4" height="1" fill="var(--bon-corpo)"/><rect x="4" y="3" width="8" height="1" fill="var(--bon-corpo)"/><rect x="3" y="4" width="10" height="1" fill="var(--bon-corpo)"/><rect x="2" y="5" width="12" height="1" fill="var(--bon-corpo)"/><rect x="2" y="6" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="5" y="6" width="6" height="1" fill="var(--bon-olho)"/><rect x="11" y="6" width="3" height="1" fill="var(--bon-corpo)"/><rect x="1" y="7" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="4" y="7" width="8" height="1" fill="var(--bon-olho)"/><rect x="12" y="7" width="3" height="1" fill="var(--bon-corpo)"/><rect x="1" y="8" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="4" y="8" width="8" height="1" fill="var(--bon-olho)"/><rect x="12" y="8" width="3" height="1" fill="var(--bon-corpo)"/><rect x="2" y="9" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="5" y="9" width="6" height="1" fill="var(--bon-olho)"/><rect x="11" y="9" width="3" height="1" fill="var(--bon-corpo)"/><rect x="2" y="10" width="12" height="1" fill="var(--bon-corpo)"/><rect x="1" y="11" width="14" height="1" fill="var(--bon-corpo)"/><rect x="2" y="12" width="12" height="1" fill="var(--bon-corpo)"/><rect x="3" y="13" width="10" height="1" fill="var(--bon-corpo)"/><g class="bon-iris"><rect x="5" y="7" width="2" height="2" fill="var(--bon-iris)"/><rect x="5" y="7" width="1" height="1" fill="var(--bon-brilho)"/><rect x="9" y="7" width="2" height="2" fill="var(--bon-iris)"/><rect x="9" y="7" width="1" height="1" fill="var(--bon-brilho)"/></g><rect x="7" y="7" width="2" height="1" fill="var(--bon-iris)" opacity=".4"/><g class="bon-feliz"><rect x="5" y="8" width="1" height="1" fill="var(--bon-iris)"/><rect x="6" y="7" width="1" height="1" fill="var(--bon-iris)"/><rect x="7" y="8" width="1" height="1" fill="var(--bon-iris)"/><rect x="8" y="8" width="1" height="1" fill="var(--bon-iris)"/><rect x="9" y="7" width="1" height="1" fill="var(--bon-iris)"/><rect x="10" y="8" width="1" height="1" fill="var(--bon-iris)"/></g></g></g><g class="bon-brilhos"><rect class="b1" x="-1" y="1" width="1" height="1" fill="var(--bon-brilho)"/><rect class="b2" x="16" y="2" width="1" height="1" fill="var(--bon-brilho)"/><rect class="b3" x="15" y="-1" width="1" height="1" fill="var(--bon-brilho)"/></g><g class="bon-pontos"><rect class="p1" x="11" y="-1" width="1" height="1" fill="var(--bon-corpo)"/><rect class="p2" x="13" y="-1" width="1" height="1" fill="var(--bon-corpo)"/><rect class="p3" x="15" y="-1" width="1" height="1" fill="var(--bon-corpo)"/></g></svg>
+    <div class="lc-tt"><div class="lc-tit">ONO <b>AND</b> CLAUDE</div><div class="lc-sub">Pergunte sobre um processo sem sair da aba</div></div>
+    <button class="lc-ocultar" id="lc-ocultar" type="button" title="Ocultar a barra" aria-label="Ocultar a barra"></button></div>
+  <div class="lc-lista" id="lc-lista" role="log" aria-live="polite"></div>
+  <form class="lc-pe" id="lc-form">
+    <input id="lc-busca" maxlength="300" autocomplete="off" placeholder="Cliente ou número do processo" aria-label="Cliente ou número do processo">
+    <textarea id="lc-texto" maxlength="4000" placeholder="O que você quer saber" aria-label="O que você quer saber"></textarea>
+    <span class="erro" role="alert"></span>
+    <div class="lc-acoes"><span class="lc-dica">Enter envia · Shift+Enter quebra a linha</span><button class="pl on" type="submit">Enviar</button></div>
+  </form>
+</aside>
+<button class="lc-trilho" id="lc-trilho" type="button" title="Mostrar a barra ONO and Claude" aria-label="Mostrar a barra ONO and Claude"><svg class="bon" viewBox="-2 -2 20 20" shape-rendering="crispEdges" aria-hidden="true"><g class="bon-sombra"><rect x="3" y="17" width="10" height="1" fill="var(--bon-sombra)"/></g><g class="bon-tudo"><g class="bon-ant"><rect x="7" y="0" width="2" height="1" fill="var(--bon-brilho)"/><rect x="7.5" y="1" width="1" height="1" fill="var(--bon-corpo)"/></g><g class="bon-braco e"><rect x="-1" y="10" width="2" height="2" fill="var(--bon-corpo)"/></g><g class="bon-braco d"><rect x="15" y="10" width="2" height="2" fill="var(--bon-corpo)"/></g><g class="bon-pes"><rect class="pe e" x="4" y="14" width="2" height="2" fill="var(--bon-corpo)"/><rect class="pe d" x="10" y="14" width="2" height="2" fill="var(--bon-corpo)"/></g><g class="bon-cab"><rect x="6" y="2" width="4" height="1" fill="var(--bon-corpo)"/><rect x="4" y="3" width="8" height="1" fill="var(--bon-corpo)"/><rect x="3" y="4" width="10" height="1" fill="var(--bon-corpo)"/><rect x="2" y="5" width="12" height="1" fill="var(--bon-corpo)"/><rect x="2" y="6" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="5" y="6" width="6" height="1" fill="var(--bon-olho)"/><rect x="11" y="6" width="3" height="1" fill="var(--bon-corpo)"/><rect x="1" y="7" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="4" y="7" width="8" height="1" fill="var(--bon-olho)"/><rect x="12" y="7" width="3" height="1" fill="var(--bon-corpo)"/><rect x="1" y="8" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="4" y="8" width="8" height="1" fill="var(--bon-olho)"/><rect x="12" y="8" width="3" height="1" fill="var(--bon-corpo)"/><rect x="2" y="9" width="3" height="1" fill="var(--bon-corpo)"/><rect class="bon-esc" x="5" y="9" width="6" height="1" fill="var(--bon-olho)"/><rect x="11" y="9" width="3" height="1" fill="var(--bon-corpo)"/><rect x="2" y="10" width="12" height="1" fill="var(--bon-corpo)"/><rect x="1" y="11" width="14" height="1" fill="var(--bon-corpo)"/><rect x="2" y="12" width="12" height="1" fill="var(--bon-corpo)"/><rect x="3" y="13" width="10" height="1" fill="var(--bon-corpo)"/><g class="bon-iris"><rect x="5" y="7" width="2" height="2" fill="var(--bon-iris)"/><rect x="5" y="7" width="1" height="1" fill="var(--bon-brilho)"/><rect x="9" y="7" width="2" height="2" fill="var(--bon-iris)"/><rect x="9" y="7" width="1" height="1" fill="var(--bon-brilho)"/></g><rect x="7" y="7" width="2" height="1" fill="var(--bon-iris)" opacity=".4"/><g class="bon-feliz"><rect x="5" y="8" width="1" height="1" fill="var(--bon-iris)"/><rect x="6" y="7" width="1" height="1" fill="var(--bon-iris)"/><rect x="7" y="8" width="1" height="1" fill="var(--bon-iris)"/><rect x="8" y="8" width="1" height="1" fill="var(--bon-iris)"/><rect x="9" y="7" width="1" height="1" fill="var(--bon-iris)"/><rect x="10" y="8" width="1" height="1" fill="var(--bon-iris)"/></g></g></g><g class="bon-brilhos"><rect class="b1" x="-1" y="1" width="1" height="1" fill="var(--bon-brilho)"/><rect class="b2" x="16" y="2" width="1" height="1" fill="var(--bon-brilho)"/><rect class="b3" x="15" y="-1" width="1" height="1" fill="var(--bon-brilho)"/></g><g class="bon-pontos"><rect class="p1" x="11" y="-1" width="1" height="1" fill="var(--bon-corpo)"/><rect class="p2" x="13" y="-1" width="1" height="1" fill="var(--bon-corpo)"/><rect class="p3" x="15" y="-1" width="1" height="1" fill="var(--bon-corpo)"/></g></svg><span class="lc-vt">ONO AND CLAUDE</span><span class="lc-novo" id="lc-novo" hidden></span></button>
+<script src="linha.js"></script>
+<script src="ono.js"></script>
+</body>
+</html>
